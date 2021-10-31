@@ -1,10 +1,10 @@
-\documentclass[parskip=full]{scrartcl}
+\documentclass[parskip=full,english]{scrartcl}
 \usepackage[utf8]{inputenc} % use utf8 file encoding for TeX sources
 \usepackage[T1]{fontenc}    % avoid garbled Unicode text in pdf
-\usepackage[german]{babel}  % german hyphenation, quotes, etc
+\usepackage[english]{babel}  
 \usepackage{hyperref}       % detailed hyperlink/pdf configuration
 \hypersetup{                % ‘texdoc hyperref‘ for options
-pdftitle={iMage.Lastenheftvorlage},%
+pdftitle={},%
 bookmarks=true,%
 }
 \usepackage{graphicx}       % provides commands for including figures
@@ -12,29 +12,125 @@ bookmarks=true,%
 \usepackage[nonumberlist]{glossaries}     % provides glossary commands
 \usepackage{enumitem}
 
-\title{Project planning document}
+
+\makenoidxglossaries
+
+\newglossaryentry{Transaction}
+{
+	name=Transaction,
+	description={xxx}
+}
+
+
+\title{MatPay: Project Planning}
 \author{Andre Ackermann, Xuyang Hou, Yanxiu Wuwang, Zhi Wang}
+
 
 \begin{document}
 
 \maketitle
 
 \section{Introduction}
-In daily life people may come to such situation: a group of people spend time together at a bar, and one of them pay the bill for the whole table, next time another person will pay the bill. Another case is, for example, someone forgets to bring his/her wallet, so his/her friend pays for him. There are many similar situations as mentioned, in which people need an efficient way to calculate the split bills, this is where the project comes in.
 
-This project is a web application that offers an easier way of distributing expenses and minimized the process of balancing the bills. In comparison to application like Splitwise with similar function, which save all the data in a central server, this project is based on Matrix. This allows it to save date in decentralized database, therefore it is more efficient and safer to use.
-\section{End-Use Requirements}
+Payments are an essential part of out daily life. 
+[Describe Digital Payments]
+
+However payments often must be split between a group of people.
+
+In daily life people may come to such situation: a group of people spend time together at a bar, and one of them pay the bill for the whole table, next time another person will pay the bill. Another case is, for example, someone forgets to bring his/her wallet, so his/her friend pays for him. 
+
+There are existing solutions like the App "Splitwise", but :
+[Describe weakness]
+
+There are many similar situations as mentioned, in which people need an efficient way to calculate the split bills, this is where the project comes in.
+
+\gls{Transaction}
+
+\cite{aaa}
+
+This project is a web application that offers an easier way of distributing expenses and minimized the process of balancing the bills. [More Detailed Description] In comparison to application like Splitwise with similar function, which saves all the data in a central server, this project is based on Matrix. [Describe what is Matrix] This allows it to save date in decentralized database, therefore it is more efficient and safer to use.
+
+\section{End-User Requirements}
 \subsection{Must Criteria}
+\subsubsection{Functional Requirements}
+\begin{itemize}
+	\item[FD01] Login to Matrix
+	The user MUST be able to login with his/her (existing, newly registered) Matrix account.
+\end{itemize}
+\subsubsection{Non-Functional Requirements}
 \subsection{Desired Criteria}
+\subsubsection{Functional Requirements}
+\subsubsection{Non-Functional Requirements}
 \subsection{Delimitation Criteria}
+\subsubsection{Functional Requirements}
+\subsubsection{Non-Functional Requirements}
+
+
 
 \section{Requirements Analysis}
 
 \subsection{Overview}
 
-\subsection{Epic 1}
-\subsection{Epic 2}
+[Description]
+
+\subsection{Epics}
+
+\subsubsection{Epic 1}
+
+\begin{itemize}
+	\item Name:
+	Login Procedure
+	\item Description:
+	The user MUST be able to login using his/her existing Matrix account with username and homeserver.
+	\item Related Functional Requirements:
+	\begin{itemize}
+		\item FD01
+	\end{itemize}
+	\item Related Non-Functional Requirements:
+\end{itemize}
+
+\subsubsection{Epic 2}
+
+\subsection{User Stories}
+
+\subsubsection{User Story 1}
+
+\paragraph{Introduction}
+As an anonymous(not logged in) user, I can use my username, homeserver and password to register, after which I would be authenticated.
+\paragraph{Related Epics}
+	\begin{itemize}
+		\item Login Procedure
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to input his/her username and password in text boxes. \item The user  MUST also be able to manually input a homeserver. The application CAN use homeserver auto-discovery.
+	\item The user MUST perform the login either by clicking a "Login" button or pressing "Enter" key on the keyboard.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If the user is not authenticated, the "Login" page should be viewable.
+	\item If the user is not authenticated and inputted the correct username, homeserver and password, he/she should be authenticated and can use the application.
+	\item If the user is not authenticated and inputted the wrong username, homeserver and password, an error hint should be given.
+
+	
+\end{enumerate}
+
+\section{Summary}
+
+\begin{thebibliography}{9}
+	
+	\bibitem{aaa}
+	
+	\bibitem{bbb}
+	
+\end{thebibliography}
+
 
 \printnoidxglossaries
+
 
 \end{document}
