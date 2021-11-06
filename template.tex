@@ -13,7 +13,7 @@ bookmarks=true,%
 \usepackage{enumitem}
 
 
-\makenoidxglossaries
+\makeglossaries
 
 \newglossaryentry{Transaction}
 {
@@ -21,6 +21,40 @@ bookmarks=true,%
 	description={xxx}
 }
 
+\newglossaryentry{payment}
+{
+	name=payment,
+	description={xxx}
+}
+
+\newglossaryentry{Decentralized}
+{
+	name=Decentralized,
+	description={xxx}
+}
+
+\newglossaryentry{Device}
+{
+	name=Device,
+	description={xxx}
+}
+
+\newglossaryentry{Settlement}
+{
+	name=Settlement,
+	description={xxx}
+}
+
+\newglossaryentry{Balance}
+{
+	name=Balance,
+	description={xxx}
+}
+\newglossaryentry{Split}
+{
+	name=Split,
+	description={xxx}
+}
 
 \title{MatPay: Project Planning}
 \author{Andre Ackermann, Xuyang Hou, Yanxiu Wuwang, Zhi Wang}
@@ -32,23 +66,22 @@ bookmarks=true,%
 
 \section{Introduction}
 
-Payments are an essential part of out daily life. 
-[Describe Digital Payments]
+\Glspl{payment} are an essential part of out daily life. Since the appearance of the Internet in the late 90s and early 21st century, digital payment services like Paypal, Alipay, etc. began to appear online and eventually gain mass adoption. The number of total active users in Paypal has grown from 84.3 Million in Q1 2010 to 403 Million in Q1 2021, a 478\% increase.\cite{paypal} According to the Deutsche Bundesbank, 32\% of the respondents use online payment tools to send money to their family and friends. \cite{bundesbank}
 
-However payments often must be split between a group of people.
+Often, payments must be split between a group of people. In daily life people may come to such situation: a group of friends spend time together at a bar, and one of them pay the bill for the whole table. Next time, another person will pay the bill. Or, someone forgets to bring his/her wallet, so his/her friend must pay the bill for him. 
 
-In daily life people may come to such situation: a group of people spend time together at a bar, and one of them pay the bill for the whole table, next time another person will pay the bill. Another case is, for example, someone forgets to bring his/her wallet, so his/her friend pays for him. 
+There are existing solutions like the App "Splitwise" \cite{splitwise}, but most current solutions have significant disadvantages:
+\begin{itemize}
+	\item Centralized server.
+	 The entire service would be unavailable if the central server were down, creating a single point of failure. A centralized server also imposes privacy threats to its users, where the user doesn't gain complete control to the transaction data he/she submitted.
+	 \item Unintegrated
+	 Most current solutions lack the ability to integrate with other services. They provide simple functionalities like a traditional ledger and cannot act as a platform of payment utilities. 
+	 \item Expensive
+	 Companies charge for using their software. Important features cannot be accessed without a paid subscription, which is not affordable for everyone. 
+\end{itemize}
 
-There are existing solutions like the App "Splitwise", but :
-[Describe weakness]
+Therefore, we propose our solution: MatPay. MatPay is an automatic payment splitting and transaction settlement platform built on top of Matrix \cite{matrix}, a decentralized communication network that uses a federated architecture. By using the Matrix network, 3rd party services, like the Element\cite{element} Instant Messaging service can be easily combined to the payment utility. It also eliminates the single point of failure. Since users can build their own homeserver, they are able to achieve better data control and protect their privacy.
 
-There are many similar situations as mentioned, in which people need an efficient way to calculate the split bills, this is where the project comes in.
-
-\gls{Transaction}
-
-\cite{aaa}
-
-This project is a web application that offers an easier way of distributing expenses and minimized the process of balancing the bills. [More Detailed Description] In comparison to application like Splitwise with similar function, which saves all the data in a central server, this project is based on Matrix. [Describe what is Matrix] This allows it to save date in decentralized database, therefore it is more efficient and safer to use.
 
 \section{End-User Requirements}
 \subsection{Must Criteria}
@@ -75,13 +108,15 @@ This project is a web application that offers an easier way of distributing expe
 
 \subsection{Epics}
 
-\subsubsection{Epic 1}
+\subsubsection{Epic: Login Procedure}
 
 \begin{itemize}
-	\item Name:
-	Login Procedure
 	\item Description:
 	The user MUST be able to login using his/her existing Matrix account with username and homeserver.
+	\item Dependency on other Epics:
+	\begin{itemize}
+		\item aaa
+	\end{itemize}
 	\item Related Functional Requirements:
 	\begin{itemize}
 		\item FD01
@@ -96,7 +131,7 @@ This project is a web application that offers an easier way of distributing expe
 \subsubsection{User Story 1}
 
 \paragraph{Introduction}
-As an anonymous(not logged in) user, I can use my username, homeserver and password to register, after which I would be authenticated.
+As an anonymous(not logged in) user, I can use my username, homeserver and password to login, after which I would be authenticated.
 \paragraph{Related Epics}
 	\begin{itemize}
 		\item Login Procedure
@@ -104,7 +139,8 @@ As an anonymous(not logged in) user, I can use my username, homeserver and passw
 \paragraph{Detailed Requirements}
 
 \begin{enumerate}
-	\item The user MUST be able to input his/her username and password in text boxes. \item The user  MUST also be able to manually input a homeserver. The application CAN use homeserver auto-discovery.
+	\item The user MUST be able to input his/her username and password in text boxes. 
+	\item The user MUST also be able to manually input a homeserver. The application CAN use homeserver auto-discovery.
 	\item The user MUST perform the login either by clicking a "Login" button or pressing "Enter" key on the keyboard.
 	
 \end{enumerate}
@@ -123,14 +159,28 @@ As an anonymous(not logged in) user, I can use my username, homeserver and passw
 
 \begin{thebibliography}{9}
 	
-	\bibitem{aaa}
 	
-	\bibitem{bbb}
+	\bibitem{paypal} Raynor de Best, Number of PayPal's total active user accounts from 1st quarter 2010 to 2nd quarter 2021, https://www.statista.com/statistics/218493/paypals-total-active-registered-accounts-from-2010/
+	
+	\bibitem{bundesbank}
+	Deutsche Bundesbank. (2021). Zahlungsverhalten in Deutschland 2020 – Bezahlen im Jahr der Corona-Pandemie, https://www.bundesbank.de/resource/blob/855642/cabf0971e0f0 97d688dcc57c0cb65d3/mL/zahlungsverhalten-in-deutschland-2020-data.pdf
+	
+	\bibitem{splitwise}
+	Splitwise, https://www.splitwise.com/
+	
+	\bibitem{matrix}
+	Matrix, https://matrix.org/
+	
+	\bibitem{element}
+	Element, https://element.io/
+	
+	\bibitem{synapse}
+	Synapse: Matrix homeserver written in Python 3/Twisted, https://github.com/matrix-org/synapse
 	
 \end{thebibliography}
 
 
-\printnoidxglossaries
+\printglossary
 
 
 \end{document}
