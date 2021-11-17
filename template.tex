@@ -479,6 +479,247 @@ As an user who is part of a transaction that was modified, I can approve the mod
 	
 \end{enumerate}
 
+\subsubsection{User Story}
+
+\paragraph{Introduction}
+As an user in a payment room, I can invite other users to this room. 
+\paragraph{Related Epics}
+	\begin{itemize}
+		\item Invite others to Payment Group
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to send invitation to other users by an user control.
+	\item An input MUST be given to submit all users to be invited. The input SHOULD accept multiple users.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If the user lacks sufficient permission to invite other users, an error report MUST be given.
+	\item If the user being invited does not exist, an error report MAY be given.
+	\item If an user is being invited, a notification SHOULD be given. The user MUST be able to join the group through a control.
+	
+\end{enumerate}
+
+\subsubsection{User Story}
+
+\paragraph{Introduction}
+ As a logged-in user, I can create my own payment group. 
+\paragraph{Related Epics}
+	\begin{itemize}
+		\item Creating Payment Group
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user SHOULD be able to see the list of other members to choose from.
+	\item The user MUST be able to give a name to the room by an input option.
+	\item The user MUST be able to add other users to the group by an user control and he/she MUST input the user id of the member that he/she want to add to the group. 
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If the room is created, the room MUST be set to "private", that is, other users can only join by invitation.
+	\item If the user enters invalid input or the room cannot be created, an error report MUST be given.
+
+\end{enumerate}
+
+\subsubsection{User Story}
+
+\paragraph{Introduction}
+ As an administrator of the room, I can promote other members of the group to be an administrator. 
+\paragraph{Related Epics}
+	\begin{itemize}
+		\item Permission management
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to promote other member to be an administrator. The promotion is done through an user control.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If the user lacks sufficient permission, an error report MUST be given. The user interface MAY forbid such action in the first place.
+	\item An admin SHOULD NOT be allowed to demote other admins to normal users.
+
+\end{enumerate}
+
+\subsubsection{User Story}
+
+\paragraph{Introduction}
+As an administrator of the room, I can kick members out of payment group.  
+\paragraph{Related Epics}
+	\begin{itemize}
+		\item Permission management
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to kick the group member by an user control.
+	\item The user MUST perform a confirmation through a control before actual kicking.
+	\item The user being kicked out SHOULD be able to receive a notification. 
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If the user lacks sufficient permission, an error report MUST be given. The user interface MAY forbid such action in the first place.
+	\item The kicked user MAY rejoin the group later(see also Epic "Invite others to Payment Group", "Join/Leave Payment Group")
+	\item If the user participates in an open transaction that is not yet settled and he/she is being kicked, the early leave settlement must be executed (see also Epic "Join/Leave Payment Group").
+\end{enumerate}
+
+\subsubsection{User Story}
+
+\paragraph{Introduction}
+As an administrator of the room, I can ban members out of payment group. 
+\paragraph{Related Epics}
+	\begin{itemize}
+		\item Permission management
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to ban the group member by an user control.
+	\item The user MUST perform a confirmation through a control before actual banning.
+	\item The user being banned SHOULD be able to receive a notification. 
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If the user lacks sufficient permission, an error report MUST be given. The user interface MAY forbid such action in the first place.
+	\item The banned user MUST NOT rejoin the group later(see also Epic "Invite others to Payment Group", "Join/Leave Payment Group").
+	\item If the user participates in an open transaction that is not yet settled and he/she is being banned, the early leave settlement must be executed (see also Epic "Join/Leave Payment Group").
+\end{enumerate}
+
+\subsubsection{User Story}
+
+\paragraph{Introduction}
+As an user in a payment room, I am able to input relevant transaction information of a one-to-one transaction in any payment group I joined.
+\paragraph{Related Epics}
+	\begin{itemize}
+		\item Input Transaction Information
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to input transaction information in an input at a payment group.
+	\item The user MUST start inputting a tx manually, through a given user interface.
+	\item The user MUST be able to input all attributes of a tx, namely:
+	
+	\begin{itemize}
+	\item From (exactly one user)
+	\item To (exactly one user)
+	\item Amount
+	\item Description
+	\end{itemize}
+	
+	\item The program MUST check the user input for validation.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If the amount input contains non-number characters, an user interface hint SHOULD be given.
+	\item If a user in the "From" or "To" side does not exist or is not part of the room, an error report SHOULD be given.
+	\item If any input is empty, an user interface hint SHOULD be given. 
+\end{enumerate}
+
+\subsubsection{User Story}
+
+\paragraph{Introduction}
+As an user in a payment room, I am able to input relevant transaction information of a one-to-many transaction in any payment group I joined.
+\paragraph{Related Epics}
+	\begin{itemize}
+		\item Input Transaction Information
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to input transaction information in an input at a payment group.
+	\item The user MUST start inputting a transaction manually, through a given user interface.
+	\item The user MUST be able to input all attributes of a transaction, namely:
+	
+	\begin{itemize}
+	\item From (exactly one user)
+	\item To (at least 2 users
+	\item Amount
+	\item Description
+	\end{itemize}
+	
+	\item The program MUST check the user input for validation.
+	\item The user MUST be prompted to input a Split Configuration.
+	\item The correctness of the Split Configuration MUST be checked.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If the amount input contains non-number characters, an user interface hint SHOULD be given.
+	\item If a user in the "From" or "To" side does not exist or is not part of the room, an error report SHOULD be given.
+	\item If any input is empty, an user interface hint SHOULD be given. 
+\end{enumerate}
+
+\subsubsection{User Story}
+
+\paragraph{Introduction}
+As an user in a payment room, while entering information on a tx, I am able to clear the input of the new transaction.
+\paragraph{Related Epics}
+	\begin{itemize}
+		\item Input Transaction Information
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to clear the transaction information by an user control.
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If the information is cleared, the transaction MUST not be stored.
+\end{enumerate}
+
+\subsubsection{User Story}
+
+\paragraph{Introduction}
+As an user in a payment room, after inputting basic transaction information for a one-to-many transaction, I am able to set a split configuration of a transaction.
+\paragraph{Related Epics}
+	\begin{itemize}
+		\item Define payment split methods/percentages
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to match every user on the "To" side with a split percentage.
+	\item The user MUST be able to input the percentage in an user control.
+	\item The program SHOULD provide default split configurations.
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item The Split Configuration MUST be correct before being stored, that is:
+	
+	\begin{enumerate}
+	\item The sum of the percentage of every participant should be 100.
+	\item The length of the split configuration MUST equal to the length of the "To" side of the transaction.
+	\end{enumerate}
+	\item If the split configuration is not correct, an error report MUST be given.
+\end{enumerate}
+
 \section{Summary}
 
 \begin{thebibliography}{9}
