@@ -92,23 +92,62 @@ Therefore, we propose our solution: MatPay. MatPay is an automatic payment split
 			The user MUST be able to login with his/her (existing, newly registered) Matrix account.
 		\end{sloppypar}
 	\item[FD02] Multi-Device Support
+		\begin{sloppypar}
+			The user MUST be able to operate the application on multiple devices without any error.
+		\end{sloppypar}
 	\item[FD03] Establish Payment Groups
+		\begin{sloppypar}
+			The user MUST be able to facilitate a set of payment groups within Matrix at the same time. Payment groups MUST NOT conflict with each other.
+		\end{sloppypar}
 	\item[FD04] Establish Transactions
-	\item[FD05] Transaction Description
+		\begin{sloppypar}
+			The user MUST be able to create transactions with others for splitting within a payment group.
+		\end{sloppypar}
+	\item[FD05] Transaction Description		
+		\begin{sloppypar}
+			The user MUST be able to provide a short description to every transaction.
+		\end{sloppypar}
 	\item[FD06] Split Configuration
+		\begin{sloppypar}
+			The user MUST be able to split the transaction between multiple people if applicable.
+		\end{sloppypar}
 	\item[FD07] Manual Payment Settlement
-	\item[FD08] Minimal number of Transactions(Optimization)
+		\begin{sloppypar}
+			The user MUST be able to manually settle transactions with others after the required amount of debt is paid in reality.
+		\end{sloppypar}
+	\item[FD08] Minimal number of Transactions(Optimization)							
+		\begin{sloppypar}
+			The user MUST be able to view and settle transactions in the most simplified way, that is, debts with each other are cancelled and the number of observed transactions are at minimum.
+		\end{sloppypar}
 \end{itemize}
 \subsubsection{Non-Functional Requirements}
 \subsection{Desired Criteria}
 \subsubsection{Functional Requirements}
 \begin{itemize}
 	\item[FD09] Transaction Approval
+		\begin{sloppypar}
+			Users participating a transaction MUST have the ability to review and approve it before it actually takes effect.
+		\end{sloppypar}
 	\item[FD10] Check Account Balance of any Moment
+		\begin{sloppypar}
+			The user MUST be able to see his/her own balance until a given moment.
+		\end{sloppypar}
 	\item[FD11] Modify Transactions after Creation
+		\begin{sloppypar}
+			The user MUST be able to modify transactions before they are finally settled.
+		\end{sloppypar}
 	\item[FD12] Transaction History
+		\begin{sloppypar}
+			The user MUST be able to see a list of transactions he/she are participating in.
+		\end{sloppypar}
 	\item[FD13] Chatting Functionality
+		\begin{sloppypar}
+			The user MUST be able to perform standard Matrix chatting alongside payment splitting
+		\end{sloppypar}
 	\item[FD14] Group Management
+		\begin{sloppypar}
+			The user (with sufficient permissions) MUST be able to manage rooms like in Matrix.
+		\end{sloppypar}
 \end{itemize}
 \subsubsection{Non-Functional Requirements}
 \subsection{Delimitation Criteria}
@@ -121,7 +160,99 @@ Therefore, we propose our solution: MatPay. MatPay is an automatic payment split
 
 \subsection{Overview}
 
-[Description]
+The entire application is designed around "Transaction" with its information and state. Therefore, we introduce definitions for relevant concepts in this section.
+
+\subsubsection {Transaction}
+A transaction represents a single money flow. A transaction contains 5(and only 5) attributes:
+
+\begin{itemize}
+	\item From (a user)
+	\item To (one or more users; see below: Transaction Split)
+	\item Amount
+	\item Timestamp
+	\item Description
+\end{itemize}
+ 
+All transactions can therefore be represented using the following notation:
+\begin{equation}
+	F \rightarrow T_1, T_2, ... T_n, \mbox{ Amount: } X
+\end{equation}
+
+A transaction represents "oweing", that is, A transaction "$ A \rightarrow B_1, B_2, \mbox{ Amount: } X $" means that "$B_1, B_2$ owes $A$ $X$ units of money", or "$A$ has the right to request $X$ from $B_1, B_2$", or "$A$ pays something worths $X$ for $B_1, B_2$". 
+
+Note that this does not define the concept of a "transaction" on the user interface; multiple forms MAY be used to accept transaction information from the user, each representing different payment directions. 
+
+A transaction is one-to-one if and only if the "To" side contains exactly one user, otherwise it is a one-to-many transaction.
+
+If the transaction is a one-to-many transaction, a splitting configuration(see below: Transaction Split) MUST be attached to the transaction to transform it into a one-to-one transaction. 
+
+\subsubsection{Transaction Source}
+Trnasaction Source is the user on the "From" side.
+\subsubsection{Transaction Target}
+Transaction Targets are the users on the "To" side. Note that the source of the transaction can also be a part of the target.
+\subsubsection{Transaction Split}
+A Transaction Split is a ratio between Transaction Targets of a one-to-many transaction. 
+Let $ A \rightarrow R_1, ..., R_n, \mbox{ Amount: } M$ be a one-to-many transaction (the amount does not matter here). Then:
+\begin{equation}
+	s: \{R_1, ..., R_n\} \rightarrow \{w_1, ..., w_n\}, s(R_i) = w_i, s \mbox{ injective},
+	\sum_{i=1}^{n} w_i = 1
+\end{equation}
+is a valid split. This transaction is equivalent to this following series of (one-to-one) transaction:
+\begin{itemize}
+	\item $ A \rightarrow R_1, \mbox{ Amount: } w_1 \cdot M $
+	\item $ A \rightarrow R_2, \mbox{ Amount: } w_2 \cdot M $
+	\item ...
+	\item $ A \rightarrow R_n, \mbox{ Amount: } w_n \cdot M $
+\end{itemize}
+\subsubsection{Transaction States}
+\paragraph{Transaction State: Not exist}
+In this state a transaction does not even exist, that is, all of its attributes are undefined. This is the only state that a transaction cannot be queried(in any way) in Matrix. The view of users MAY be restricted.
+\paragraph{Transaction State: Defined}
+A transaction is defined if and only if all of its 5 attributes are given and not all of the participants("From" + "To") have approved this transaction. For a one-to-many transaction, it is defined if and only if a transaction split is also given. 
+\paragraph{Transaction State: Approved}
+A transaction is approved if and only if all of its participants("From" + "To") have approved it after entering the state "Defined". Note that the creator does not need an explicit approval since the definition is an implicit approval. 
+
+When a transaction is modified (after approval), it SHOULD be approved by all participants in order to restore the "Approved" state. Note that in this case, the modifier does not need an explicit approval since the modification is an implicit approval. 
+
+Transactions in this state are also called as "open transactions" in the following definitions to emphasize that they haven't been settled.
+\paragraph{Transaction State: Rejected}
+A transaction is rejected if there exists one participant("From" + "To") that explicitly rejects the transaction. A rejected transaction cannot enter any other state. The creating user is supposed to redefine the transaction from scratch if he/she is willing to "make a correction" to it. 
+\paragraph{Transaction State: Frozen}
+[TBD]
+\subsubsection{Transaction State Transfer}
+\paragraph{Input}
+The program accepts 5 attributes of a transaction from the user and stores it on Matrix. In case of a one-to-many transaction, the program MUST also accepts a Transaction Split from the user. The program SHOULD provide default split configurations.
+\paragraph{Approve}
+In case of a newly created transaction, all participants except the creator signal that they have read the transaction information(5 attributes + Split Configuration if one-to-many) and they agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is approved if and only if all of its participants(except the creator) approved. In other words, all of its equivalent transactions MUST be approved.
+
+In case of a modified transaction, all participants except the modifier signal that they have read the new transaction information(5 attributes + Split Configuration if one-to-many), compared with the old one and they agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is approved if and only if all of its participants(except the modifier) approved. In other words, all of its equivalent transactions MUST be approved. 
+
+The program MAY keep the old transaction, create a new transaction instead of in-place modification and MAY mark the new transaction as a subsequent transaction.
+\paragraph{Reject}
+In case of a newly created transaction, one participants except the creator signal that he/she has read the transaction information(5 attributes + Split Configuration if one-to-many) and he/she does not agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is rejected if and only if one of its participants(except the creator) approved. In other words, one of its equivalent transactions MUST be rejected.
+
+In case of a modified transaction, one of its participants except the modifier signal that he/she has read the new transaction information(5 attributes + Split Configuration if one-to-many), compared with the old one and he/she do not agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is rejected if and only if one of its participants(except the modifier) rejected. In other words, one of its equivalent transactions MUST be approved. 
+
+If a modified transaction is rejected, then the transaction before modification MUST be restored and set to "Approved" state. The program MAY keep the rejected new transaction.
+\paragraph{Modify}
+Any participant of a transaction can modify any 5 attributes of the transaction and the Split configuration if the transaction is one-to-many. The program MAY keep the old transaction before modification. 
+
+If the transaction is in state "Defined", the modification does not change its state. Notice that the required people of approval have changes(see above).
+
+If the transaction is in state "Approved", the modified transaction MUST be set to state "Defined" and re-approved(see above). The old transaction before modification MUST no longer be modifiable.
+\paragraph{Settlement}
+[TBD]
+\subsubsection{Settlement information(Transaction Graph)}
+\subsubsection{Transaction Optimization}
+\subsubsection{Transaction History}
+The History is a list of transactions that are at least "Defined" (not in the "Not Exist" state). Each record in the history consists of at least:
+
+- The Transaction itself(5 attributes), and
+- The Split Configuration, if the transaction is one-to-many.
+- The state of the transaction
+
+If a transaction is an old unmodified transaction for a newer transaction, the program MAY not display it. 
+\subsubsection{Balance}
 
 \subsection{Epics}
 
