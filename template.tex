@@ -289,6 +289,85 @@ If a transaction is an old unmodified transaction for a newer transaction, the p
 	\item Related Non-Functional Requirements:
 \end{itemize}
 
+\subsubsection{Epic: Create Payment Group}
+\begin{itemize}
+	\item Description:
+	The user MUST be able to create a new payment group.
+	\item Dependency on other Epics:
+	\begin{itemize}
+		\item Load user state
+	\end{itemize}
+	\item Related Functional Requirements:
+	\begin{itemize}
+	    \item FD03
+		\item FD04
+	\end{itemize}
+	\item Related Non-Functional Requirements:
+\end{itemize}
+
+\subsubsection{Epic: Invite others to Payment Group}
+\begin{itemize}
+	\item Description:
+	The user MUST be able to invite other user to the Payment Group.
+	\item Dependency on other Epics:
+	\begin{itemize}
+		\item Load user state
+	\end{itemize}
+	\item Related Functional Requirements:
+	\begin{itemize}
+		\item FD04
+	\end{itemize}
+	\item Related Non-Functional Requirements:
+\end{itemize}
+
+\subsubsection{Epic: Permission management}
+\begin{itemize}
+	\item Description:
+	The user MUST be able to manage the permission for group members if he/she is an administrator.
+	\item Dependency on other Epics:
+	\begin{itemize}
+		\item Load user state
+	\end{itemize}
+	\item Related Functional Requirements:
+	\begin{itemize}
+	   \item FD14
+	\end{itemize}
+	\item Related Non-Functional Requirements:
+\end{itemize}
+
+\subsubsection{Epic: Input Transaction Information}
+\begin{itemize}
+	\item Description:
+	The user MUST be able to input relevent transaction information after joining a Payment Group.
+	\item Dependency on other Epics:
+	\begin{itemize}
+		\item Join/Leave Payment Group
+	\end{itemize}
+	\item Related Functional Requirements:
+	\begin{itemize}
+	   \item FD03
+	   \item FD05
+	   \item FD16
+	\end{itemize}
+	\item Related Non-Functional Requirements:
+\end{itemize}
+
+\subsubsection{Epic: Define payment split methods/percentages}
+\begin{itemize}
+	\item Description:
+	The user MUST be able to set split configurations for one-to-many transactions.
+	\item Dependency on other Epics:
+	\begin{itemize}
+		\item Input Transaction Information
+	\end{itemize}
+	\item Related Functional Requirements:
+	\begin{itemize}
+	   \item FD03
+	   \item FD15
+	\end{itemize}
+	\item Related Non-Functional Requirements:
+\end{itemize}
+
 \subsection{User Stories}
 
 \subsubsection{User Story}
