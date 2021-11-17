@@ -218,7 +218,7 @@ Transactions in this state are also called as "open transactions" in the followi
 \paragraph{Transaction State: Rejected}
 A transaction is rejected if there exists one participant("From" + "To") that explicitly rejects the transaction. A rejected transaction cannot enter any other state. The creating user is supposed to redefine the transaction from scratch if he/she is willing to "make a correction" to it. 
 \paragraph{Transaction State: Frozen}
-[TBD]
+A transaction is frozen if and only if it participated in a settlement process(see Transaction Settlement below). A frozen transaction is no longer modifiable. It also cannot be "reverted", that is, enter any other state. 
 \subsubsection{Transaction State Transfer}
 \paragraph{Input}
 The program accepts 5 attributes of a transaction from the user and stores it on Matrix. In case of a one-to-many transaction, the program MUST also accepts a Transaction Split from the user. The program SHOULD provide default split configurations.
@@ -241,8 +241,13 @@ If the transaction is in state "Defined", the modification does not change its s
 
 If the transaction is in state "Approved", the modified transaction MUST be set to state "Defined" and re-approved(see above). The old transaction before modification MUST no longer be modifiable.
 \paragraph{Settlement}
-[TBD]
-\subsubsection{Settlement information(Transaction Graph)}
+Before state transfer starts, the transaction graph(see below) MUST be optimized to contain at most N-1 edges, where N is the number of people in the room(that is, the maximum number of people participating in this transaction).
+
+Only the person that receives money, that is, the person who has a negative balance(see below) can perform the state transfer. The program MAY provide error feedback if another person tries to settle.
+
+The state transfer MUST be started manually. The user specifies 2 users in the room, noted as A and B, that currently participates in at least one transaction to start settlement. As a result of the optimization, at most N-1 edges exist in the optimized graph and therefore at most 1 edge can exist between A and B. If there is no edge between A and B, an error SHOULD be given to indicate that there is nothin to settle. For transaction:$A \rightarrow B, \mbox{ Amount } X$ in the graph, a new transaction: $B \rightarrow A, \mbox{ Amount } X$ MUST be created and set to "Frozen" state. This new transaction SHOULD include the world "Settlement" in the description. All current transactions in state "Approved" MUST be set to state "Frozen", including the transactions that don't include A and B as participants.
+\subsubsection{Settlement Information(Transaction Graph)}
+
 \subsubsection{Transaction Optimization}
 \subsubsection{Transaction History}
 The History is a list of transactions that are at least "Defined" (not in the "Not Exist" state). Each record in the history consists of at least:
@@ -253,10 +258,8 @@ The History is a list of transactions that are at least "Defined" (not in the "N
 
 If a transaction is an old unmodified transaction for a newer transaction, the program MAY not display it. 
 \subsubsection{Balance}
-
+The balance is the "execution result" of all approved and frozen transactions until a certain moment for a user. For every (approved or frozen) transaction A -> B with Amount X, a +X MUST be recorded on A's balance and a -X MUST be recorded on B's balance. Therefore, a positive number means "oweing" and a negative number means "requesting" in general. 
 \subsection{Epics}
-
-
 
 \subsubsection{Epic: Login Procedure}
 \begin{itemize}
@@ -273,22 +276,6 @@ If a transaction is an old unmodified transaction for a newer transaction, the p
 	\item Related Non-Functional Requirements:
 \end{itemize}
 
-\subsubsection{Epic: Modify Transaction Before Settlement}
-\begin{itemize}
-	\item Description:
-	The user MUST be able to perform modifications to the transaction after it was already set up, before settlement.
-	\item Dependency on other Epics:
-	\begin{itemize}
-		\item Transaction Approval
-	\end{itemize}
-	\item Related Functional Requirements:
-	\begin{itemize}
-		\item FD03
-		\item FD11
-	\end{itemize}
-	\item Related Non-Functional Requirements:
-\end{itemize}
-
 \subsubsection{Epic: Create Payment Group}
 \begin{itemize}
 	\item Description:
@@ -299,7 +286,7 @@ If a transaction is an old unmodified transaction for a newer transaction, the p
 	\end{itemize}
 	\item Related Functional Requirements:
 	\begin{itemize}
-	    \item FD03
+		\item FD03
 		\item FD04
 	\end{itemize}
 	\item Related Non-Functional Requirements:
@@ -315,7 +302,7 @@ If a transaction is an old unmodified transaction for a newer transaction, the p
 	\end{itemize}
 	\item Related Functional Requirements:
 	\begin{itemize}
-		\item FD04
+		\item FD03
 	\end{itemize}
 	\item Related Non-Functional Requirements:
 \end{itemize}
@@ -330,7 +317,7 @@ If a transaction is an old unmodified transaction for a newer transaction, the p
 	\end{itemize}
 	\item Related Functional Requirements:
 	\begin{itemize}
-	   \item FD14
+		\item FD14
 	\end{itemize}
 	\item Related Non-Functional Requirements:
 \end{itemize}
@@ -345,9 +332,9 @@ If a transaction is an old unmodified transaction for a newer transaction, the p
 	\end{itemize}
 	\item Related Functional Requirements:
 	\begin{itemize}
-	   \item FD03
-	   \item FD05
-	   \item FD16
+		\item FD02
+		\item FD04
+		\item FD15
 	\end{itemize}
 	\item Related Non-Functional Requirements:
 \end{itemize}
@@ -362,11 +349,32 @@ If a transaction is an old unmodified transaction for a newer transaction, the p
 	\end{itemize}
 	\item Related Functional Requirements:
 	\begin{itemize}
-	   \item FD03
-	   \item FD15
+		\item FD04
+		\item FD06
 	\end{itemize}
 	\item Related Non-Functional Requirements:
 \end{itemize}
+
+\subsubsection{Epic: Modify Transaction Before Settlement}
+\begin{itemize}
+	\item Description:
+	The user MUST be able to perform modifications to the transaction after it was already set up, before settlement.
+	\item Dependency on other Epics:
+	\begin{itemize}
+		\item Transaction Approval
+	\end{itemize}
+	\item Related Functional Requirements:
+	\begin{itemize}
+		\item FD04
+		\item FD11
+	\end{itemize}
+	\item Related Non-Functional Requirements:
+\end{itemize}
+
+
+
+
+
 
 \subsection{User Stories}
 
@@ -421,63 +429,7 @@ As a new user, I am able to know how to register a new account.
 	
 \end{enumerate}
 
-\subsubsection{User Story}
 
-\paragraph{Introduction}
-As an user who is part of a transaction, I can change the transaction amount and the split configuration before it is settled.
-\paragraph{Related Epics}
-\begin{itemize}
-	\item Modify Transaction Before Settlement
-\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item The user MUST have an input to change the amount of the transaction.
-	\item The user MUST have an input to change the split configuration.
-	\item The state MUST change from "Approved" to "Defined" after modification.
-	\item Other involved users MUST get the option to approve/reject the modification.
-	\item The transaction MUST be in state "Approved" or "Defined" before modification.
-	
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item If a user is not part of the transaction, he/she MUST NOT be able to make modifications.
-	\item If modifications are performed, other involved users MUST get a corresponding approval/rejection request.
-	\item If modifications are performed the transaction state MUST be set to "Defined" after modification
-	\item If the transaction was NOT in state "Approved" or "Defined", the user MUST NOT be able to make changes, especially in the Frozen state.
-	\item If the modification is rejected, then the transaction MUST be reset to its original state and information before modification.
-	\item If the modification is approved, then the new transaction MUST take effect and the old transaction MUST NOT take effect, that is, all other parts of the program SHOULD NOT reference the old transaction and MUST use the new transaction. Other parts of the program MAY perform archival operations.
-	
-	
-\end{enumerate}
-
-\subsubsection{User Story}
-
-\paragraph{Introduction}
-As an user who is part of a transaction that was modified, I can approve the modification or reject them.
-\paragraph{Related Epics}
-\begin{itemize}
-	\item Modify Transaction Before Settlement
-	\item Transaction Approval
-\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item The user MUST be informed about the modification itself and the transaction content before and after the modification.
-	\item The user MUST have an user control to approve or reject.
-	
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item A non-participating user MUST NOT be notified to accept or reject.
-	\item The modifying user MUST NOT be notified to accept or reject.
-	
-	
-\end{enumerate}
 
 \subsubsection{User Story}
 
@@ -718,6 +670,64 @@ As an user in a payment room, after inputting basic transaction information for 
 	\item The length of the split configuration MUST equal to the length of the "To" side of the transaction.
 	\end{enumerate}
 	\item If the split configuration is not correct, an error report MUST be given.
+\end{enumerate}
+
+\subsubsection{User Story}
+
+\paragraph{Introduction}
+As an user who is part of a transaction, I can change the transaction amount and the split configuration before it is settled.
+\paragraph{Related Epics}
+\begin{itemize}
+	\item Modify Transaction Before Settlement
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST have an input to change the amount of the transaction.
+	\item The user MUST have an input to change the split configuration.
+	\item The state MUST change from "Approved" to "Defined" after modification.
+	\item Other involved users MUST get the option to approve/reject the modification.
+	\item The transaction MUST be in state "Approved" or "Defined" before modification.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If a user is not part of the transaction, he/she MUST NOT be able to make modifications.
+	\item If modifications are performed, other involved users MUST get a corresponding approval/rejection request.
+	\item If modifications are performed the transaction state MUST be set to "Defined" after modification
+	\item If the transaction was NOT in state "Approved" or "Defined", the user MUST NOT be able to make changes, especially in the Frozen state.
+	\item If the modification is rejected, then the transaction MUST be reset to its original state and information before modification.
+	\item If the modification is approved, then the new transaction MUST take effect and the old transaction MUST NOT take effect, that is, all other parts of the program SHOULD NOT reference the old transaction and MUST use the new transaction. Other parts of the program MAY perform archival operations.
+	
+	
+\end{enumerate}
+
+\subsubsection{User Story}
+
+\paragraph{Introduction}
+As an user who is part of a transaction that was modified, I can approve the modification or reject them.
+\paragraph{Related Epics}
+\begin{itemize}
+	\item Modify Transaction Before Settlement
+	\item Transaction Approval
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be informed about the modification itself and the transaction content before and after the modification.
+	\item The user MUST have an user control to approve or reject.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item A non-participating user MUST NOT be notified to accept or reject.
+	\item The modifying user MUST NOT be notified to accept or reject.
+	
+	
 \end{enumerate}
 
 \section{Summary}
