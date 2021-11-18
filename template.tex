@@ -473,6 +473,23 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\item Related \Glspl{nfr}:
 \end{itemize}
 
+\subsubsection{\Gls{ep}: Prepare and provide settlement information}
+\begin{itemize}
+	\item Description:
+	After recalling the stored transactions, the user can request the program to provide information to settle with other users with minimal number of transactions.
+	\item \Glspl{d-e}:
+	\begin{itemize}
+		\item Recall transaction history
+	\end{itemize}
+	\item \Glspl{r-fr}:
+	\begin{itemize}
+		\item FD06
+		\item FD07
+		\item FD08
+	\end{itemize}
+	\item Related \Glspl{nfr}:
+\end{itemize}
+
 \subsubsection{\Gls{ep}: Transaction Optimization}
 \begin{itemize}
 	\item Description:
@@ -1085,6 +1102,63 @@ A user who has joined at least 1 payment room can check the balance of his accou
 	\item The balance MUST NOT contain transactions not involving the user logged in. 
 	\item If there is no transaction to calculate, then the balance MUST be given as 0.
 
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
+As an user who participates in a payment group, I can see a graphical overview of the current transactions.
+\paragraph{\Glspl{r-e}}
+\begin{itemize}
+	\item Prepare and provide settlement information
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The graphical overview MUST contain all transactions in state "Approved". It MAY contain transactions in state "Frozen". It MUST NOT contain transactions in state "Not exist", "Defined" and "Rejected".
+	\item The graphical overview SHOULD contain all transactions in this room. It MAY contain transactions that the current user does not participate.
+	\item The graphical overview SHOULD consists of dots and lines. It MAY match the mathematical graph definition (Edges and Vertexes)
+	\item The graphical overview MUST represent all transaction attributes, excluding the description. It SHOULD NOT display transaction descriptions.
+	\item If the transaction is a one-to-many transaction, The graphical overview SHOULD display the split configuration.
+	\item The graphical overview SHOULD be able to display an optimized overview (see Epic "Transaction Optimization").
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If a tx is not yet marked as "Approved", then the graph MUST NOT contain this tx.
+	\item If there is no transaction to display, a user interface hint SHOULD be given.
+	\item The graphical overview MUST NOT contain too many edges to display unreadable information.
+	
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
+As an user who participates in a payment group, I can ask the program to tell me what I should do to settle with other users.
+\paragraph{\Glspl{r-e}}
+\begin{itemize}
+	\item Prepare and provide settlement information
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to request settlement information through a user control.
+	\item The information SHOULD be obtained from the graphical overview (see User Story above)
+	\item The information given MUST match the definition of "Transaction Settlement".
+	\item The information given MUST contain the participating users and the amount to settle.
+	\item The information given SHOULD be in its optimized form(see Epic "Optimization").
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If there is no transactions available, a user interface hint SHOULD be given.
+	\item If there is no settlement required, that is, every participating user has 0 balance, then a user interface hint SHOULD be given. 
+	\item If such information is provided, the user SHOULD be able to directly proceed settlement(see Epic "Transaction Settlement"). 
+	
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
