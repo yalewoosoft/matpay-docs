@@ -473,6 +473,23 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\item Related \Glspl{nfr}:
 \end{itemize}
 
+\subsubsection{\Gls{ep}: Transaction Settlement, Freezing}
+\begin{itemize}
+	\item Description:
+	A participating user MUST be able to choose to settle open transaction with other users.
+	\item  \Glspl{d-e}:
+	\begin{itemize}
+		\item Optimization/Minimal Tx amount
+	\end{itemize}
+	\item \Glspl{r-fr}:
+	\begin{itemize}
+		\item FD07
+		\item FD08
+	\end{itemize}
+	\item Related \Glspl{nfr}:
+	
+\end{itemize}
+
 
 
 
@@ -1051,6 +1068,32 @@ A user who has joined at least 1 payment room can check the balance of his accou
 	\item The balance MUST NOT contain transactions not involving the user logged in. 
 	\item If there is no transaction to calculate, then the balance MUST be given as 0.
 
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
+As a user who has open transactions with other users, I can manually settle with them.
+\paragraph{\Glspl{r-e}}
+\begin{itemize}
+	\item Transaction Settlement, Freezing
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item A tx MUST only be settled by the receiving side of all open transactions, that is, the user with a negative balance..
+	\item A settlement tx SHOULD be an one-to-one tx(see Definition "Transaction Settlement").
+	\item After settlement the tx MUST enter Frozen state, and thus cannot be modified anymore.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If an user is not the receiving side, that is, he/she has a positive balance, he/she MUST NOT start settlement. The user interface SHOULD forbid this from happening. 
+	\item If a tx is settled, all previous open txs MUST be marked as frozen.
+	\item The settlement tx MUST be marked as frozen.
+	
 \end{enumerate}
 
 \section{Summary}
