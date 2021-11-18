@@ -473,6 +473,23 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\item Related \Glspl{nfr}:
 \end{itemize}
 
+\subsubsection{\Gls{ep}: Transaction Optimization}
+\begin{itemize}
+	\item Description:
+	The transaction settlement MUST use a minimum amount of required transactions.
+	\item \Glspl{d-e}:
+	\begin{itemize}
+		\item Prepare and provide settlement information
+	\end{itemize}
+	\item \Glspl{r-fr}:
+	\begin{itemize}
+		\item FD06
+		\item FD07
+		\item FD08
+	\end{itemize}
+	\item Related \Glspl{nfr}:
+\end{itemize}
+
 \subsubsection{\Gls{ep}: Transaction Settlement, Freezing}
 \begin{itemize}
 	\item Description:
@@ -1068,6 +1085,32 @@ A user who has joined at least 1 payment room can check the balance of his accou
 	\item The balance MUST NOT contain transactions not involving the user logged in. 
 	\item If there is no transaction to calculate, then the balance MUST be given as 0.
 
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
+Participating users should only make a minimal amount of transactions to settle their debts.
+\paragraph{\Glspl{r-e}}
+\begin{itemize}
+	\item Transaction Optimization
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item An algorithm MUST be ran on the underlying data structure to optimize.
+	\item The algorithm SHOULD run based on the graphical transaction overview (see Epic "Prepare & provide settlement information").
+	\item The optimized transaction MUST contain maximum N-1 equivalent transactions, where N equals the number of users in the room.
+	\item The optimized result MUST be equivalent to the transaction before optimization (see Definition "Transaction Settlement").
+	\item The users MUST only use the optimized transactions for settlement.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item No circular transactions can exist after optimization. 
+	
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
