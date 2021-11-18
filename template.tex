@@ -15,47 +15,53 @@ bookmarks=true,%
 
 \makeglossaries
 
-\newglossaryentry{Transaction}
-{
-	name=Transaction,
-	description={xxx}
-}
 
 \newglossaryentry{payment}
 {
-	name=payment,
-	description={xxx}
+	name=Payment,
+	description={Payment is the process of transferring money in realization of a specific purpose, like purchasing, renting, etc.}
 }
 
-\newglossaryentry{Decentralized}
-{
-	name=Decentralized,
-	description={xxx}
-}
+\newglossaryentry{fr}{
+	name={Functional Requirement},
+	description={Functional Requirements are the features and functionalities that the users want to have in this application. They are independent of the design, architechture, technical stack and implementation of the application. They SHOULD also be independent from each other.  Functional Requirements SHOULD be described in natural language without using technical nouns.   Typical phrases that indicate a functional requirement: "I want to do...", "As a user I SHOULD be able to...", "This app CAN...".  }}
 
-\newglossaryentry{Device}
-{
-	name=Device,
-	description={xxx}
-}
+\newglossaryentry{ep}{
+	name={Epic},
+	description={An Epic is a to be implemented feature set on the developer side. They package various technical requirements and are typically the smallest unit of implementation in a Sprint. They are described using technical/documentational language and SHOULD specify a general workflow of the entire application when combined.  
+		Typical phrases that indicate an Epic: "This application lets the user...", "It provides...", "The system works as specified..."}}
 
-\newglossaryentry{Settlement}
-{
-	name=Settlement,
-	description={xxx}
-}
+\newglossaryentry{us}{
+	name={User Story},
+	description={A User Story describes the requirements and assertions about an epic in detail. It is always phrased as "As <agent> , I CAN <action>, then <result>.". 
+		A User Story also contains detailed functional requirements(general meaning)  and Assertions(User Acceptance Tests) on user behaviour and system behaviour. }}
 
-\newglossaryentry{Balance}
-{
-	name=Balance,
-	description={xxx}
-}
-\newglossaryentry{Split}
-{
-	name=Split,
-	description={xxx}
-}
+\newglossaryentry{r-fr}{
+	name={Related Functional Requirement},
+	description={An Epic "realizes" one or more Functional Requirements, and one Functional Requirement "points out" one or more Epics.  
+		Let A be a Functional Requirement and B be an Epic. "A relates to B" means that B provides the necessary features for users to "enjoy"/use A. That is, if B is NOT implemented, then the user cannot get A under any circumstances. Alternatively saying, an user accesses A through written code on B. }}
 
+\newglossaryentry{d-e}{
+	name={Dependency on Other Epic},
+	description={An Epic "depends" on zero, one or more other Epics.  
+		Let E1, E2 be two Epics. 
+		"E1 depends on E2" means that E1 cannot be implemented without using the features/funtionalities of E2. Alternatively, E1 MUST call parts of the code in E2 to implement its functions.  
+		This dependency is transitive.   
+		Note that this notation only specifies functional dependencies. That is, it does not cover user workflow or the sequence of user operation.}}
+
+\newglossaryentry{r-e}{
+	name={Related Epic},
+	description={A User Story "describes" one Epic in detail. Let C be an Epic and let D be a User Story. "C relates to D" means that:
+		\begin{itemize}
+			\item D gives a detailed description of what SHOULD be implemented in C.
+			\item D decribes the agent, action and consequences of executing the functionalities in C. 
+			\item D makes assertions on the behaviour of C. 
+			\item All Ds combined describe every possible detail of C. 
+		\end{itemize}}}
+
+\newglossaryentry{nfr}{
+	name={Non-Functional Requirement},
+	description={Requirements that are generally not related to system features}}
 \title{MatPay: Project Planning}
 \author{Andre Ackermann, Xuyang Hou, Yanxiu Wuwang, Zhi Wang}
 
@@ -85,7 +91,7 @@ Therefore, we propose our solution: MatPay. MatPay is an automatic payment split
 
 \section{End-User Requirements}
 \subsection{Must Criteria}
-\subsubsection{Functional Requirements}
+\subsubsection{\Glspl{fr}}
 \begin{itemize}
 	\item[FD01] Login to Matrix  
 		\begin{sloppypar}
@@ -120,9 +126,9 @@ Therefore, we propose our solution: MatPay. MatPay is an automatic payment split
 			The user MUST be able to view and settle transactions in the most simplified way, that is, debts with each other are cancelled and the number of observed transactions are at minimum.
 		\end{sloppypar}
 \end{itemize}
-\subsubsection{Non-Functional Requirements}
+\subsubsection{\Glspl{nfr}}
 \subsection{Desired Criteria}
-\subsubsection{Functional Requirements}
+\subsubsection{\Glspl{fr}}
 \begin{itemize}
 	\item[FD09] Transaction Approval
 		\begin{sloppypar}
@@ -149,10 +155,10 @@ Therefore, we propose our solution: MatPay. MatPay is an automatic payment split
 			The user (with sufficient permissions) MUST be able to manage rooms like in Matrix.
 		\end{sloppypar}
 \end{itemize}
-\subsubsection{Non-Functional Requirements}
+\subsubsection{\Glspl{nfr}}
 \subsection{Delimitation Criteria}
-\subsubsection{Functional Requirements}
-\subsubsection{Non-Functional Requirements}
+\subsubsection{\Glspl{fr}}
+\subsubsection{\Glspl{nfr}}
 
 
 
@@ -259,178 +265,178 @@ The History is a list of transactions that are at least "Defined" (not in the "N
 If a transaction is an old unmodified transaction for a newer transaction, the program MAY not display it. 
 \subsubsection{Balance}
 The balance is the "execution result" of all approved and frozen transactions until a certain moment for a user. For every (approved or frozen) transaction A -> B with Amount X, a +X MUST be recorded on A's balance and a -X MUST be recorded on B's balance. Therefore, a positive number means "oweing" and a negative number means "requesting" in general. 
-\subsection{Epics}
+\subsection{\Glspl{ep}}
 
-\subsubsection{Epic: Login Procedure}
+\subsubsection{\Gls{ep}: Login Procedure}
 \begin{itemize}
 	\item Description:
 	The user MUST be able to login using his/her existing Matrix account with username, password and homeserver.
-	\item Dependency on other Epics:
+	\item \Glspl{d-e}:
 	\begin{itemize}
 		\item None
 	\end{itemize}
-	\item Related Functional Requirements:
+	\item \Glspl{r-fr}:
 	\begin{itemize}
 		\item FD01
 	\end{itemize}
-	\item Related Non-Functional Requirements:
+	\item Related \Glspl{nfr}:
 \end{itemize}
 
-\subsubsection{Epic: Create Payment Group}
+\subsubsection{\Gls{ep}: Create Payment Group}
 \begin{itemize}
 	\item Description:
 	The user MUST be able to create a new payment group.
-	\item Dependency on other Epics:
+	\item \Glspl{d-e}:
 	\begin{itemize}
 		\item Load user state
 	\end{itemize}
-	\item Related Functional Requirements:
+	\item \Glspl{r-fr}:
 	\begin{itemize}
 		\item FD03
 		\item FD04
 	\end{itemize}
-	\item Related Non-Functional Requirements:
+	\item Related \Glspl{nfr}:
 \end{itemize}
 
-\subsubsection{Epic: Invite others to Payment Group}
+\subsubsection{\Gls{ep}: Invite others to Payment Group}
 \begin{itemize}
 	\item Description:
 	The user MUST be able to invite other user to the Payment Group.
-	\item Dependency on other Epics:
+	\item \Glspl{d-e}:
 	\begin{itemize}
 		\item Load user state
 	\end{itemize}
-	\item Related Functional Requirements:
+	\item \Glspl{r-fr}:
 	\begin{itemize}
 		\item FD03
 	\end{itemize}
-	\item Related Non-Functional Requirements:
+	\item Related \Glspl{nfr}:
 \end{itemize}
 
-\subsubsection{Epic: Permission management}
+\subsubsection{\Gls{ep}: Permission management}
 \begin{itemize}
 	\item Description:
 	The user MUST be able to manage the permission for group members if he/she is an administrator.
-	\item Dependency on other Epics:
+	\item \Glspl{d-e}:
 	\begin{itemize}
 		\item Load user state
 	\end{itemize}
-	\item Related Functional Requirements:
+	\item \Glspl{r-fr}:
 	\begin{itemize}
 		\item FD14
 	\end{itemize}
-	\item Related Non-Functional Requirements:
+	\item Related \Glspl{nfr}:
 \end{itemize}
 
-\subsubsection{Epic: Input Transaction Information}
+\subsubsection{\Gls{ep}: Input Transaction Information}
 \begin{itemize}
 	\item Description:
-	The user MUST be able to input relevent transaction information after joining a Payment Group.
-	\item Dependency on other Epics:
+	The user MUST be able to input relevant transaction information after joining a Payment Group.
+	\item \Glspl{d-e}:
 	\begin{itemize}
 		\item Join/Leave Payment Group
 	\end{itemize}
-	\item Related Functional Requirements:
+	\item \Glspl{r-fr}:
 	\begin{itemize}
 		\item FD02
 		\item FD04
 		\item FD15
 	\end{itemize}
-	\item Related Non-Functional Requirements:
+	\item Related \Glspl{nfr}:
 \end{itemize}
 
-\subsubsection{Epic: Define payment split methods/percentages}
+\subsubsection{\Gls{ep}: Define Payment Split Configuration}
 \begin{itemize}
 	\item Description:
 	The user MUST be able to set split configurations for one-to-many transactions.
-	\item Dependency on other Epics:
+	\item \Glspl{d-e}:
 	\begin{itemize}
 		\item Input Transaction Information
 	\end{itemize}
-	\item Related Functional Requirements:
+	\item \Glspl{r-fr}:
 	\begin{itemize}
 		\item FD04
 		\item FD06
 	\end{itemize}
-	\item Related Non-Functional Requirements:
+	\item Related \Glspl{nfr}:
 \end{itemize}
 
-\subsubsection{Epic: Store transaction information}
+\subsubsection{\Gls{ep}: Store Transaction Information}
 \begin{itemize}
 	\item Description:
 	The transaction information MUST be stored in Matrix and persists.
-	\item Dependency on other Epics:
+	\item \Glspl{d-e}:
 	\begin{itemize}
 		\item Define payment split methods/percentages
 	\end{itemize}
-	\item Related Functional Requirements:
+	\item \Glspl{r-fr}:
 	\begin{itemize}
 		\item FD04
 		\item FD09
 	\end{itemize}
-	\item Related Non-Functional Requirements:
+	\item Related \Glspl{nfr}:
 \end{itemize}
 
-\subsubsection{Epic: Recall transaction history}
+\subsubsection{\Gls{ep}: Recall Transaction History}
 \begin{itemize}
 	\item Description:
-	A user MUST be able to recall all trasactions history.
-	\item Dependency on other Epics:
+	A user MUST be able to recall all transaction history.
+	\item \Glspl{d-e}:
 	\begin{itemize}
 		\item Store tx information
 		\item Transaction Approval
 	\end{itemize}
-	\item Related Functional Requirements:
+	\item \Glspl{r-fr}:
 	\begin{itemize}
 		\item FD10
 		\item FD12
 	\end{itemize}
-	\item Related Non-Functional Requirements:
+	\item Related \Glspl{nfr}:
 \end{itemize}
 
-\subsubsection{Epic: Modify Transaction Before Settlement}
+\subsubsection{\Gls{ep}: Modify Transaction Before Settlement}
 \begin{itemize}
 	\item Description:
 	The user MUST be able to perform modifications to the transaction after it was already set up, before settlement.
-	\item Dependency on other Epics:
+	\item \Glspl{d-e}:
 	\begin{itemize}
 		\item Transaction Approval
 	\end{itemize}
-	\item Related Functional Requirements:
+	\item \Glspl{r-fr}:
 	\begin{itemize}
 		\item FD04
 		\item FD11
 	\end{itemize}
-	\item Related Non-Functional Requirements:
+	\item Related \Glspl{nfr}:
 \end{itemize}
 
-\subsubsection{Epic: Calculate Balance from History}
+\subsubsection{\Gls{ep}: Calculate Balance from History}
 \begin{itemize}
 	\item Description:
 	A user MUST be able to calculate the balance from his/her transactions until any moment.
-	\item Dependency on other Epics:
+	\item \Glspl{d-e}:
 	\begin{itemize}
 		\item Recall transaction history
 	\end{itemize}
-	\item Related Functional Requirements:
+	\item \Glspl{r-fr}:
 	\begin{itemize}
 		\item FD10
 		\item FD12
 	\end{itemize}
-	\item Related Non-Functional Requirements:
+	\item Related \Glspl{nfr}:
 \end{itemize}
 
 
 
 
 
-\subsection{User Stories}
+\subsection{\Glspl{us}}
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
 As an anonymous(not logged in) user, I can use my username, homeserver and password to login, after which I would be authenticated.
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 	\begin{itemize}
 		\item Login Procedure
 	\end{itemize}
@@ -453,11 +459,11 @@ As an anonymous(not logged in) user, I can use my username, homeserver and passw
 	
 \end{enumerate}
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
 As a new user, I am able to know how to register a new account.
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 \begin{itemize}
 	\item Login Procedure
 \end{itemize}
@@ -479,11 +485,11 @@ As a new user, I am able to know how to register a new account.
 
 
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
 As an user in a payment room, I can invite other users to this room. 
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 	\begin{itemize}
 		\item Invite others to Payment Group
 	\end{itemize}
@@ -504,11 +510,11 @@ As an user in a payment room, I can invite other users to this room.
 	
 \end{enumerate}
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
  As a logged-in user, I can create my own payment group. 
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 	\begin{itemize}
 		\item Creating Payment Group
 	\end{itemize}
@@ -529,11 +535,11 @@ As an user in a payment room, I can invite other users to this room.
 
 \end{enumerate}
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
  As an administrator of the room, I can promote other members of the group to be an administrator. 
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 	\begin{itemize}
 		\item Permission management
 	\end{itemize}
@@ -552,13 +558,13 @@ As an user in a payment room, I can invite other users to this room.
 
 \end{enumerate}
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
 As an administrator of the room, I can kick members out of payment group.  
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 	\begin{itemize}
-		\item Permission management
+		\item Permission Management
 	\end{itemize}
 \paragraph{Detailed Requirements}
 
@@ -573,17 +579,17 @@ As an administrator of the room, I can kick members out of payment group.
 
 \begin{enumerate}
 	\item If the user lacks sufficient permission, an error report MUST be given. The user interface MAY forbid such action in the first place.
-	\item The kicked user MAY rejoin the group later(see also Epic "Invite others to Payment Group", "Join/Leave Payment Group")
-	\item If the user participates in an open transaction that is not yet settled and he/she is being kicked, the early leave settlement must be executed (see also Epic "Join/Leave Payment Group").
+	\item The kicked user MAY rejoin the group later(see also \Gls{ep} "Invite others to Payment Group", "Join/Leave Payment Group")
+	\item If the user participates in an open transaction that is not yet settled and he/she is being kicked, the early leave settlement must be executed (see also \Gls{ep} "Join/Leave Payment Group").
 \end{enumerate}
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
 As an administrator of the room, I can ban members out of payment group. 
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 	\begin{itemize}
-		\item Permission management
+		\item Permission Management
 	\end{itemize}
 \paragraph{Detailed Requirements}
 
@@ -598,15 +604,15 @@ As an administrator of the room, I can ban members out of payment group.
 
 \begin{enumerate}
 	\item If the user lacks sufficient permission, an error report MUST be given. The user interface MAY forbid such action in the first place.
-	\item The banned user MUST NOT rejoin the group later(see also Epic "Invite others to Payment Group", "Join/Leave Payment Group").
-	\item If the user participates in an open transaction that is not yet settled and he/she is being banned, the early leave settlement must be executed (see also Epic "Join/Leave Payment Group").
+	\item The banned user MUST NOT rejoin the group later(see also \Gls{ep} "Invite others to Payment Group", "Join/Leave Payment Group").
+	\item If the user participates in an open transaction that is not yet settled and he/she is being banned, the early leave settlement must be executed (see also \Gls{ep} "Join/Leave Payment Group").
 \end{enumerate}
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
 As an user in a payment room, I am able to input relevant transaction information of a one-to-one transaction in any payment group I joined.
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 	\begin{itemize}
 		\item Input Transaction Information
 	\end{itemize}
@@ -636,11 +642,11 @@ As an user in a payment room, I am able to input relevant transaction informatio
 	\item If any input is empty, an user interface hint SHOULD be given. 
 \end{enumerate}
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
 As an user in a payment room, I am able to input relevant transaction information of a one-to-many transaction in any payment group I joined.
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 	\begin{itemize}
 		\item Input Transaction Information
 	\end{itemize}
@@ -672,11 +678,11 @@ As an user in a payment room, I am able to input relevant transaction informatio
 	\item If any input is empty, an user interface hint SHOULD be given. 
 \end{enumerate}
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
 As an user in a payment room, while entering information on a tx, I am able to clear the input of the new transaction.
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 	\begin{itemize}
 		\item Input Transaction Information
 	\end{itemize}
@@ -692,13 +698,13 @@ As an user in a payment room, while entering information on a tx, I am able to c
 	\item If the information is cleared, the transaction MUST not be stored.
 \end{enumerate}
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
 As an user in a payment room, after inputting basic transaction information for a one-to-many transaction, I am able to set a split configuration of a transaction.
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 	\begin{itemize}
-		\item Define payment split methods/percentages
+		\item Define Payment Split Configuration
 	\end{itemize}
 \paragraph{Detailed Requirements}
 
@@ -720,13 +726,13 @@ As an user in a payment room, after inputting basic transaction information for 
 	\item If the split configuration is not correct, an error report MUST be given.
 \end{enumerate}
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
-As an user after inputing relevant information of a tx, Matrix will store them.
-\paragraph{Related Epics}
+As an user after inputting relevant information of a tx, Matrix will store them.
+\paragraph{\Glspl{r-e}}
 	\begin{itemize}
-		\item store transaction information
+		\item Store Transaction Information
 	\end{itemize}
 \paragraph{Detailed Requirements}
 
@@ -739,19 +745,19 @@ As an user after inputing relevant information of a tx, Matrix will store them.
 	\item The verified tx MUST be uploaded to Matrix.
 \end{enumerate}
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
  As an user that participates in a payment group, I can see my transaction history until now.
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 	\begin{itemize}
-		\item Recall transaction history
+		\item Recall Transaction History
 	\end{itemize}
 \paragraph{Detailed Requirements}
 
 \begin{enumerate}
-	\item The user MUST be able to see all trasactions which he/she participates in.
-	\item The displayed trasaction MUST contain all 5 atrributes of a transaction.
+	\item The user MUST be able to see all transactions which he/she participates in.
+	\item The displayed transaction MUST contain all 5 attributes of a transaction.
 	\item If the transaction is a one-to-many transaction, the user MUST see the original (regrouped) form.
 	\item If the transaction is a one-to-many transaction, the user MUST see split configuration.
 
@@ -762,18 +768,18 @@ As an user after inputing relevant information of a tx, Matrix will store them.
 \begin{enumerate}
 	\item If a user does not participate in a transaction, this transaction MUST NOT be given in history.
 	\item If there is no transaction to display, an empty history MUST be given. An user interface hint MAY be given.
-	\item The showed transaction MUST only contain the newest state, that is, all old transactions before modification MUST be discarded(see also Epic "Change transaction before settlement").
+	\item The showed transaction MUST only contain the newest state, that is, all old transactions before modification MUST be discarded(see also \Gls{ep} "Change transaction before settlement").
 
 
 \end{enumerate}
 
 
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
 As an user who is part of a transaction, I can change the transaction amount and the split configuration before it is settled.
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 \begin{itemize}
 	\item Modify Transaction Before Settlement
 \end{itemize}
@@ -801,11 +807,11 @@ As an user who is part of a transaction, I can change the transaction amount and
 	
 \end{enumerate}
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
 As an user who is part of a transaction that was modified, I can approve the modification or reject them.
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 \begin{itemize}
 	\item Modify Transaction Before Settlement
 	\item Transaction Approval
@@ -827,11 +833,11 @@ As an user who is part of a transaction that was modified, I can approve the mod
 	
 \end{enumerate}
 
-\subsubsection{User Story}
+\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
 A user who has joined at least 1 payment room can check the balance of his account until any moment.
-\paragraph{Related Epics}
+\paragraph{\Glspl{r-e}}
 	\begin{itemize}
 		\item Calculate Balance from History
 	\end{itemize}
