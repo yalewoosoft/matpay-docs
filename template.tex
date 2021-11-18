@@ -282,6 +282,21 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\item Related \Glspl{nfr}:
 \end{itemize}
 
+\subsubsection{\Gls{ep}: Load User State}
+\begin{itemize}
+	\item Description:
+	The user MUST be presented with the latest state and information about his/her account, including but not limited to chatting information and transaction information.
+	\item \Glspl{d-e}:
+	\begin{itemize}
+		\item None
+	\end{itemize}
+	\item \Glspl{r-fr}:
+	\begin{itemize}
+		\item None
+	\end{itemize}
+	\item Related \Glspl{nfr}:
+\end{itemize}
+
 \subsubsection{\Gls{ep}: Create Payment Group}
 \begin{itemize}
 	\item Description:
@@ -515,7 +530,100 @@ As a new user, I am able to know how to register a new account.
 	
 \end{enumerate}
 
+\subsubsection{\Gls{us}}
 
+\paragraph{Introduction}
+As a logged-in user, I am able to read the latest messages and transactions after logging in. 
+\paragraph{\Glspl{r-e}}
+	\begin{itemize}
+		\item Load User State
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be presented with the latest state and information of the Matrix server immediately after finishing the login procedure, including but not limited to: 
+	\begin{itemize}
+	\item Account information(Personal Profile, Avatar, etc.)
+	\item Room Information(Room membership, etc.)
+	\item Chat Information(chat log, etc.)
+	\item Transaction Information
+	\end{itemize}
+	\item Any old information (that is, not the latest on Matrix server) SHOULD NOT be presented. The client MAY archive old  information.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If the latest state is not reachable, an error report SHOULD be given. The client MAY continue display the old state.
+	\item If old state exists on the client and the new state is reachable, the client MUST replace them with the new state. 
+	
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
+As a user who is in a payment room, I am able to refresh manually to get the latest messages and transactions.
+\paragraph{\Glspl{r-e}}
+	\begin{itemize}
+		\item Load User State
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+    \item A control MUST be given to refresh. The client MAY use browser control.
+	\item The user MUST be presented with the latest state and information of the Matrix server after initiating the refresh, including but not limited to:
+	\begin{itemize}
+	\item Account information(Personal Profile, Avatar, etc.)
+	\item Room Information(Room membership, etc.)
+	\item Chat Information(chat log, etc.)
+	\item Transaction Information
+	\end{itemize}
+	\item Any old information (that is, not the latest on Matrix server) SHOULD NOT be presented. The client MAY archive old  information.
+	\item The user MAY be able to partially refresh state, that is, only refresh information that is related with a specific room.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If the latest state is not reachable, an error report SHOULD be given. The client MAY continue display the old state.
+	\item If old state exists on the client and the new state is reachable, the client MUST replace them with the new state. 
+	\item If partial refresh is requested, the client SHOULD only refresh the specified part.
+	
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
+As a logged-in user, I am able to receive the latest messages and transactions periodically, without manual operation. 
+\paragraph{\Glspl{r-e}}
+	\begin{itemize}
+		\item Load User State
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+    \item The user MUST NOT be able to interfere the automatic refresh process.
+    \item The user MUST NOT be able to start this process manually.
+	\item The user MUST be presented with the latest state and information of the Matrix server after the periodical refresh, including but not limited to:
+	\begin{itemize}
+	\item Account information(Personal Profile, Avatar, etc.)
+	\item Room Information(Room membership, etc.)
+	\item Chat Information(chat log, etc.)
+	\item Transaction Information
+	\end{itemize}
+	\item Any old information (that is, not the latest on Matrix server) SHOULD NOT be presented. The client MAY archive old  information.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If the latest state is not reachable, an error report MAY NOT be given. The client SHOULD continue display the old state.
+	\item If old state exists on the client and the new state is reachable, the client MUST replace them with the new state. 
+	
+\end{enumerate}
 
 \subsubsection{\Gls{us}}
 
