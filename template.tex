@@ -334,7 +334,7 @@ The balance is the "execution result" of all approved and frozen transactions un
 	A user MUST be able to sent chat messages in group.
 	\item \Glspl{d-e}:
 	\begin{itemize}
-		\item Get chatlog for every room
+		\item Get chat log for every room
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
@@ -646,14 +646,14 @@ As an administrator of the room, I can ban members out of payment group.
  As a user who joined a payment group, I can send normal chat messages to the group.
 \paragraph{\Glspl{r-e}}
 	\begin{itemize}
-		\item send chat messages
+		\item Send Chat Messages
 	\end{itemize}
 \paragraph{Detailed Requirements}
 
 \begin{enumerate}
 	\item The user MUST be able to type in chat content through an input.
 	\item The chat message sent MUST satisfy the standard Matrix chat message specification.
-	\item The chat message MUST be displayed in the chatlog(see also Epic "Get chatlog for every room").
+	\item The chat message MUST be displayed in the chat log(see also Epic "Get chat log for every room").
 	
 \end{enumerate}
 
@@ -835,18 +835,18 @@ As an user after inputting relevant information of a tx, Matrix will store them.
  As a user who participates in a group, I can read chat messages and transactions together in the chatroom.
 \paragraph{\Glspl{r-e}}
 	\begin{itemize}
-		\item Display transaction in chat
+		\item Display Transaction in Chat
 	\end{itemize}
 \paragraph{Detailed Requirements}
 
 \begin{enumerate}
-	\item The user MUST be able to see all trasactions in which he/she participates in. The user MAY see other irrelevant transactions in the same room.
+	\item The user MUST be able to see all transactions in which he/she participates in. The user MAY see other irrelevant transactions in the same room.
 	\item The information of the displayed transaction MUST be summarized in a text message.
 	\item The message containing the tx SHOULD satisfy the standard Matrix chat message specification. It SHOULD be distinguished from normal chat messages.
-	\item The displayed transaction MAY contain all 5 atrributes of a tx.
+	\item The displayed transaction MAY contain all 5 attributes of a transaction.
 	\item If the transaction is a one-to-many transaction, the other users MUST see the original (regrouped) form.
 	\item If the transaction is a one-to-many transaction, the other user MUST see split configuration.
--   \item The chat messages MUST be displayed in the chatlog(see also Epic "Get chatlog for every room").
+    \item The chat messages MUST be displayed in the chat log(see also Epic "Get chat log for every room").
 
 \end{enumerate}
 
