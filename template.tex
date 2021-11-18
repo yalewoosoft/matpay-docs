@@ -328,6 +328,21 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\item Related \Glspl{nfr}:
 \end{itemize}
 
+\subsubsection{\Gls{ep}: Send chat messages}
+\begin{itemize}
+	\item Description:
+	A user MUST be able to sent chat messages in group.
+	\item \Glspl{d-e}:
+	\begin{itemize}
+		\item Get chatlog for every room
+	\end{itemize}
+	\item \Glspl{r-fr}:
+	\begin{itemize}
+		\item FD03
+	\end{itemize}
+	\item Related \Glspl{nfr}:
+\end{itemize}
+
 \subsubsection{\Gls{ep}: Input Transaction Information}
 \begin{itemize}
 	\item Description:
@@ -390,6 +405,23 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\begin{itemize}
 		\item FD10
 		\item FD12
+	\end{itemize}
+	\item Related \Glspl{nfr}:
+\end{itemize}
+
+\subsubsection{\Gls{ep}: Display transaction in chat}
+\begin{itemize}
+	\item Description:
+    Transactions SHOULD also be displayed alongside chat messages in the chat panel.
+	\item \Glspl{d-e}:
+	\begin{itemize}
+		\item Get chatlog for every room
+		\item Recall transaction history
+	\end{itemize}
+	\item \Glspl{r-fr}:
+	\begin{itemize}
+		\item FD03
+		\item FD13
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 \end{itemize}
@@ -611,6 +643,30 @@ As an administrator of the room, I can ban members out of payment group.
 \subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
+ As a user who joined a payment group, I can send normal chat messages to the group.
+\paragraph{\Glspl{r-e}}
+	\begin{itemize}
+		\item send chat messages
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to type in chat content through an input.
+	\item The chat message sent MUST satisfy the standard Matrix chat message specification.
+	\item The chat message MUST be displayed in the chatlog(see also Epic "Get chatlog for every room").
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item The behaviour of chat message sending SHOULD conform to Matrix specification. 
+	\item If an error specified in Matrix Specification occurred, an error report MUST be given. 
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
 As an user in a payment room, I am able to input relevant transaction information of a one-to-one transaction in any payment group I joined.
 \paragraph{\Glspl{r-e}}
 	\begin{itemize}
@@ -770,6 +826,36 @@ As an user after inputting relevant information of a tx, Matrix will store them.
 	\item If there is no transaction to display, an empty history MUST be given. An user interface hint MAY be given.
 	\item The showed transaction MUST only contain the newest state, that is, all old transactions before modification MUST be discarded(see also \Gls{ep} "Change transaction before settlement").
 
+
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
+ As a user who participates in a group, I can read chat messages and transactions together in the chatroom.
+\paragraph{\Glspl{r-e}}
+	\begin{itemize}
+		\item Display transaction in chat
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to see all trasactions in which he/she participates in. The user MAY see other irrelevant transactions in the same room.
+	\item The information of the displayed transaction MUST be summarized in a text message.
+	\item The message containing the tx SHOULD satisfy the standard Matrix chat message specification. It SHOULD be distinguished from normal chat messages.
+	\item The displayed transaction MAY contain all 5 atrributes of a tx.
+	\item If the transaction is a one-to-many transaction, the other users MUST see the original (regrouped) form.
+	\item If the transaction is a one-to-many transaction, the other user MUST see split configuration.
+-   \item The chat messages MUST be displayed in the chatlog(see also Epic "Get chatlog for every room").
+
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If an error specified in Matrix Specification occurred, an error report MUST be given.
+	\item The displayed transaction MUST contain the newest state. It MAY still display all transactions before modification for chat message archiving(see also Epic "Change transaction before settlement").
+	
 
 \end{enumerate}
 
