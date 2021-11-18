@@ -476,10 +476,10 @@ The balance is the "execution result" of all approved and frozen transactions un
 \subsubsection{\Gls{ep}: Transaction Settlement, Freezing}
 \begin{itemize}
 	\item Description:
-	A participating user MUST be able to choose to settle open transaction with other users.
+	A participating user MUST be able to choose to settle open transactions with other users.
 	\item  \Glspl{d-e}:
 	\begin{itemize}
-		\item Optimization/Minimal Tx amount
+		\item Transaction Optimization
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
@@ -1073,7 +1073,7 @@ A user who has joined at least 1 payment room can check the balance of his accou
 \subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
-As a user who has open transactions with other users, I can manually settle with them.
+As an user who has open transactions with other users, I can manually settle with them.
 \paragraph{\Glspl{r-e}}
 \begin{itemize}
 	\item Transaction Settlement, Freezing
@@ -1081,9 +1081,9 @@ As a user who has open transactions with other users, I can manually settle with
 \paragraph{Detailed Requirements}
 
 \begin{enumerate}
-	\item A tx MUST only be settled by the receiving side of all open transactions, that is, the user with a negative balance..
-	\item A settlement tx SHOULD be an one-to-one tx(see Definition "Transaction Settlement").
-	\item After settlement the tx MUST enter Frozen state, and thus cannot be modified anymore.
+	\item A transaction MUST only be settled by the receiving side of all open transactions, that is, the user with a negative balance.
+	\item A settlement transaction SHOULD be an one-to-one transaction(see Definition "Transaction Settlement").
+	\item After settlement the transaction MUST enter "Frozen" state, and thus cannot be modified anymore.
 	
 \end{enumerate}
 
