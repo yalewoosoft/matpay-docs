@@ -355,6 +355,39 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\item Related Non-Functional Requirements:
 \end{itemize}
 
+\subsubsection{Epic: Store transaction information}
+\begin{itemize}
+	\item Description:
+	The transaction information MUST be stored in Matrix and persists.
+	\item Dependency on other Epics:
+	\begin{itemize}
+		\item Define payment split methods/percentages
+	\end{itemize}
+	\item Related Functional Requirements:
+	\begin{itemize}
+		\item FD04
+		\item FD09
+	\end{itemize}
+	\item Related Non-Functional Requirements:
+\end{itemize}
+
+\subsubsection{Epic: Recall transaction history}
+\begin{itemize}
+	\item Description:
+	A user MUST be able to recall all trasactions history.
+	\item Dependency on other Epics:
+	\begin{itemize}
+		\item Store tx information
+		\item Transaction Approval
+	\end{itemize}
+	\item Related Functional Requirements:
+	\begin{itemize}
+		\item FD10
+		\item FD12
+	\end{itemize}
+	\item Related Non-Functional Requirements:
+\end{itemize}
+
 \subsubsection{Epic: Modify Transaction Before Settlement}
 \begin{itemize}
 	\item Description:
@@ -371,6 +404,21 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\item Related Non-Functional Requirements:
 \end{itemize}
 
+\subsubsection{Epic: Calculate Balance from History}
+\begin{itemize}
+	\item Description:
+	A user MUST be able to calculate the balance from his/her transactions until any moment.
+	\item Dependency on other Epics:
+	\begin{itemize}
+		\item Recall transaction history
+	\end{itemize}
+	\item Related Functional Requirements:
+	\begin{itemize}
+		\item FD10
+		\item FD12
+	\end{itemize}
+	\item Related Non-Functional Requirements:
+\end{itemize}
 
 
 
@@ -675,6 +723,55 @@ As an user in a payment room, after inputting basic transaction information for 
 \subsubsection{User Story}
 
 \paragraph{Introduction}
+As an user after inputing relevant information of a tx, Matrix will store them.
+\paragraph{Related Epics}
+	\begin{itemize}
+		\item store transaction information
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The program MUST check that the participants, the amount, the description and the Split Configuration are not empty.
+	\item The program MUST check that the participants are in the room.
+	\item The program MUST check that the amount is positive.
+	\item The program MUST check that the Split Configuration is correct.
+	\item The program MUST add a timestamp to the tx and set it to now.
+	\item The verified tx MUST be uploaded to Matrix.
+\end{enumerate}
+
+\subsubsection{User Story}
+
+\paragraph{Introduction}
+ As an user that participates in a payment group, I can see my transaction history until now.
+\paragraph{Related Epics}
+	\begin{itemize}
+		\item Recall transaction history
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to see all trasactions which he/she participates in.
+	\item The displayed trasaction MUST contain all 5 atrributes of a transaction.
+	\item If the transaction is a one-to-many transaction, the user MUST see the original (regrouped) form.
+	\item If the transaction is a one-to-many transaction, the user MUST see split configuration.
+
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If a user does not participate in a transaction, this transaction MUST NOT be given in history.
+	\item If there is no transaction to display, an empty history MUST be given. An user interface hint MAY be given.
+	\item The showed transaction MUST only contain the newest state, that is, all old transactions before modification MUST be discarded(see also Epic "Change transaction before settlement").
+
+
+\end{enumerate}
+
+
+
+\subsubsection{User Story}
+
+\paragraph{Introduction}
 As an user who is part of a transaction, I can change the transaction amount and the split configuration before it is settled.
 \paragraph{Related Epics}
 \begin{itemize}
@@ -728,6 +825,32 @@ As an user who is part of a transaction that was modified, I can approve the mod
 	\item The modifying user MUST NOT be notified to accept or reject.
 	
 	
+\end{enumerate}
+
+\subsubsection{User Story}
+
+\paragraph{Introduction}
+A user who has joined at least 1 payment room can check the balance of his account until any moment.
+\paragraph{Related Epics}
+	\begin{itemize}
+		\item Calculate Balance from History
+	\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to specify a moment to calculate the balance until that point through a user control.
+	\item The user MUST be able to see his/her own balance until the given moment.
+	\item The balance MUST only contain approved and frozen transactions.
+	\item The calculated balance MUST match the execution result of all transactions until the given moment.
+
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item The balance MUST NOT contain transactions not involving the user logged in. 
+	\item If there is no transaction to calculate, then the balance MUST be given as 0.
+
 \end{enumerate}
 
 \section{Summary}
