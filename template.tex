@@ -407,6 +407,21 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\item Related \Glspl{nfr}:
 \end{itemize}
 
+\subsubsection{\Gls{ep}: Transaction Approval}
+\begin{itemize}
+	\item Description:
+	A transaction MUST be approved by all participants.
+	\item \Glspl{d-e}:
+	\begin{itemize}
+		\item Store transaction information
+	\end{itemize}
+	\item \Glspl{r-fr}:
+	\begin{itemize}
+		\item FD09
+	\end{itemize}
+	\item Related \Glspl{nfr}:
+\end{itemize}
+
 \subsubsection{\Gls{ep}: Recall Transaction History}
 \begin{itemize}
 	\item Description:
@@ -963,6 +978,107 @@ As an user after inputting relevant information of a tx, Matrix will store them.
 \subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
+As a participating user of a transaction, I must approve it before it takes effect.
+\paragraph{\Glspl{r-e}}
+\begin{itemize}
+	\item Transaction Approval
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item All participants MUST be notified to approve except the creator (See also Definition "Transaction Approval").
+	\item There MUST be an input option for approval.
+	\item All participants MUST approve the transaction for it to be approved.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If one or more user reject the tx, it MUST NOT be able to enter "Approved" state anymore.
+	\item If all users approved the tx, it MUST enter "Approved" state.
+	\item If someone makes modifications to the tx, it MUST return to the "Defined" state (See also Definition "Transaction Approval").
+	
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
+As a participating user of a transaction, I can reject it before it takes effect.
+\paragraph{\Glspl{r-e}}
+\begin{itemize}
+	\item Transaction Approval
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item All participants MUST be notified to approve except the creator (See also Definition "Transaction Approval").
+	\item There MUST be an input option for rejection.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If one or more user reject the transaction, it MUST enter "Rejected" state.
+	
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
+As a participating user of a transaction, if someone modifies the transaction, I must approve it before it takes effect.
+\paragraph{\Glspl{r-e}}
+\begin{itemize}
+	\item Transaction Approval
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item All participants MUST be notified to approve except the modifier (See also Definition "Transaction Approval").
+	\item All participants MUST have an overview over what was changed.
+	\item There MUST be an input option for approval.
+	\item All participants MUST approve for the changes to be approved.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If all users approved the modification, it MUST enter "Approved" state.
+	\item If all users approved the modification, the old transaction before modification MUST enter state "Rejected".
+	\item If someone makes modifications to the transaction, it MUST return to the "Defined" state (See also Definition "Transaction Approval").
+	
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
+As a participating user of a transaction, if someone modifies the transaction, I can reject it before it takes effect.
+\paragraph{\Glspl{r-e}}
+\begin{itemize}
+	\item Transaction Approval
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item All participants MUST be notified to approve except the modifier (See also Definition "Transaction Approval").
+	\item All participants MUST have an overview over what was changed.
+	\item There MUST be an input option for rejection.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If one or more user reject the tx, it MUST enter "Rejected" state.
+	\item If one or more user reject the tx, the old tx before modification MUST be set to state "Approved" and continue to take effect. The rejected modification MAY be set to "Rejected" and stored for archive purposes.
+	
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
  As an user that participates in a payment group, I can see my transaction history until now.
 \paragraph{\Glspl{r-e}}
 	\begin{itemize}
@@ -984,7 +1100,6 @@ As an user after inputting relevant information of a tx, Matrix will store them.
 	\item If a user does not participate in a transaction, this transaction MUST NOT be given in history.
 	\item If there is no transaction to display, an empty history MUST be given. An user interface hint MAY be given.
 	\item The showed transaction MUST only contain the newest state, that is, all old transactions before modification MUST be discarded(see also \Gls{ep} "Change transaction before settlement").
-
 
 \end{enumerate}
 
