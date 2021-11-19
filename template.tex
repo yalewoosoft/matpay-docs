@@ -748,6 +748,80 @@ As an user in a payment room, I can invite other users to this room.
 \subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
+As a logged-in user, after receiving an inviation, I am able to join a Payment Group.
+\paragraph{\Glspl{r-e}}
+\begin{itemize}
+	\item Join Payment Group(Room)
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to see a control when other users invite him/her.
+	\item The user MUST be able to accept the invitation by clicking on a control.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item The balance MUST NOT contain transactions not involving the user logged in. 
+	\item If there is no transaction to calculate, then the balance MUST be given as 0.
+	
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
+As a logged-in user, after receiving an inviation, I am able to reject an invitation.
+\paragraph{\Glspl{r-e}}
+\begin{itemize}
+	\item Join Payment Group(Room)
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to see a control when other users invite him/her.
+	\item The user MUST be able to reject the invitation by clicking on a control.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item The rejection MUST NOT create any side effects, that is, the user should behave as if he/she never received the invitation. 
+	
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
+As a user participating in a payment group, I am able to leave the room.
+\paragraph{\Glspl{r-e}}
+\begin{itemize}
+	\item Join Payment Group(Room)
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to leave the room through a user control. The control MAY be disabled if not all participating transactions in the room are settled, that is, the user has a nonzero balance.
+	\item All other users SHOULD be notified if a user left the room. 
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If the user leaves the room, he/she MUST not be able to perform any further transaction actions in this room.
+	\item If the user rejoins the room after leaving, transactions SHOULD behave as if he/she never left the room possibly except early leave settlement(see also Definition "Early Leave Settlement").
+	\item If the user leaves the room through other mechanisms that does not belong to this application(e.g. through Element), the application MUST behave as if the user left the room through this application, that is, the Early Leave Settlement MUST be triggered. 
+	
+\end{enumerate}
+
+
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
  As a logged-in user, I can create my own payment group. 
 \paragraph{\Glspl{r-e}}
 	\begin{itemize}
@@ -768,30 +842,6 @@ As an user in a payment room, I can invite other users to this room.
 	\item If the room is created, the room MUST be set to "private", that is, other users can only join by invitation.
 	\item If the user enters invalid input or the room cannot be created, an error report MUST be given.
 
-\end{enumerate}
-
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
-As a logged-in user, after receiving an inviation, I am able to join a Payment Group.
-\paragraph{\Glspl{r-e}}
-\begin{itemize}
-	\item Join Payment Group(Room)
-\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item The user MUST be able to see a control when other users invite him/her.
-	\item The user MUST be able to accept the invitation by clicking on a control.
-	
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item The balance MUST NOT contain transactions not involving the user logged in. 
-	\item If there is no transaction to calculate, then the balance MUST be given as 0.
-	
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
