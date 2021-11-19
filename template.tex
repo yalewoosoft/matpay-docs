@@ -328,6 +328,21 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\item Related \Glspl{nfr}:
 \end{itemize}
 
+\subsubsection{\Gls{ep}: Join Payment Group(Room)}
+\begin{itemize}
+	\item Description:
+	The user MUST be able to join a Payment Group(Room) when he/she received an invitation.
+	\item \Glspl{d-e}:
+	\begin{itemize}
+		\item None
+	\end{itemize}
+	\item \Glspl{r-fr}:
+	\begin{itemize}
+		\item None
+	\end{itemize}
+	\item Related \Glspl{nfr}:
+\end{itemize}
+
 \subsubsection{\Gls{ep}: Permission management}
 \begin{itemize}
 	\item Description:
@@ -673,6 +688,30 @@ As an user in a payment room, I can invite other users to this room.
 	\item If the room is created, the room MUST be set to "private", that is, other users can only join by invitation.
 	\item If the user enters invalid input or the room cannot be created, an error report MUST be given.
 
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
+As a logged-in user, after receiving an inviation, I am able to join a Payment Group.
+\paragraph{\Glspl{r-e}}
+\begin{itemize}
+	\item Join Payment Group(Room)
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST be able to see a control when other users invite him/her.
+	\item The user MUST be able to accept the invitation by clicking on a control.
+	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item The balance MUST NOT contain transactions not involving the user logged in. 
+	\item If there is no transaction to calculate, then the balance MUST be given as 0.
+	
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
