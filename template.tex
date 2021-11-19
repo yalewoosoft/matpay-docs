@@ -442,7 +442,7 @@ The balance is the "execution result" of all approved and frozen transactions un
 	A user MUST be able to recall all transaction history.
 	\item \Glspl{d-e}:
 	\begin{itemize}
-		\item Store tx information
+		\item Store transaction information
 		\item Transaction Approval
 	\end{itemize}
 	\item \Glspl{r-fr}:
@@ -941,8 +941,8 @@ As an user in a payment room, I am able to input relevant transaction informatio
 
 \begin{enumerate}
 	\item The user MUST be able to input transaction information in an input at a payment group.
-	\item The user MUST start inputting a tx manually, through a given user interface.
-	\item The user MUST be able to input all attributes of a tx, namely:
+	\item The user MUST start inputting a transaction manually, through a given user interface.
+	\item The user MUST be able to input all attributes of a transaction, namely:
 	
 	\begin{itemize}
 	\item From (exactly one user)
@@ -1002,7 +1002,7 @@ As an user in a payment room, I am able to input relevant transaction informatio
 \subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
-As an user in a payment room, while entering information on a tx, I am able to clear the input of the new transaction.
+As an user in a payment room, while entering information on a transaction, I am able to clear the input of the new transaction.
 \paragraph{\Glspl{r-e}}
 	\begin{itemize}
 		\item Input Transaction Information
@@ -1050,7 +1050,7 @@ As an user in a payment room, after inputting basic transaction information for 
 \subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
-As an user after inputting relevant information of a tx, Matrix will store them.
+As an user after inputting relevant information of a transaction, Matrix will store them.
 \paragraph{\Glspl{r-e}}
 	\begin{itemize}
 		\item Store Transaction Information
@@ -1062,8 +1062,8 @@ As an user after inputting relevant information of a tx, Matrix will store them.
 	\item The program MUST check that the participants are in the room.
 	\item The program MUST check that the amount is positive.
 	\item The program MUST check that the Split Configuration is correct.
-	\item The program MUST add a timestamp to the tx and set it to now.
-	\item The verified tx MUST be uploaded to Matrix.
+	\item The program MUST add a timestamp to the transaction and set it to now.
+	\item The verified transaction MUST be uploaded to Matrix.
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
@@ -1086,9 +1086,9 @@ As a participating user of a transaction, I must approve it before it takes effe
 \paragraph{User Acceptance Tests}
 
 \begin{enumerate}
-	\item If one or more user reject the tx, it MUST NOT be able to enter "Approved" state anymore.
-	\item If all users approved the tx, it MUST enter "Approved" state.
-	\item If someone makes modifications to the tx, it MUST return to the "Defined" state (See also Definition "Transaction Approval").
+	\item If one or more user reject the transaction, it MUST NOT be able to enter "Approved" state anymore.
+	\item If all users approved the transaction, it MUST enter "Approved" state.
+	\item If someone makes modifications to the transaction, it MUST return to the "Defined" state (See also Definition "Transaction Approval").
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
@@ -1157,8 +1157,8 @@ As a participating user of a transaction, if someone modifies the transaction, I
 \paragraph{User Acceptance Tests}
 
 \begin{enumerate}
-	\item If one or more user reject the tx, it MUST enter "Rejected" state.
-	\item If one or more user reject the tx, the old tx before modification MUST be set to state "Approved" and continue to take effect. The rejected modification MAY be set to "Rejected" and stored for archive purposes.
+	\item If one or more user reject the transaction, it MUST enter "Rejected" state.
+	\item If one or more user reject the transaction, the old transaction before modification MUST be set to state "Approved" and continue to take effect. The rejected modification MAY be set to "Rejected" and stored for archive purposes.
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
@@ -1199,7 +1199,7 @@ As a participating user of a transaction, if someone modifies the transaction, I
 \begin{enumerate}
 	\item The user MUST be able to see all transactions in which he/she participates in. The user MAY see other irrelevant transactions in the same room.
 	\item The information of the displayed transaction MUST be summarized in a text message.
-	\item The message containing the tx SHOULD satisfy the standard Matrix chat message specification. It SHOULD be distinguished from normal chat messages.
+	\item The message containing the transaction SHOULD satisfy the standard Matrix chat message specification. It SHOULD be distinguished from normal chat messages.
 	\item The displayed transaction MAY contain all 5 attributes of a transaction.
 	\item If the transaction is a one-to-many transaction, the other users MUST see the original (regrouped) form.
 	\item If the transaction is a one-to-many transaction, the other user MUST see split configuration.
@@ -1314,7 +1314,7 @@ As an user who participates in a payment group, I can see a graphical overview o
 \paragraph{User Acceptance Tests}
 
 \begin{enumerate}
-	\item If a tx is not yet marked as "Approved", then the graph MUST NOT contain this tx.
+	\item If a transaction is not yet marked as "Approved", then the graph MUST NOT contain this transaction.
 	\item If there is no transaction to display, a user interface hint SHOULD be given.
 	\item The graphical overview MUST NOT contain too many edges to display unreadable information.
 	
@@ -1395,8 +1395,8 @@ As an user who has open transactions with other users, I can manually settle wit
 
 \begin{enumerate}
 	\item If an user is not the receiving side, that is, he/she has a positive balance, he/she MUST NOT start settlement. The user interface SHOULD forbid this from happening. 
-	\item If a tx is settled, all previous open txs MUST be marked as frozen.
-	\item The settlement tx MUST be marked as frozen.
+	\item If a transaction is settled, all previous open transactions MUST be marked as frozen.
+	\item The settlement transaction MUST be marked as frozen.
 	
 \end{enumerate}
 
