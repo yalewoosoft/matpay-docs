@@ -357,6 +357,22 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\item Related \Glspl{nfr}:
 \end{itemize}
 
+\subsubsection{\Gls{ep}: Get chat log for every room}
+\begin{itemize}
+	\item Description:
+	The user MUST be able to read all chat messages sent in all rooms.
+	\item \Glspl{d-e}:
+	\begin{itemize}
+		\item Load User State
+	\end{itemize}
+	\item \Glspl{r-fr}:
+	\begin{itemize}
+		\item FD03
+		\item FD13
+	\end{itemize}
+	\item Related \Glspl{nfr}:
+\end{itemize}
+
 \subsubsection{\Gls{ep}: Send chat messages}
 \begin{itemize}
 	\item Description:
@@ -903,6 +919,30 @@ As an administrator of the room, I can ban members out of payment group.
 	\item If the user lacks sufficient permission, an error report MUST be given. The user interface MAY forbid such action in the first place.
 	\item The banned user MUST NOT rejoin the group later(see also \Gls{ep} "Invite others to Payment Group", "Join/Leave Payment Group").
 	\item If the user participates in an open transaction that is not yet settled and he/she is being banned, the early leave settlement must be executed (see also \Gls{ep} "Join/Leave Payment Group").
+\end{enumerate}
+
+\subsubsection{\Gls{us}}
+
+\paragraph{Introduction}
+As an user who participates in a room, I can see a full chat history of all conversations.
+\paragraph{\Glspl{r-e}}
+\begin{itemize}
+	\item Get chat log for every room
+\end{itemize}
+\paragraph{Detailed Requirements}
+
+\begin{enumerate}
+	\item The user MUST see all sent chat messages for all his rooms.
+	\item The storage and display of chat messages MUST conform with Matrix standard chat specification.
+	\item The chat messages MUST be updated and synchronized periodically with the server (See also Epic "Load User State").	
+\end{enumerate}
+
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item If the user is not in a group he/she MUST NOT be able to read chat messages from that group.
+	\item The client MUST be synchronized properly so that all sent messages are displayed and in the right order.
+	\item If an user leaves a room or gets banned he SHOULD no longer see the messages after leaving. He/She MAY read messages that exist before leaving. 
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
