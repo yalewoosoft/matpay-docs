@@ -252,9 +252,23 @@ Before state transfer starts, the transaction graph(see below) MUST be optimized
 Only the person that receives money, that is, the person who has a negative balance(see below) can perform the state transfer. The program MAY provide error feedback if another person tries to settle.
 
 The state transfer MUST be started manually. The user specifies 2 users in the room, noted as A and B, that currently participates in at least one transaction to start settlement. As a result of the optimization, at most N-1 edges exist in the optimized graph and therefore at most 1 edge can exist between A and B. If there is no edge between A and B, an error SHOULD be given to indicate that there is nothin to settle. For transaction:$A \rightarrow B, \mbox{ Amount } X$ in the graph, a new transaction: $B \rightarrow A, \mbox{ Amount } X$ MUST be created and set to "Frozen" state. This new transaction SHOULD include the world "Settlement" in the description. All current transactions in state "Approved" MUST be set to state "Frozen", including the transactions that don't include A and B as participants.
-\subsubsection{Settlement Information(Transaction Graph)}
 
+\paragraph{Special Settlement: Early Leave Settlement}
+Matrix itself has no permission management functionalities to prevent a user from leaving a room. Therefore, special state transfers are defined to perform a "clean exit" whenever a user tries to leave the room, either through MatPay or through other ordinary Matrix clients.
+
+When the user leaves the room, all other users MUST be notified. Then, a settlement MUST be performed between the leaving user and all other users. For instance, $A, B, C$ are in a room and C attempts to leave. Then the application automatically settles between $A, C$ and $B, C$ as if C manually settles with the other 2 users. The application MAY perform optimization to judge whether a settlement is necessary and ignore the unnecessary ones. 
+
+If the user leaves the room through other mechanisms, the application MUST detect this leaving and perform Early Leave Settlement as if the user left through this application. 
+
+The application MAY block the user from leaving when not all transactions are settled. The application MAY use user interface hints to prevent this.
+\subsubsection{Settlement Information(Transaction Graph)}
+Users settle their transactions in reality using Settlement Information provided by this application. 
+The Settlement Information SHOULD be in a vertex-edge-graph style that uses arrows to represent transactions and nodes to represent users. The Graph MUST be easily readable.
+The Graph MUST also be optimized to give the users the simplest way to settle between themselves(see definition below).
 \subsubsection{Transaction Optimization}
+Optimization is done by running an algorithm to cancel symmetric debts between users. For instance, transaction $A \rightarrow B, \mbox{ Amount } 10$ MUST be cancelled with transaction $B \rightarrow A, \mbox{ Amount } 10$. The optimization MUST also eliminate cycle debts.
+
+The optimized transaction set MUST only contain maximum N-1 transactions, where N is the number of users in the room. The application SHOULD only display the optimized graph under user command. 
 \subsubsection{Transaction History}
 The History is a list of transactions that are at least "Defined" (not in the "Not Exist" state). Each record in the history consists of at least:
 
@@ -998,7 +1012,6 @@ As a participating user of a transaction, I must approve it before it takes effe
 	\item If one or more user reject the tx, it MUST NOT be able to enter "Approved" state anymore.
 	\item If all users approved the tx, it MUST enter "Approved" state.
 	\item If someone makes modifications to the tx, it MUST return to the "Defined" state (See also Definition "Transaction Approval").
-	
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
@@ -1014,7 +1027,6 @@ As a participating user of a transaction, I can reject it before it takes effect
 \begin{enumerate}
 	\item All participants MUST be notified to approve except the creator (See also Definition "Transaction Approval").
 	\item There MUST be an input option for rejection.
-	
 \end{enumerate}
 
 \paragraph{User Acceptance Tests}
@@ -1039,7 +1051,6 @@ As a participating user of a transaction, if someone modifies the transaction, I
 	\item All participants MUST have an overview over what was changed.
 	\item There MUST be an input option for approval.
 	\item All participants MUST approve for the changes to be approved.
-	
 \end{enumerate}
 
 \paragraph{User Acceptance Tests}
@@ -1048,7 +1059,6 @@ As a participating user of a transaction, if someone modifies the transaction, I
 	\item If all users approved the modification, it MUST enter "Approved" state.
 	\item If all users approved the modification, the old transaction before modification MUST enter state "Rejected".
 	\item If someone makes modifications to the transaction, it MUST return to the "Defined" state (See also Definition "Transaction Approval").
-	
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
@@ -1065,7 +1075,6 @@ As a participating user of a transaction, if someone modifies the transaction, I
 	\item All participants MUST be notified to approve except the modifier (See also Definition "Transaction Approval").
 	\item All participants MUST have an overview over what was changed.
 	\item There MUST be an input option for rejection.
-	
 \end{enumerate}
 
 \paragraph{User Acceptance Tests}
@@ -1073,7 +1082,6 @@ As a participating user of a transaction, if someone modifies the transaction, I
 \begin{enumerate}
 	\item If one or more user reject the tx, it MUST enter "Rejected" state.
 	\item If one or more user reject the tx, the old tx before modification MUST be set to state "Approved" and continue to take effect. The rejected modification MAY be set to "Rejected" and stored for archive purposes.
-	
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
@@ -1091,7 +1099,6 @@ As a participating user of a transaction, if someone modifies the transaction, I
 	\item The displayed transaction MUST contain all 5 attributes of a transaction.
 	\item If the transaction is a one-to-many transaction, the user MUST see the original (regrouped) form.
 	\item If the transaction is a one-to-many transaction, the user MUST see split configuration.
-
 \end{enumerate}
 
 \paragraph{User Acceptance Tests}
@@ -1100,7 +1107,6 @@ As a participating user of a transaction, if someone modifies the transaction, I
 	\item If a user does not participate in a transaction, this transaction MUST NOT be given in history.
 	\item If there is no transaction to display, an empty history MUST be given. An user interface hint MAY be given.
 	\item The showed transaction MUST only contain the newest state, that is, all old transactions before modification MUST be discarded(see also \Gls{ep} "Change transaction before settlement").
-
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
@@ -1121,7 +1127,6 @@ As a participating user of a transaction, if someone modifies the transaction, I
 	\item If the transaction is a one-to-many transaction, the other users MUST see the original (regrouped) form.
 	\item If the transaction is a one-to-many transaction, the other user MUST see split configuration.
     \item The chat messages MUST be displayed in the chat log(see also Epic "Get chat log for every room").
-
 \end{enumerate}
 
 \paragraph{User Acceptance Tests}
@@ -1129,8 +1134,6 @@ As a participating user of a transaction, if someone modifies the transaction, I
 \begin{enumerate}
 	\item If an error specified in Matrix Specification occurred, an error report MUST be given.
 	\item The displayed transaction MUST contain the newest state. It MAY still display all transactions before modification for chat message archiving(see also Epic "Change transaction before settlement").
-	
-
 \end{enumerate}
 
 
@@ -1151,7 +1154,6 @@ As an user who is part of a transaction, I can change the transaction amount and
 	\item The state MUST change from "Approved" to "Defined" after modification.
 	\item Other involved users MUST get the option to approve/reject the modification.
 	\item The transaction MUST be in state "Approved" or "Defined" before modification.
-	
 \end{enumerate}
 
 \paragraph{User Acceptance Tests}
@@ -1163,8 +1165,6 @@ As an user who is part of a transaction, I can change the transaction amount and
 	\item If the transaction was NOT in state "Approved" or "Defined", the user MUST NOT be able to make changes, especially in the Frozen state.
 	\item If the modification is rejected, then the transaction MUST be reset to its original state and information before modification.
 	\item If the modification is approved, then the new transaction MUST take effect and the old transaction MUST NOT take effect, that is, all other parts of the program SHOULD NOT reference the old transaction and MUST use the new transaction. Other parts of the program MAY perform archival operations.
-	
-	
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
@@ -1181,7 +1181,6 @@ As an user who is part of a transaction that was modified, I can approve the mod
 \begin{enumerate}
 	\item The user MUST be informed about the modification itself and the transaction content before and after the modification.
 	\item The user MUST have an user control to approve or reject.
-	
 \end{enumerate}
 
 \paragraph{User Acceptance Tests}
@@ -1189,8 +1188,6 @@ As an user who is part of a transaction that was modified, I can approve the mod
 \begin{enumerate}
 	\item A non-participating user MUST NOT be notified to accept or reject.
 	\item The modifying user MUST NOT be notified to accept or reject.
-	
-	
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
@@ -1208,7 +1205,6 @@ A user who has joined at least 1 payment room can check the balance of his accou
 	\item The user MUST be able to see his/her own balance until the given moment.
 	\item The balance MUST only contain approved and frozen transactions.
 	\item The calculated balance MUST match the execution result of all transactions until the given moment.
-
 \end{enumerate}
 
 \paragraph{User Acceptance Tests}
@@ -1216,7 +1212,6 @@ A user who has joined at least 1 payment room can check the balance of his accou
 \begin{enumerate}
 	\item The balance MUST NOT contain transactions not involving the user logged in. 
 	\item If there is no transaction to calculate, then the balance MUST be given as 0.
-
 \end{enumerate}
 
 \subsubsection{\Gls{us}}
@@ -1288,7 +1283,7 @@ Participating users should only make a minimal amount of transactions to settle 
 
 \begin{enumerate}
 	\item An algorithm MUST be ran on the underlying data structure to optimize.
-	\item The algorithm SHOULD run based on the graphical transaction overview (see Epic "Prepare & provide settlement information").
+	\item The algorithm SHOULD run based on the graphical transaction overview (see Epic "Prepare \& provide settlement information").
 	\item The optimized transaction MUST contain maximum N-1 equivalent transactions, where N equals the number of users in the room.
 	\item The optimized result MUST be equivalent to the transaction before optimization (see Definition "Transaction Settlement").
 	\item The users MUST only use the optimized transactions for settlement.
@@ -1296,7 +1291,7 @@ Participating users should only make a minimal amount of transactions to settle 
 \end{enumerate}
 
 \paragraph{User Acceptance Tests}
-
+q
 \begin{enumerate}
 	\item No circular transactions can exist after optimization. 
 	
