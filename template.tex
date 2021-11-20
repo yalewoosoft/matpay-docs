@@ -80,7 +80,7 @@ There are existing solutions like the App "Splitwise" \cite{splitwise}, but most
 \begin{itemize}
 	\item Centralized server.
 	 The entire service would be unavailable if the central server were down, creating a single point of failure. A centralized server also imposes privacy threats to its users, where the user doesn't gain complete control to the transaction data he/she submitted.
-	 \item Unintegrated
+	 \item Unintegrated.
 	 Most current solutions lack the ability to integrate with other services. They provide simple functionalities like a traditional ledger and cannot act as a platform of payment utilities. 
 	 \item Expensive
 	 Companies charge for using their software. Important features cannot be accessed without a paid subscription, which is not affordable for everyone. 
@@ -90,6 +90,7 @@ Therefore, we propose our solution: MatPay. MatPay is an automatic payment split
 
 
 \section{End-User Requirements}
+All key words capitalized to signal requirement levels in this section and further sections are conform to RFC 2119\cite{rfc2119}.
 \subsection{Must Criteria}
 \subsubsection{\Glspl{fr}}
 \begin{itemize}
@@ -127,6 +128,26 @@ Therefore, we propose our solution: MatPay. MatPay is an automatic payment split
 		\end{sloppypar}
 \end{itemize}
 \subsubsection{\Glspl{nfr}}
+\begin{itemize}
+		\item[NF01] Usability: The application SHOULD be no harder to operate than Element.
+		\item[NF02] Usability: The application SHOULD be operable without reading a specific manual or documentation.
+		\item[NF03] Usability: The application SHOULD internally provide hints and error feedback.
+		\item[NF04] Usability: The application SHOULD be operated mainly through keyboard and mouse. 
+		\item[NF05] Usability: For sensitive operations, the application MUST prompt for user confirmation.
+		\item[NF06] Performance: All network I/O MUST be completed within 2 seconds or provide an error feedback, treating as if the network had been disconnected.
+		\item[NF07] Performance: I/O operations MUST NOT block UI render operations.
+		\item[NF08] Performance: 100 users MUST be able to run the application at the same time.
+		\item[NF09] Compatibility: The application SHOULD be usable on desktop, laptop, tablet and mobile devices("Responsive Application").
+		\item[NF10] Compatibility: The application MUST NOT affect normal usage of other Matrix clients.
+		\item[NF11] Robustness: The application MUST NOT generate any error due to client restarting. 
+		\item[NF12] Robustness: The application MUST NOT crash the browser under any circumstances. No fatal errors can happen. 
+		\item[NF13] Robustness: If an error happens during program execution, the application SHOULD either provide user feedback or perform error recovery. 
+		\item[NF14] Robustness: If the client state is lost or unrecoverable, the application MUST resynchronize with Matrix.
+		\item[NF15] Security: One user MUST not read other users' transactions and chat messages without permission. 
+		\item[NF16] Security: The application MUST respect Matrix permission. 
+		\item[NF17] Security: The application MUST support username-password authentication.
+		\item[NF18] Maintainability: The application MUST be maintainable by multiple developers.
+\end{itemize}
 \subsection{Desired Criteria}
 \subsubsection{\Glspl{fr}}
 \begin{itemize}
@@ -156,9 +177,32 @@ Therefore, we propose our solution: MatPay. MatPay is an automatic payment split
 		\end{sloppypar}
 \end{itemize}
 \subsubsection{\Glspl{nfr}}
+\begin{itemize}
+		\item[NF19] Usability: The user SHOULD operate the application with as few controls as possible.
+		\item[NF20] Usability: The application MAY have an user interface to display an overview on the account status.
+		\item[NF21] Usability: The application MAY use push notifications to notify users.
+		\item[NF22] Performance: The application SHOULD use as less storage(that is, total number of events) as possible.
+		\item[NF23] Performance: The application SHOULD use as less time as possible, especially below $O(2^n)$.
+		\item[NF24] Security: The application SHOULD provide data confidentiality and integrity to users.
+		\item[NF25] Security: The application MAY support other authentication methods like E-Mail authentication and Third-party authentication.
+		\item[NF26] Maintainability \& Expandability: The application MAY provide documentations on its internals.
+\end{itemize}
 \subsection{Delimitation Criteria}
 \subsubsection{\Glspl{fr}}
+\begin{itemize}
+	\item The application SHOULD NOT support public room payments and settlement.
+	\item The application SHOULD NOT support many-to-many transactions.
+	\item The application SHOULD NOT support chat message editing.
+	\item The application SHOULD NOT support adding or removing participating users from transactions.
+	\item The application MUST NOT support removing transaction information.
+	\item The application SHOULD NOT implement features after Section 13.3 of the Matrix Client-Server Specification\cite{spec}.
+\end{itemize}
 \subsubsection{\Glspl{nfr}}
+\begin{itemize}
+	\item Usability: The application SHOULD NOT support command interfaces.
+	\item Robustness: The application SHOULD NOT attempt to resolve fraudulent activities or actions with bad faith in reality.
+	\item Maintainability: The application SHOULD NOT be expandable, that is, providing external APIs.
+\end{itemize}
 
 
 
@@ -1461,6 +1505,12 @@ As an user who has open transactions with other users, I can manually settle wit
 	
 	\bibitem{synapse}
 	Synapse: Matrix homeserver written in Python 3/Twisted, https://github.com/matrix-org/synapse
+	
+	\bibitem{rfc2119}
+	Key words for use in RFCs to Indicate Requirement Levels, https://datatracker.ietf.org/doc/html/rfc2119
+	
+	\bibitem{spec}
+	Matrix Client-Server API, https://matrix.org/docs/spec/client\_server/r0.6.1
 	
 \end{thebibliography}
 
