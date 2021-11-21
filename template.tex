@@ -1,3 +1,5 @@
+% !TeX document-id = {6f62dae5-d379-4182-87a0-588caca83821}
+% !TeX TXS-program:compile = txs:///pdflatex/[--shell-escape]
 \documentclass[parskip=full,english]{scrartcl}
 \usepackage[utf8]{inputenc} % use utf8 file encoding for TeX sources
 \usepackage[T1]{fontenc}    % avoid garbled Unicode text in pdf
@@ -11,8 +13,7 @@ bookmarks=true,%
 \usepackage{csquotes}       % provides \enquote{} macro for "quotes"
 \usepackage[nonumberlist]{glossaries}     % provides glossary commands
 \usepackage{enumitem}
-
-
+\usepackage{pdfpages}
 \makeglossaries
 
 
@@ -255,6 +256,12 @@ is a valid split. This transaction is equivalent to this following series of (on
 	\item $ A \rightarrow R_n, \mbox{ Amount: } w_n \cdot M $
 \end{itemize}
 \subsubsection{Transaction States}
+A transaction has 5 possible states:
+\begin{figure}[h]
+	\includegraphics[scale=0.5]{dfa.png}
+	\centering
+	\caption{State Diagram for Transactions}
+\end{figure}
 \paragraph{Transaction State: Not exist}
 In this state a transaction does not even exist, that is, all of its attributes are undefined. This is the only state that a transaction cannot be queried(in any way) in Matrix. The view of users MAY be restricted.
 \paragraph{Transaction State: Defined}
@@ -324,7 +331,11 @@ If a transaction is an old unmodified transaction for a newer transaction, the p
 \subsubsection{Balance}
 The balance is the "execution result" of all approved and frozen transactions until a certain moment for a user. For every (approved or frozen) transaction A -> B with Amount X, a +X MUST be recorded on A's balance and a -X MUST be recorded on B's balance. Therefore, a positive number means "oweing" and a negative number means "requesting" in general. 
 \subsection{\Glspl{ep}}
-
+\begin{figure}[p]
+	\includegraphics[scale=0.33, angle=270]{diagram.png}
+	\centering
+	\caption{Epic Dependency}
+\end{figure}
 \subsubsection{\Gls{ep}: Login Procedure}
 \begin{itemize}
 	\item Description:
