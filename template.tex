@@ -238,7 +238,7 @@ A transaction is one-to-one if and only if the "To" side contains exactly one us
 If the transaction is a one-to-many transaction, a splitting configuration(see below: Transaction Split) MUST be attached to the transaction to transform it into a one-to-one transaction. 
 
 \subsubsection{Transaction Source}
-Trnasaction Source is the user on the "From" side.
+Transaction Source is the user on the "From" side.
 \subsubsection{Transaction Target}
 Transaction Targets are the users on the "To" side. Note that the source of the transaction can also be a part of the target.
 \subsubsection{Transaction Split}
@@ -302,7 +302,7 @@ Before state transfer starts, the transaction graph(see below) MUST be optimized
 
 Only the person that receives money, that is, the person who has a negative balance(see below) can perform the state transfer. The program MAY provide error feedback if another person tries to settle.
 
-The state transfer MUST be started manually. The user specifies 2 users in the room, noted as A and B, that currently participates in at least one transaction to start settlement. As a result of the optimization, at most N-1 edges exist in the optimized graph and therefore at most 1 edge can exist between A and B. If there is no edge between A and B, an error SHOULD be given to indicate that there is nothin to settle. For transaction:$A \rightarrow B, \mbox{ Amount } X$ in the graph, a new transaction: $B \rightarrow A, \mbox{ Amount } X$ MUST be created and set to "Frozen" state. This new transaction SHOULD include the world "Settlement" in the description. All current transactions in state "Approved" MUST be set to state "Frozen", including the transactions that don't include A and B as participants.
+The state transfer MUST be started manually. The user specifies 2 users in the room, noted as A and B, that currently participates in at least one transaction to start settlement. As a result of the optimization, at most N-1 edges exist in the optimized graph and therefore at most 1 edge can exist between A and B. If there is no edge between A and B, an error SHOULD be given to indicate that there is nothing to settle. For transaction:$A \rightarrow B, \mbox{ Amount } X$ in the graph, a new transaction: $B \rightarrow A, \mbox{ Amount } X$ MUST be created and set to "Frozen" state. This new transaction SHOULD include the world "Settlement" in the description. All current transactions in state "Approved" MUST be set to state "Frozen", including the transactions that don't include A and B as participants.
 
 \paragraph{Special Settlement: Early Leave Settlement}
 Matrix itself has no permission management functionalities to prevent a user from leaving a room. Therefore, special state transfers are defined to perform a "clean exit" whenever a user tries to leave the room, either through MatPay or through other ordinary Matrix clients.
@@ -349,6 +349,18 @@ The balance is the "execution result" of all approved and frozen transactions un
 		\item FD01
 	\end{itemize}
 	\item Related \Glspl{nfr}:
+	\begin{itemize}
+		\item NF01
+		\item NF02
+		\item NF03
+		\item NF04
+		\item NF05
+		\item NF08
+		\item NF09
+		\item NF10
+		\item NF17
+		\item NF25
+	\end{itemize}
 \end{itemize}
 
 \subsubsection{\Gls{ep}: Load User State}
@@ -365,8 +377,8 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	\begin{itemize}
-		\item NF03
 		\item NF06
+		\item NF07
 		\item NF11
 		\item NF14
 	\end{itemize}
@@ -378,7 +390,7 @@ The balance is the "execution result" of all approved and frozen transactions un
 	The user MUST be able to create a new payment group.
 	\item \Glspl{d-e}:
 	\begin{itemize}
-		\item Load user state
+		\item Load User State
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
@@ -386,36 +398,46 @@ The balance is the "execution result" of all approved and frozen transactions un
 		\item FD04
 	\end{itemize}
 	\item Related \Glspl{nfr}:
+	\begin{itemize}
+		\item NF16
+	\end{itemize}
 \end{itemize}
 
 \subsubsection{\Gls{ep}: Invite others to Payment Group}
 \begin{itemize}
 	\item Description:
-	The user MUST be able to invite other user to the Payment Group.
+	An administrating user MUST be able to invite other user to the Payment Group.
 	\item \Glspl{d-e}:
 	\begin{itemize}
-		\item Load user state
+		\item Load User State
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
 		\item FD03
 	\end{itemize}
 	\item Related \Glspl{nfr}:
+	\begin{itemize}
+		\item NF21
+	\end{itemize}
 \end{itemize}
 
 \subsubsection{\Gls{ep}: Permission management}
 \begin{itemize}
 	\item Description:
-	The user MUST be able to manage the permission for group members if he/she is an administrator.
+	An administrating user MUST be able to manage the permissions for group members.
 	\item \Glspl{d-e}:
 	\begin{itemize}
-		\item Load user state
+		\item Load User State
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
 		\item FD14
 	\end{itemize}
 	\item Related \Glspl{nfr}:
+	\begin{itemize}
+		\item NF15
+		\item NF16
+	\end{itemize}
 \end{itemize}
 
 \subsubsection{\Gls{ep}: Get Chat Log for Every Room}
@@ -448,8 +470,6 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	\begin{itemize}
-		\item NF01
-		\item NF04
 		\item NF19
 		\item NF21
 	\end{itemize}
@@ -470,6 +490,11 @@ The balance is the "execution result" of all approved and frozen transactions un
 		\item FD15
 	\end{itemize}
 	\item Related \Glspl{nfr}:
+	\begin{itemize}
+		\item NF13
+		\item NF15
+		\item NF24
+	\end{itemize}
 \end{itemize}
 
 \subsubsection{\Gls{ep}: Define Payment Split Configuration}
