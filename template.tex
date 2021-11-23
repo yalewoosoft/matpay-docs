@@ -71,20 +71,22 @@ bookmarks=true,%
 
 \maketitle
 
+\tableofcontents
+
 \section{Introduction}
 
-\Glspl{payment} are an essential part of out daily life. Since the appearance of the Internet in the late 90s and early 21st century, digital payment services like Paypal, Alipay, etc. began to appear online and eventually gain mass adoption. The number of total active users in Paypal has grown from 84.3 Million in Q1 2010 to 403 Million in Q1 2021, a 478\% increase.\cite{paypal} According to the Deutsche Bundesbank, 32\% of the respondents use online payment tools to send money to their family and friends. \cite{bundesbank}
+\Glspl{payment} are an essential part of out daily life. Since the appearance of the Internet in the late 90s and early 21st century, digital payment services like Paypal or Alipay began to appear online and eventually gain mass adoption. The number of total active users in Paypal has grown from 84.3 Million in Q1 2010 to 403 Million in Q1 2021, a 478\% increase\cite{paypal}. According to the Deutsche Bundesbank, 32\% of the respondents use online payment tools to send money to their family and friends\cite{bundesbank}.
 
-Often, payments must be split between a group of people. In daily life people may come to such situation: a group of friends spend time together at a bar, and one of them pay the bill for the whole table. Next time, another person will pay the bill. Or, someone forgets to bring his/her wallet, so his/her friend must pay the bill for him. 
+Often, payments must be split between a group of people. In daily life people may come to such situation: a group of friends spend time together at a bar, and one of them pay the bill for the whole table. Next time, another person will pay the bill. Or, someone forgets to bring his/her wallet, so his/her friend must pay the bill for him. In complex scenarios, steps needed to settle every participant quickly become overwhelming. Therefore, applications like Splitwise\cite{splitwise} are born to help users split their bills, remember ongoing open transactions and assist users clearing their debts to others.
 
-There are existing solutions like the App "Splitwise" \cite{splitwise}, but most current solutions have significant disadvantages:
+However, most current solutions have significant disadvantages:
 \begin{itemize}
 	\item Centralized server.
 	 The entire service would be unavailable if the central server were down, creating a single point of failure. A centralized server also imposes privacy threats to its users, where the user doesn't gain complete control to the transaction data he/she submitted.
 	 \item Unintegrated.
 	 Most current solutions lack the ability to integrate with other services. They provide simple functionalities like a traditional ledger and cannot act as a platform of payment utilities. 
 	 \item Expensive
-	 Companies charge for using their software. Important features cannot be accessed without a paid subscription, which is not affordable for everyone. 
+	 Companies charge users for using their software. Important features cannot be accessed without a paid subscription, which is not affordable for everyone. 
 \end{itemize}
 
 Therefore, we propose our solution: MatPay. MatPay is an automatic payment splitting and transaction settlement platform built on top of Matrix \cite{matrix}, a decentralized communication network that uses a federated architecture. By using the Matrix network, 3rd party services, like the Element\cite{element} Instant Messaging service can be easily combined to the payment utility. It also eliminates the single point of failure. Since users can build their own homeserver, they are able to achieve better data control and protect their privacy.
