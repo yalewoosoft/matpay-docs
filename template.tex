@@ -1,3 +1,4 @@
+% !TeX spellcheck = <none>
 % !TeX document-id = {6f62dae5-d379-4182-87a0-588caca83821}
 % !TeX TXS-program:compile = txs:///pdflatex/[--shell-escape]
 \documentclass[parskip=full,english]{scrartcl}
@@ -184,7 +185,7 @@ All key words capitalized to signal requirement levels in this section and furth
 		\item[NF19] Usability: The user SHOULD operate the application with as few controls as possible.
 		\item[NF20] Usability: The application MAY have an user interface to display an overview on the account status.
 		\item[NF21] Usability: The application MAY use push notifications to notify users.
-		\item[NF22] Performance: The application SHOULD use as less storage(that is, total number of events) as possible.
+		\item[NF22] Performance: The application SHOULD use as little storage(that is, total number of events) as possible.
 		\item[NF23] Performance: The application SHOULD use as less time as possible, especially below $O(2^n)$.
 		\item[NF24] Security: The application SHOULD provide data confidentiality and integrity to users.
 		\item[NF25] Security: The application MAY support other authentication methods like E-Mail authentication and Third-party authentication.
@@ -423,6 +424,28 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 \end{itemize}
 
+\subsubsection{\Gls{ep}: Join Payment Group(Room)}
+\begin{itemize}
+	\item Description:
+	The user MUST be able to join a Payment Group(Room) when he/she received an invitation.
+	\item \Glspl{d-e}:
+	\begin{itemize}
+		\item Load User State
+	\end{itemize}
+	\item \Glspl{r-fr}:
+	\begin{itemize}
+		\item FD03
+		\item FD04
+	\end{itemize}
+	\item Related \Glspl{nfr}:
+	\begin{itemize}
+		\item NF13
+		\item NF15
+		\item NF16
+		\item NF20
+	\end{itemize}
+\end{itemize}
+
 \subsubsection{\Gls{ep}: Permission management}
 \begin{itemize}
 	\item Description:
@@ -513,6 +536,9 @@ The balance is the "execution result" of all approved and frozen transactions un
 		\item FD06
 	\end{itemize}
 	\item Related \Glspl{nfr}:
+	\begin{itemize}
+		\item NF19
+	\end{itemize}
 \end{itemize}
 
 \subsubsection{\Gls{ep}: Store Transaction Information}
@@ -543,7 +569,7 @@ The balance is the "execution result" of all approved and frozen transactions un
 	A transaction MUST be approved by all participants.
 	\item \Glspl{d-e}:
 	\begin{itemize}
-		\item Store transaction information
+		\item Store Transaction Information
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
@@ -629,13 +655,13 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 \end{itemize}
 
-\subsubsection{\Gls{ep}: Prepare and provide settlement information}
+\subsubsection{\Gls{ep}: Prepare And Provide Settlement Information}
 \begin{itemize}
 	\item Description:
 	After recalling the stored transactions, the user can request the program to provide information to settle with other users with minimal number of transactions.
 	\item \Glspl{d-e}:
 	\begin{itemize}
-		\item Recall transaction history
+		\item Recall Transaction History
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
@@ -644,6 +670,10 @@ The balance is the "execution result" of all approved and frozen transactions un
 		\item FD08
 	\end{itemize}
 	\item Related \Glspl{nfr}:
+	\begin{itemize}
+		\item NF15
+		\item NF23
+	\end{itemize}
 \end{itemize}
 
 \subsubsection{\Gls{ep}: Transaction Optimization}
@@ -652,7 +682,7 @@ The balance is the "execution result" of all approved and frozen transactions un
 	The transaction settlement MUST use a minimum amount of required transactions.
 	\item \Glspl{d-e}:
 	\begin{itemize}
-		\item Prepare and provide settlement information
+		\item Prepare And Provide Settlement Information
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
@@ -666,7 +696,7 @@ The balance is the "execution result" of all approved and frozen transactions un
 \subsubsection{\Gls{ep}: Transaction Settlement, Freezing}
 \begin{itemize}
 	\item Description:
-	A participating user MUST be able to choose to settle open transactions with other users.
+	A participating user MUST be able to choose settling open transactions with other users.
 	\item  \Glspl{d-e}:
 	\begin{itemize}
 		\item Transaction Optimization
@@ -860,7 +890,7 @@ As an user in a payment room, I can invite other users to this room.
 \subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
-As a logged-in user, after receiving an inviation, I am able to join a Payment Group.
+As a logged-in user, after receiving an invitation, I am able to join a Payment Group.
 \paragraph{\Glspl{r-e}}
 \begin{itemize}
 	\item Join Payment Group(Room)
@@ -962,7 +992,7 @@ As a user participating in a payment group, I am able to leave the room.
  As an administrator of the room, I can promote other members of the group to be an administrator. 
 \paragraph{\Glspl{r-e}}
 	\begin{itemize}
-		\item Permission management
+		\item Permission Management
 	\end{itemize}
 \paragraph{Detailed Requirements}
 
@@ -1073,7 +1103,7 @@ As an user who participates in a room, I can see a full chat history of all conv
 \paragraph{User Acceptance Tests}
 
 \begin{enumerate}
-	\item The behavior of chat message sending SHOULD conform to Matrix specification. 
+	\item The behaviour of chat message sending SHOULD conform to Matrix specification. 
 	\item If an error specified in Matrix Specification occurred, an error report MUST be given. 
 \end{enumerate}
 
@@ -1234,7 +1264,7 @@ As a participating user of a transaction, I must approve it before it takes effe
 \paragraph{User Acceptance Tests}
 
 \begin{enumerate}
-	\item If one or more user reject the transaction, it MUST NOT be able to enter "Approved" state anymore.
+	\item If one or more user reject the transaction, it MUST NOT be able to enter "Approved" state any more.
 	\item If all users approved the transaction, it MUST enter "Approved" state.
 	\item If someone makes modifications to the transaction, it MUST return to the "Defined" state (See also Definition "Transaction Approval").
 \end{enumerate}
@@ -1421,7 +1451,7 @@ As an user who is part of a transaction that was modified, I can approve the mod
 A user who has joined at least 1 payment room can check the balance of his account until any moment.
 \paragraph{\Glspl{r-e}}
 	\begin{itemize}
-		\item Calculate Balance from History
+		\item Calculate Balance From History
 	\end{itemize}
 \paragraph{Detailed Requirements}
 
@@ -1445,7 +1475,7 @@ A user who has joined at least 1 payment room can check the balance of his accou
 As an user who participates in a payment group, I can see a graphical overview of the current transactions.
 \paragraph{\Glspl{r-e}}
 \begin{itemize}
-	\item Prepare and provide settlement information
+	\item Prepare And Provide Settlement Information
 \end{itemize}
 \paragraph{Detailed Requirements}
 
@@ -1474,7 +1504,7 @@ As an user who participates in a payment group, I can see a graphical overview o
 As an user who participates in a payment group, I can ask the program to tell me what I should do to settle with other users.
 \paragraph{\Glspl{r-e}}
 \begin{itemize}
-	\item Prepare and provide settlement information
+	\item Prepare And Provide Settlement Information
 \end{itemize}
 \paragraph{Detailed Requirements}
 
