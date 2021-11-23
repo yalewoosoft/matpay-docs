@@ -336,7 +336,11 @@ If a transaction is an old unmodified transaction for a newer transaction, the p
 \subsubsection{Balance}
 The balance is the "execution result" of all approved and frozen transactions until a certain moment for a user. For every (approved or frozen) transaction A -> B with Amount X, a +X MUST be recorded on A's balance and a -X MUST be recorded on B's balance. Therefore, a positive number means "oweing" and a negative number means "requesting" in general. 
 \subsection{\Glspl{ep}}
-
+\begin{figure}[p]
+	\includegraphics[scale=0.33, angle=270]{diagram.png}
+	\centering
+	\caption{Epic Dependency}
+\end{figure}
 \subsubsection{\Gls{ep}: Login Procedure}
 	\paragraph{Description}
 	The user MUST be able to login using his/her existing Matrix account with username, password and homeserver.

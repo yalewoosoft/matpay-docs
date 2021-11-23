@@ -41,179 +41,179 @@
 \contentsline {paragraph}{\nonumberline Related \Glspl {nfr}:}{15}{paragraph*.31}%
 \contentsline {paragraph}{\nonumberline \Gls {us} 1}{15}{paragraph*.33}%
 \contentsline {paragraph}{\nonumberline User Acceptance Tests}{15}{paragraph*.35}%
-\contentsline {paragraph}{\nonumberline \Gls {us} 2}{16}{paragraph*.37}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{16}{paragraph*.39}%
-\contentsline {subsubsection}{\numberline {3.2.2}\Gls {ep}: Load User State}{16}{subsubsection.3.2.2}%
-\contentsline {subsubsection}{\numberline {3.2.3}\Gls {ep}: Create Payment Group}{17}{subsubsection.3.2.3}%
-\contentsline {subsubsection}{\numberline {3.2.4}\Gls {ep}: Invite others to Payment Group}{17}{subsubsection.3.2.4}%
-\contentsline {subsubsection}{\numberline {3.2.5}\Gls {ep}: Join Payment Group(Room)}{18}{subsubsection.3.2.5}%
-\contentsline {subsubsection}{\numberline {3.2.6}\Gls {ep}: Permission management}{18}{subsubsection.3.2.6}%
-\contentsline {subsubsection}{\numberline {3.2.7}\Gls {ep}: Get Chat Log for Every Room}{19}{subsubsection.3.2.7}%
-\contentsline {subsubsection}{\numberline {3.2.8}\Gls {ep}: Send Chat Messages}{19}{subsubsection.3.2.8}%
-\contentsline {subsubsection}{\numberline {3.2.9}\Gls {ep}: Input Transaction Information}{20}{subsubsection.3.2.9}%
-\contentsline {subsubsection}{\numberline {3.2.10}\Gls {ep}: Define Payment Split Configuration}{20}{subsubsection.3.2.10}%
-\contentsline {subsubsection}{\numberline {3.2.11}\Gls {ep}: Store Transaction Information}{21}{subsubsection.3.2.11}%
-\contentsline {subsubsection}{\numberline {3.2.12}\Gls {ep}: Transaction Approval}{21}{subsubsection.3.2.12}%
-\contentsline {subsubsection}{\numberline {3.2.13}\Gls {ep}: Recall Transaction History}{22}{subsubsection.3.2.13}%
-\contentsline {subsubsection}{\numberline {3.2.14}\Gls {ep}: Display transaction in chat}{22}{subsubsection.3.2.14}%
-\contentsline {subsubsection}{\numberline {3.2.15}\Gls {ep}: Modify Transaction Before Settlement}{23}{subsubsection.3.2.15}%
-\contentsline {subsubsection}{\numberline {3.2.16}\Gls {ep}: Calculate Balance from History}{23}{subsubsection.3.2.16}%
-\contentsline {subsubsection}{\numberline {3.2.17}\Gls {ep}: Prepare And Provide Settlement Information}{24}{subsubsection.3.2.17}%
-\contentsline {subsubsection}{\numberline {3.2.18}\Gls {ep}: Transaction Optimization}{24}{subsubsection.3.2.18}%
-\contentsline {subsubsection}{\numberline {3.2.19}\Gls {ep}: Transaction Settlement, Freezing}{25}{subsubsection.3.2.19}%
-\contentsline {subsubsection}{\numberline {3.2.20}\Gls {us}}{25}{subsubsection.3.2.20}%
-\contentsline {paragraph}{\nonumberline Introduction}{25}{paragraph*.41}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{25}{paragraph*.43}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{25}{paragraph*.45}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{26}{paragraph*.47}%
-\contentsline {subsubsection}{\numberline {3.2.21}\Gls {us}}{26}{subsubsection.3.2.21}%
-\contentsline {paragraph}{\nonumberline Introduction}{26}{paragraph*.49}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{26}{paragraph*.51}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{26}{paragraph*.53}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{27}{paragraph*.55}%
-\contentsline {subsubsection}{\numberline {3.2.22}\Gls {us}}{27}{subsubsection.3.2.22}%
-\contentsline {paragraph}{\nonumberline Introduction}{27}{paragraph*.57}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{27}{paragraph*.59}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{27}{paragraph*.61}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{28}{paragraph*.63}%
-\contentsline {subsubsection}{\numberline {3.2.23}\Gls {us}}{28}{subsubsection.3.2.23}%
-\contentsline {paragraph}{\nonumberline Introduction}{28}{paragraph*.65}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{28}{paragraph*.67}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{28}{paragraph*.69}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{28}{paragraph*.71}%
-\contentsline {subsubsection}{\numberline {3.2.24}\Gls {us}}{29}{subsubsection.3.2.24}%
-\contentsline {paragraph}{\nonumberline Introduction}{29}{paragraph*.73}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{29}{paragraph*.75}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{29}{paragraph*.77}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{29}{paragraph*.79}%
-\contentsline {subsubsection}{\numberline {3.2.25}\Gls {us}}{29}{subsubsection.3.2.25}%
-\contentsline {paragraph}{\nonumberline Introduction}{29}{paragraph*.81}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{29}{paragraph*.83}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{29}{paragraph*.85}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{30}{paragraph*.87}%
-\contentsline {subsubsection}{\numberline {3.2.26}\Gls {us}}{30}{subsubsection.3.2.26}%
-\contentsline {paragraph}{\nonumberline Introduction}{30}{paragraph*.89}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{30}{paragraph*.91}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{30}{paragraph*.93}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{30}{paragraph*.95}%
-\contentsline {subsubsection}{\numberline {3.2.27}\Gls {us}}{31}{subsubsection.3.2.27}%
-\contentsline {paragraph}{\nonumberline Introduction}{31}{paragraph*.97}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{31}{paragraph*.99}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{31}{paragraph*.101}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{31}{paragraph*.103}%
-\contentsline {subsubsection}{\numberline {3.2.28}\Gls {us}}{31}{subsubsection.3.2.28}%
-\contentsline {paragraph}{\nonumberline Introduction}{31}{paragraph*.105}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{31}{paragraph*.107}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{32}{paragraph*.109}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{32}{paragraph*.111}%
-\contentsline {subsubsection}{\numberline {3.2.29}\Gls {us}}{32}{subsubsection.3.2.29}%
-\contentsline {paragraph}{\nonumberline Introduction}{32}{paragraph*.113}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{32}{paragraph*.115}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{32}{paragraph*.117}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{32}{paragraph*.119}%
-\contentsline {subsubsection}{\numberline {3.2.30}\Gls {us}}{33}{subsubsection.3.2.30}%
-\contentsline {paragraph}{\nonumberline Introduction}{33}{paragraph*.121}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{33}{paragraph*.123}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{33}{paragraph*.125}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{33}{paragraph*.127}%
-\contentsline {subsubsection}{\numberline {3.2.31}\Gls {us}}{33}{subsubsection.3.2.31}%
-\contentsline {paragraph}{\nonumberline Introduction}{33}{paragraph*.129}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{34}{paragraph*.131}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{34}{paragraph*.133}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{34}{paragraph*.135}%
-\contentsline {subsubsection}{\numberline {3.2.32}\Gls {us}}{34}{subsubsection.3.2.32}%
-\contentsline {paragraph}{\nonumberline Introduction}{34}{paragraph*.137}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{34}{paragraph*.139}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{34}{paragraph*.141}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{35}{paragraph*.143}%
-\contentsline {subsubsection}{\numberline {3.2.33}\Gls {us}}{35}{subsubsection.3.2.33}%
-\contentsline {paragraph}{\nonumberline Introduction}{35}{paragraph*.145}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{35}{paragraph*.147}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{35}{paragraph*.149}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{36}{paragraph*.151}%
-\contentsline {subsubsection}{\numberline {3.2.34}\Gls {us}}{36}{subsubsection.3.2.34}%
-\contentsline {paragraph}{\nonumberline Introduction}{36}{paragraph*.153}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{36}{paragraph*.155}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{36}{paragraph*.157}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{37}{paragraph*.159}%
-\contentsline {subsubsection}{\numberline {3.2.35}\Gls {us}}{37}{subsubsection.3.2.35}%
-\contentsline {paragraph}{\nonumberline Introduction}{37}{paragraph*.161}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{37}{paragraph*.163}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{37}{paragraph*.165}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{37}{paragraph*.167}%
-\contentsline {subsubsection}{\numberline {3.2.36}\Gls {us}}{38}{subsubsection.3.2.36}%
-\contentsline {paragraph}{\nonumberline Introduction}{38}{paragraph*.169}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{38}{paragraph*.171}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{38}{paragraph*.173}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{38}{paragraph*.175}%
-\contentsline {subsubsection}{\numberline {3.2.37}\Gls {us}}{38}{subsubsection.3.2.37}%
-\contentsline {paragraph}{\nonumberline Introduction}{38}{paragraph*.177}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{39}{paragraph*.179}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{39}{paragraph*.181}%
-\contentsline {subsubsection}{\numberline {3.2.38}\Gls {us}}{39}{subsubsection.3.2.38}%
-\contentsline {paragraph}{\nonumberline Introduction}{39}{paragraph*.183}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{39}{paragraph*.185}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{39}{paragraph*.187}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{40}{paragraph*.189}%
-\contentsline {subsubsection}{\numberline {3.2.39}\Gls {us}}{40}{subsubsection.3.2.39}%
-\contentsline {paragraph}{\nonumberline Introduction}{40}{paragraph*.191}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{40}{paragraph*.193}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{40}{paragraph*.195}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{40}{paragraph*.197}%
-\contentsline {subsubsection}{\numberline {3.2.40}\Gls {us}}{40}{subsubsection.3.2.40}%
-\contentsline {paragraph}{\nonumberline Introduction}{40}{paragraph*.199}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{41}{paragraph*.201}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{41}{paragraph*.203}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{41}{paragraph*.205}%
-\contentsline {subsubsection}{\numberline {3.2.41}\Gls {us}}{41}{subsubsection.3.2.41}%
-\contentsline {paragraph}{\nonumberline Introduction}{41}{paragraph*.207}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{41}{paragraph*.209}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{41}{paragraph*.211}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{42}{paragraph*.213}%
-\contentsline {subsubsection}{\numberline {3.2.42}\Gls {us}}{42}{subsubsection.3.2.42}%
-\contentsline {paragraph}{\nonumberline Introduction}{42}{paragraph*.215}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{42}{paragraph*.217}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{42}{paragraph*.219}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{42}{paragraph*.221}%
-\contentsline {subsubsection}{\numberline {3.2.43}\Gls {us}}{43}{subsubsection.3.2.43}%
-\contentsline {paragraph}{\nonumberline Introduction}{43}{paragraph*.223}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{43}{paragraph*.225}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{43}{paragraph*.227}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{44}{paragraph*.229}%
-\contentsline {subsubsection}{\numberline {3.2.44}\Gls {us}}{44}{subsubsection.3.2.44}%
-\contentsline {paragraph}{\nonumberline Introduction}{44}{paragraph*.231}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{44}{paragraph*.233}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{44}{paragraph*.235}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{44}{paragraph*.237}%
-\contentsline {subsubsection}{\numberline {3.2.45}\Gls {us}}{45}{subsubsection.3.2.45}%
-\contentsline {paragraph}{\nonumberline Introduction}{45}{paragraph*.239}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{45}{paragraph*.241}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{45}{paragraph*.243}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{45}{paragraph*.245}%
-\contentsline {subsubsection}{\numberline {3.2.46}\Gls {us}}{46}{subsubsection.3.2.46}%
-\contentsline {paragraph}{\nonumberline Introduction}{46}{paragraph*.247}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{46}{paragraph*.249}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{46}{paragraph*.251}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{46}{paragraph*.253}%
-\contentsline {subsubsection}{\numberline {3.2.47}\Gls {us}}{46}{subsubsection.3.2.47}%
-\contentsline {paragraph}{\nonumberline Introduction}{46}{paragraph*.255}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{46}{paragraph*.257}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{47}{paragraph*.259}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{47}{paragraph*.261}%
-\contentsline {subsubsection}{\numberline {3.2.48}\Gls {us}}{47}{subsubsection.3.2.48}%
-\contentsline {paragraph}{\nonumberline Introduction}{47}{paragraph*.263}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{47}{paragraph*.265}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{48}{paragraph*.267}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{48}{paragraph*.269}%
-\contentsline {subsubsection}{\numberline {3.2.49}\Gls {us}}{48}{subsubsection.3.2.49}%
-\contentsline {paragraph}{\nonumberline Introduction}{48}{paragraph*.271}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{48}{paragraph*.273}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{48}{paragraph*.275}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{49}{paragraph*.277}%
-\contentsline {subsubsection}{\numberline {3.2.50}\Gls {us}}{49}{subsubsection.3.2.50}%
-\contentsline {paragraph}{\nonumberline Introduction}{49}{paragraph*.279}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{49}{paragraph*.281}%
-\contentsline {paragraph}{\nonumberline Detailed Requirements}{49}{paragraph*.283}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{49}{paragraph*.285}%
-\contentsline {section}{\numberline {4}Summary}{50}{section.4}%
+\contentsline {paragraph}{\nonumberline \Gls {us} 2}{17}{paragraph*.37}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{17}{paragraph*.39}%
+\contentsline {subsubsection}{\numberline {3.2.2}\Gls {ep}: Load User State}{17}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}\Gls {ep}: Create Payment Group}{18}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}\Gls {ep}: Invite others to Payment Group}{18}{subsubsection.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.5}\Gls {ep}: Join Payment Group(Room)}{19}{subsubsection.3.2.5}%
+\contentsline {subsubsection}{\numberline {3.2.6}\Gls {ep}: Permission management}{19}{subsubsection.3.2.6}%
+\contentsline {subsubsection}{\numberline {3.2.7}\Gls {ep}: Get Chat Log for Every Room}{20}{subsubsection.3.2.7}%
+\contentsline {subsubsection}{\numberline {3.2.8}\Gls {ep}: Send Chat Messages}{20}{subsubsection.3.2.8}%
+\contentsline {subsubsection}{\numberline {3.2.9}\Gls {ep}: Input Transaction Information}{21}{subsubsection.3.2.9}%
+\contentsline {subsubsection}{\numberline {3.2.10}\Gls {ep}: Define Payment Split Configuration}{21}{subsubsection.3.2.10}%
+\contentsline {subsubsection}{\numberline {3.2.11}\Gls {ep}: Store Transaction Information}{22}{subsubsection.3.2.11}%
+\contentsline {subsubsection}{\numberline {3.2.12}\Gls {ep}: Transaction Approval}{22}{subsubsection.3.2.12}%
+\contentsline {subsubsection}{\numberline {3.2.13}\Gls {ep}: Recall Transaction History}{23}{subsubsection.3.2.13}%
+\contentsline {subsubsection}{\numberline {3.2.14}\Gls {ep}: Display transaction in chat}{23}{subsubsection.3.2.14}%
+\contentsline {subsubsection}{\numberline {3.2.15}\Gls {ep}: Modify Transaction Before Settlement}{24}{subsubsection.3.2.15}%
+\contentsline {subsubsection}{\numberline {3.2.16}\Gls {ep}: Calculate Balance from History}{24}{subsubsection.3.2.16}%
+\contentsline {subsubsection}{\numberline {3.2.17}\Gls {ep}: Prepare And Provide Settlement Information}{25}{subsubsection.3.2.17}%
+\contentsline {subsubsection}{\numberline {3.2.18}\Gls {ep}: Transaction Optimization}{25}{subsubsection.3.2.18}%
+\contentsline {subsubsection}{\numberline {3.2.19}\Gls {ep}: Transaction Settlement, Freezing}{26}{subsubsection.3.2.19}%
+\contentsline {subsubsection}{\numberline {3.2.20}\Gls {us}}{26}{subsubsection.3.2.20}%
+\contentsline {paragraph}{\nonumberline Introduction}{26}{paragraph*.41}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{26}{paragraph*.43}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{26}{paragraph*.45}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{27}{paragraph*.47}%
+\contentsline {subsubsection}{\numberline {3.2.21}\Gls {us}}{27}{subsubsection.3.2.21}%
+\contentsline {paragraph}{\nonumberline Introduction}{27}{paragraph*.49}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{27}{paragraph*.51}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{27}{paragraph*.53}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{28}{paragraph*.55}%
+\contentsline {subsubsection}{\numberline {3.2.22}\Gls {us}}{28}{subsubsection.3.2.22}%
+\contentsline {paragraph}{\nonumberline Introduction}{28}{paragraph*.57}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{28}{paragraph*.59}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{28}{paragraph*.61}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{29}{paragraph*.63}%
+\contentsline {subsubsection}{\numberline {3.2.23}\Gls {us}}{29}{subsubsection.3.2.23}%
+\contentsline {paragraph}{\nonumberline Introduction}{29}{paragraph*.65}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{29}{paragraph*.67}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{29}{paragraph*.69}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{29}{paragraph*.71}%
+\contentsline {subsubsection}{\numberline {3.2.24}\Gls {us}}{30}{subsubsection.3.2.24}%
+\contentsline {paragraph}{\nonumberline Introduction}{30}{paragraph*.73}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{30}{paragraph*.75}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{30}{paragraph*.77}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{30}{paragraph*.79}%
+\contentsline {subsubsection}{\numberline {3.2.25}\Gls {us}}{30}{subsubsection.3.2.25}%
+\contentsline {paragraph}{\nonumberline Introduction}{30}{paragraph*.81}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{30}{paragraph*.83}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{30}{paragraph*.85}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{31}{paragraph*.87}%
+\contentsline {subsubsection}{\numberline {3.2.26}\Gls {us}}{31}{subsubsection.3.2.26}%
+\contentsline {paragraph}{\nonumberline Introduction}{31}{paragraph*.89}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{31}{paragraph*.91}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{31}{paragraph*.93}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{31}{paragraph*.95}%
+\contentsline {subsubsection}{\numberline {3.2.27}\Gls {us}}{32}{subsubsection.3.2.27}%
+\contentsline {paragraph}{\nonumberline Introduction}{32}{paragraph*.97}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{32}{paragraph*.99}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{32}{paragraph*.101}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{32}{paragraph*.103}%
+\contentsline {subsubsection}{\numberline {3.2.28}\Gls {us}}{32}{subsubsection.3.2.28}%
+\contentsline {paragraph}{\nonumberline Introduction}{32}{paragraph*.105}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{32}{paragraph*.107}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{33}{paragraph*.109}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{33}{paragraph*.111}%
+\contentsline {subsubsection}{\numberline {3.2.29}\Gls {us}}{33}{subsubsection.3.2.29}%
+\contentsline {paragraph}{\nonumberline Introduction}{33}{paragraph*.113}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{33}{paragraph*.115}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{33}{paragraph*.117}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{33}{paragraph*.119}%
+\contentsline {subsubsection}{\numberline {3.2.30}\Gls {us}}{34}{subsubsection.3.2.30}%
+\contentsline {paragraph}{\nonumberline Introduction}{34}{paragraph*.121}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{34}{paragraph*.123}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{34}{paragraph*.125}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{34}{paragraph*.127}%
+\contentsline {subsubsection}{\numberline {3.2.31}\Gls {us}}{34}{subsubsection.3.2.31}%
+\contentsline {paragraph}{\nonumberline Introduction}{34}{paragraph*.129}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{35}{paragraph*.131}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{35}{paragraph*.133}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{35}{paragraph*.135}%
+\contentsline {subsubsection}{\numberline {3.2.32}\Gls {us}}{35}{subsubsection.3.2.32}%
+\contentsline {paragraph}{\nonumberline Introduction}{35}{paragraph*.137}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{35}{paragraph*.139}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{35}{paragraph*.141}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{36}{paragraph*.143}%
+\contentsline {subsubsection}{\numberline {3.2.33}\Gls {us}}{36}{subsubsection.3.2.33}%
+\contentsline {paragraph}{\nonumberline Introduction}{36}{paragraph*.145}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{36}{paragraph*.147}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{36}{paragraph*.149}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{37}{paragraph*.151}%
+\contentsline {subsubsection}{\numberline {3.2.34}\Gls {us}}{37}{subsubsection.3.2.34}%
+\contentsline {paragraph}{\nonumberline Introduction}{37}{paragraph*.153}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{37}{paragraph*.155}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{37}{paragraph*.157}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{38}{paragraph*.159}%
+\contentsline {subsubsection}{\numberline {3.2.35}\Gls {us}}{38}{subsubsection.3.2.35}%
+\contentsline {paragraph}{\nonumberline Introduction}{38}{paragraph*.161}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{38}{paragraph*.163}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{38}{paragraph*.165}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{38}{paragraph*.167}%
+\contentsline {subsubsection}{\numberline {3.2.36}\Gls {us}}{39}{subsubsection.3.2.36}%
+\contentsline {paragraph}{\nonumberline Introduction}{39}{paragraph*.169}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{39}{paragraph*.171}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{39}{paragraph*.173}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{39}{paragraph*.175}%
+\contentsline {subsubsection}{\numberline {3.2.37}\Gls {us}}{39}{subsubsection.3.2.37}%
+\contentsline {paragraph}{\nonumberline Introduction}{39}{paragraph*.177}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{40}{paragraph*.179}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{40}{paragraph*.181}%
+\contentsline {subsubsection}{\numberline {3.2.38}\Gls {us}}{40}{subsubsection.3.2.38}%
+\contentsline {paragraph}{\nonumberline Introduction}{40}{paragraph*.183}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{40}{paragraph*.185}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{40}{paragraph*.187}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{41}{paragraph*.189}%
+\contentsline {subsubsection}{\numberline {3.2.39}\Gls {us}}{41}{subsubsection.3.2.39}%
+\contentsline {paragraph}{\nonumberline Introduction}{41}{paragraph*.191}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{41}{paragraph*.193}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{41}{paragraph*.195}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{41}{paragraph*.197}%
+\contentsline {subsubsection}{\numberline {3.2.40}\Gls {us}}{41}{subsubsection.3.2.40}%
+\contentsline {paragraph}{\nonumberline Introduction}{41}{paragraph*.199}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{42}{paragraph*.201}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{42}{paragraph*.203}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{42}{paragraph*.205}%
+\contentsline {subsubsection}{\numberline {3.2.41}\Gls {us}}{42}{subsubsection.3.2.41}%
+\contentsline {paragraph}{\nonumberline Introduction}{42}{paragraph*.207}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{42}{paragraph*.209}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{42}{paragraph*.211}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{43}{paragraph*.213}%
+\contentsline {subsubsection}{\numberline {3.2.42}\Gls {us}}{43}{subsubsection.3.2.42}%
+\contentsline {paragraph}{\nonumberline Introduction}{43}{paragraph*.215}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{43}{paragraph*.217}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{43}{paragraph*.219}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{43}{paragraph*.221}%
+\contentsline {subsubsection}{\numberline {3.2.43}\Gls {us}}{44}{subsubsection.3.2.43}%
+\contentsline {paragraph}{\nonumberline Introduction}{44}{paragraph*.223}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{44}{paragraph*.225}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{44}{paragraph*.227}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{45}{paragraph*.229}%
+\contentsline {subsubsection}{\numberline {3.2.44}\Gls {us}}{45}{subsubsection.3.2.44}%
+\contentsline {paragraph}{\nonumberline Introduction}{45}{paragraph*.231}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{45}{paragraph*.233}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{45}{paragraph*.235}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{45}{paragraph*.237}%
+\contentsline {subsubsection}{\numberline {3.2.45}\Gls {us}}{46}{subsubsection.3.2.45}%
+\contentsline {paragraph}{\nonumberline Introduction}{46}{paragraph*.239}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{46}{paragraph*.241}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{46}{paragraph*.243}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{46}{paragraph*.245}%
+\contentsline {subsubsection}{\numberline {3.2.46}\Gls {us}}{47}{subsubsection.3.2.46}%
+\contentsline {paragraph}{\nonumberline Introduction}{47}{paragraph*.247}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{47}{paragraph*.249}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{47}{paragraph*.251}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{47}{paragraph*.253}%
+\contentsline {subsubsection}{\numberline {3.2.47}\Gls {us}}{47}{subsubsection.3.2.47}%
+\contentsline {paragraph}{\nonumberline Introduction}{47}{paragraph*.255}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{47}{paragraph*.257}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{48}{paragraph*.259}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{48}{paragraph*.261}%
+\contentsline {subsubsection}{\numberline {3.2.48}\Gls {us}}{48}{subsubsection.3.2.48}%
+\contentsline {paragraph}{\nonumberline Introduction}{48}{paragraph*.263}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{48}{paragraph*.265}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{49}{paragraph*.267}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{49}{paragraph*.269}%
+\contentsline {subsubsection}{\numberline {3.2.49}\Gls {us}}{49}{subsubsection.3.2.49}%
+\contentsline {paragraph}{\nonumberline Introduction}{49}{paragraph*.271}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{49}{paragraph*.273}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{49}{paragraph*.275}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{50}{paragraph*.277}%
+\contentsline {subsubsection}{\numberline {3.2.50}\Gls {us}}{50}{subsubsection.3.2.50}%
+\contentsline {paragraph}{\nonumberline Introduction}{50}{paragraph*.279}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-e}}{50}{paragraph*.281}%
+\contentsline {paragraph}{\nonumberline Detailed Requirements}{50}{paragraph*.283}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{50}{paragraph*.285}%
+\contentsline {section}{\numberline {4}Summary}{51}{section.4}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
