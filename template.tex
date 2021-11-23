@@ -15,6 +15,7 @@ bookmarks=true,%
 \usepackage[nonumberlist]{glossaries}     % provides glossary commands
 \usepackage{enumitem}
 \usepackage{pdfpages}
+\usepackage{tasks}
 \makeglossaries
 
 
@@ -35,6 +36,7 @@ bookmarks=true,%
 
 \newglossaryentry{us}{
 	name={User Story},
+	plural={User Stories},
 	description={A User Story describes the requirements and assertions about an epic in detail. It is always phrased as "As <agent> , I CAN <action>, then <result>.". 
 		A User Story also contains detailed functional requirements(general meaning)  and Assertions(User Acceptance Tests) on user behaviour and system behaviour. }}
 
@@ -98,35 +100,35 @@ All key words capitalized to signal requirement levels in this section and furth
 \subsection{Must Criteria}
 \subsubsection{\Glspl{fr}}
 \begin{itemize}
-	\item[FD01] Login to Matrix  
+	\item[FR01] Login to Matrix  
 		\begin{sloppypar}
 			The user MUST be able to login with his/her (existing, newly registered) Matrix account.
 		\end{sloppypar}
-	\item[FD02] Multi-Device Support
+	\item[FR02] Multi-Device Support
 		\begin{sloppypar}
 			The user MUST be able to operate the application on multiple devices without any error.
 		\end{sloppypar}
-	\item[FD03] Establish Payment Groups
+	\item[FR03] Establish Payment Groups
 		\begin{sloppypar}
 			The user MUST be able to facilitate a set of payment groups within Matrix at the same time. Payment groups MUST NOT conflict with each other.
 		\end{sloppypar}
-	\item[FD04] Establish Transactions
+	\item[FR04] Establish Transactions
 		\begin{sloppypar}
 			The user MUST be able to create transactions with others for splitting within a payment group.
 		\end{sloppypar}
-	\item[FD05] Transaction Description		
+	\item[FR05] Transaction Description		
 		\begin{sloppypar}
 			The user MUST be able to provide a short description to every transaction.
 		\end{sloppypar}
-	\item[FD06] Split Configuration
+	\item[FR06] Split Configuration
 		\begin{sloppypar}
 			The user MUST be able to split the transaction between multiple people if applicable.
 		\end{sloppypar}
-	\item[FD07] Manual Payment Settlement
+	\item[FR07] Manual Payment Settlement
 		\begin{sloppypar}
 			The user MUST be able to manually settle transactions with others after the required amount of debt is paid in reality.
 		\end{sloppypar}
-	\item[FD08] Minimal number of Transactions(Optimization)							
+	\item[FR08] Minimal number of Transactions(Optimization)							
 		\begin{sloppypar}
 			The user MUST be able to view and settle transactions in the most simplified way, that is, debts with each other are cancelled and the number of observed transactions are at minimum.
 		\end{sloppypar}
@@ -155,27 +157,27 @@ All key words capitalized to signal requirement levels in this section and furth
 \subsection{Desired Criteria}
 \subsubsection{\Glspl{fr}}
 \begin{itemize}
-	\item[FD09] Transaction Approval
+	\item[FR09] Transaction Approval
 		\begin{sloppypar}
 			Users participating a transaction MUST have the ability to review and approve it before it actually takes effect.
 		\end{sloppypar}
-	\item[FD10] Check Account Balance of any Moment
+	\item[FR10] Check Account Balance of any Moment
 		\begin{sloppypar}
 			The user MUST be able to see his/her own balance until a given moment.
 		\end{sloppypar}
-	\item[FD11] Modify Transactions after Creation
+	\item[FR11] Modify Transactions after Creation
 		\begin{sloppypar}
 			The user MUST be able to modify transactions before they are finally settled.
 		\end{sloppypar}
-	\item[FD12] Transaction History
+	\item[FR12] Transaction History
 		\begin{sloppypar}
 			The user MUST be able to see a list of transactions he/she are participating in.
 		\end{sloppypar}
-	\item[FD13] Chatting Functionality
+	\item[FR13] Chatting Functionality
 		\begin{sloppypar}
 			The user MUST be able to perform standard Matrix chatting alongside payment splitting
 		\end{sloppypar}
-	\item[FD14] Group Management
+	\item[FR14] Group Management
 		\begin{sloppypar}
 			The user (with sufficient permissions) MUST be able to manage rooms like in Matrix.
 		\end{sloppypar}
@@ -334,38 +336,41 @@ If a transaction is an old unmodified transaction for a newer transaction, the p
 \subsubsection{Balance}
 The balance is the "execution result" of all approved and frozen transactions until a certain moment for a user. For every (approved or frozen) transaction A -> B with Amount X, a +X MUST be recorded on A's balance and a -X MUST be recorded on B's balance. Therefore, a positive number means "oweing" and a negative number means "requesting" in general. 
 \subsection{\Glspl{ep}}
-\begin{figure}[p]
-	\includegraphics[scale=0.33, angle=270]{diagram.png}
-	\centering
-	\caption{Epic Dependency}
-\end{figure}
-\subsubsection{\Gls{ep}: Login Procedure}
-\begin{itemize}
-	\item Description:
-	The user MUST be able to login using his/her existing Matrix account with username, password and homeserver.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item None
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FD01
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	\begin{itemize}
-		\item NF01
-		\item NF02
-		\item NF03
-		\item NF04
-		\item NF05
-		\item NF08
-		\item NF09
-		\item NF10
-		\item NF17
-		\item NF25
-	\end{itemize}
-\end{itemize}
 
+\subsubsection{\Gls{ep}: Login Procedure}
+	\paragraph{Description}
+	The user MUST be able to login using his/her existing Matrix account with username, password and homeserver.
+	\paragraph{\Glspl{d-e}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task None
+	\end{tasks}
+	\paragraph{\Glspl{r-fr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task FR01
+	\end{tasks}
+	\paragraph{Related \Glspl{nfr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task NF01
+		\task NF02
+		\task NF03
+		\task NF04
+		\task NF05
+		\task NF08
+		\task NF09
+		\task NF10
+		\task NF17
+		\task NF25
+	\end{tasks}
+\paragraph{\Gls{us} 1}
+	As a new user, I am able to know how to register a new account.
+\paragraph{User Acceptance Tests}
+\begin{enumerate}
+	\item The user MUST be able be guided to perform registration by clicking on a control if the user does not have a Matrix account.
+	\item Static information SHOULD be displayed to lead the user to register a Matrix account.
+	\item If the user is already logged in, he/she SHOULD NOT see any registration information.
+	
+	
+\end{enumerate}
 \subsubsection{\Gls{ep}: Load User State}
 \begin{itemize}
 	\item Description:
@@ -397,8 +402,8 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD03
-		\item FD04
+		\item FR03
+		\item FR04
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	\begin{itemize}
@@ -416,7 +421,7 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD03
+		\item FR03
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	\begin{itemize}
@@ -434,8 +439,8 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD03
-		\item FD04
+		\item FR03
+		\item FR04
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	\begin{itemize}
@@ -456,7 +461,7 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD14
+		\item FR14
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	\begin{itemize}
@@ -475,8 +480,8 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD03
-		\item FD13
+		\item FR03
+		\item FR13
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 \end{itemize}
@@ -491,7 +496,7 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD03
+		\item FR03
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	\begin{itemize}
@@ -510,9 +515,9 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD02
-		\item FD04
-		\item FD15
+		\item FR02
+		\item FR04
+		\item FR15
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	\begin{itemize}
@@ -532,8 +537,8 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD04
-		\item FD06
+		\item FR04
+		\item FR06
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	\begin{itemize}
@@ -551,8 +556,8 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD04
-		\item FD09
+		\item FR04
+		\item FR09
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	\begin{itemize}
@@ -573,7 +578,7 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD09
+		\item FR09
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 \end{itemize}
@@ -589,8 +594,8 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD10
-		\item FD12
+		\item FR10
+		\item FR12
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	\begin{itemize}
@@ -609,8 +614,8 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD03
-		\item FD13
+		\item FR03
+		\item FR13
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	\begin{itemize}
@@ -628,8 +633,8 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD04
-		\item FD11
+		\item FR04
+		\item FR11
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 \end{itemize}
@@ -644,8 +649,8 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD10
-		\item FD12
+		\item FR10
+		\item FR12
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	\begin{itemize}
@@ -665,9 +670,9 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD06
-		\item FD07
-		\item FD08
+		\item FR06
+		\item FR07
+		\item FR08
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	\begin{itemize}
@@ -686,9 +691,9 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD06
-		\item FD07
-		\item FD08
+		\item FR06
+		\item FR07
+		\item FR08
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 \end{itemize}
@@ -703,8 +708,8 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
-		\item FD07
-		\item FD08
+		\item FR07
+		\item FR08
 	\end{itemize}
 	\item Related \Glspl{nfr}:
 	
@@ -713,35 +718,6 @@ The balance is the "execution result" of all approved and frozen transactions un
 
 
 
-
-\subsection{\Glspl{us}}
-
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
-As an anonymous(not logged in) user, I can use my username, homeserver and password to login, after which I would be authenticated.
-\paragraph{\Glspl{r-e}}
-	\begin{itemize}
-		\item Login Procedure
-	\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item The user MUST be able to input his/her username and password in text boxes. 
-	\item The user MUST also be able to manually input a homeserver. The application MAY use homeserver auto-discovery.
-	\item The user MUST perform the login either by clicking a control or pressing a confirm key on the keyboard.
-	
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item If the user is not authenticated, the "Login" page should be viewable.
-	\item If the user is not authenticated and inputted the correct username, homeserver and password, he/she should be authenticated and can use the application.
-	\item If the user is not authenticated and inputted the wrong username, homeserver and password, an error report should be given.
-
-	
-\end{enumerate}
 
 \subsubsection{\Gls{us}}
 
