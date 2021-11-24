@@ -445,27 +445,25 @@ As a new user, I am able to know how to register a new account.
 	\item If the user is already logged in, he/she SHOULD NOT see any registration information.
 \end{enumerate}
 % ------------------EP01-------------------------------
-	
 \subsubsection{\Gls{ep}: Load User State}
-\begin{itemize}
-	\item Description:
-	The user MUST be presented with the latest state and information about his/her account, including but not limited to chatting information and transaction information.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item None
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item None
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	\begin{itemize}
-		\item NF06
-		\item NF07
-		\item NF11
-		\item NF14
-	\end{itemize}
-\end{itemize}
+
+  \paragraph{Description}
+The user MUST be presented with the latest state and information about his/her account, including but not limited to chatting information and transaction information.
+  \paragraph{\Glspl{d-e}:} 
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task None
+  \end{tasks}
+  \paragraph{\Glspl{r-fr}:}
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task None
+  \end{tasks}
+  \paragraph{Related \Glspl{nfr}:} 
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task NF06
+	\task NF11
+	\task NF14
+  \end{tasks}	
+
 
 \paragraph{\Gls{us} 1}
 As a logged-in user, I am able to read the latest messages and transactions after logging in. 
@@ -701,23 +699,21 @@ As an user who participates in a room, I can see a full chat history of all conv
 \end{enumerate}
 
 \subsubsection{\Gls{ep}: Send Chat Messages}
-\begin{itemize}
-	\item Description:
+
+	\paragraph{Description}
 	A user MUST be able to send chat messages in group.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Get Chat Log for Every Room
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR03
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	\begin{itemize}
-		\item NF19
-		\item NF21
-	\end{itemize}
-\end{itemize}
+	\paragraph{\Glspl{d-e}:} 
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task Get Chat Log for Every Room
+	\end{tasks}
+	\paragraph{\Glspl{r-fr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task FR03
+	\end{tasks}
+	 \paragraph{Related \Glspl{nfr}:} 
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task None
+	\end{tasks}	
 
 \paragraph{\Gls{us} 1}
 As a user who joined a payment group, I can send normal chat messages to the group.
@@ -827,28 +823,26 @@ As an user in a payment room, after inputting basic transaction information for 
 	\item If the split configuration is not correct, an error report MUST be given.
 \end{enumerate}
 
-
 \subsubsection{\Gls{ep}: Store Transaction Information}
-\begin{itemize}
-	\item Description:
-	The transaction information MUST be stored in Matrix and persists.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Define Payment Split Methods/Percentages
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR04
-		\item FR09
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	\begin{itemize}
-		\item NF11
-		\item NF13
-		\item NF16
-		\item NF22
-	\end{itemize}
-\end{itemize}
+
+\paragraph{Description}
+The transaction information MUST be stored in Matrix and persists.
+  \paragraph{\Glspl{d-e}:}
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task Define Payment Split Methods/Percentages
+  \end{tasks}
+  \paragraph{\Glspl{r-fr}:}
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task FR04
+	\task FR09
+  \end{tasks}
+  \paragraph{Related \Glspl{nfr}:} 
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task NF11
+	\task NF13
+	\task NF16
+	\task NF22
+  \end{tasks}
 
 \paragraph{\Gls{us} 1}
 As an user after inputting relevant information of a transaction, Matrix will store them.
@@ -877,25 +871,25 @@ As an user after inputting relevant information of a transaction, Matrix will st
 	\item Related \Glspl{nfr}:
 \end{itemize}
 
+
 \subsubsection{\Gls{ep}: Recall Transaction History}
-\begin{itemize}
-	\item Description:
-	A user MUST be able to recall all transaction history.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Store transaction information
-		\item Transaction Approval
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR10
-		\item FR12
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	\begin{itemize}
-		\item NF15
-	\end{itemize}
-\end{itemize}
+
+  \paragraph{Description}
+  A user MUST be able to recall all transaction history.
+  \paragraph{\Glspl{d-e}:}
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task Store transaction information
+	\task Transaction Approval
+  \end{tasks}
+  \paragraph{\Glspl{r-fr}:}
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task FR10
+	\task FR12
+  \end{tasks}
+  \paragraph{Related \Glspl{nfr}:} 
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task None
+  \end{tasks}
 
 
 \paragraph{\Gls{us} 1}
@@ -910,25 +904,25 @@ As an user that participates in a payment group, I can see my transaction histor
 	\item The showed transaction MUST only contain the newest state, that is, all old transactions before modification MUST be discarded (see also \Gls{ep} "Change transaction before settlement").
 \end{enumerate}
 
+
 \subsubsection{\Gls{ep}: Display Transaction in Chat}
-\begin{itemize}
-	\item Description:
-    Transactions SHOULD also be displayed alongside chat messages in the chat panel.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Get Chat Log for Every Room
-		\item Recall Transaction History
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR03
-		\item FR13
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	\begin{itemize}
-		\item NF07
-	\end{itemize}
-\end{itemize}
+
+\paragraph{Description}
+Transactions SHOULD also be displayed alongside chat messages in the chat panel.
+\paragraph{\Glspl{d-e}:}
+\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task Get Chat Log for Every Room
+	\task Recall Transaction History
+\end{tasks}
+\paragraph{\Glspl{r-fr}:}
+\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task FR03
+	\task FR13
+\end{tasks}
+\paragraph{Related \Glspl{nfr}:} 
+\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task None
+\end{tasks}
 
 \paragraph{\Gls{us} 1}
 As a user who participates in a group, I can read chat messages and transactions together in the chatroom.
@@ -962,25 +956,22 @@ As a user who participates in a group, I can read chat messages and transactions
 \end{itemize}
 
 \subsubsection{\Gls{ep}: Calculate Balance from History}
-\begin{itemize}
-	\item Description:
-	A user MUST be able to calculate the balance from his/her transactions until any moment.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Recall Transaction History
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR10
-		\item FR12
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	\begin{itemize}
-		\item NF01
-		\item NF02
-		\item NF04
-	\end{itemize}
-\end{itemize}
+
+  \paragraph{Description}
+A user MUST be able to calculate the balance from his/her transactions until any moment.
+  \paragraph{\Glspl{d-e}:}
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task Recall Transaction History
+  \end{tasks}
+  \paragraph{\Glspl{r-fr}:}
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task FR10
+	\task FR12
+  \end{tasks}
+  \paragraph{Related \Glspl{nfr}:} 
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task NF02
+  \end{tasks}
 
 \paragraph{\Gls{us} 1}
 A user who has joined at least 1 payment room can check the balance of his account until any moment.
