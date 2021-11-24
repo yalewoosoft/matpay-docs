@@ -67,7 +67,7 @@ bookmarks=true,%
 	name={Non-Functional Requirement},
 	description={Requirements that are generally not related to system features}}
 \title{MatPay: Project Planning}
-\author{Andre Ackermann, Xuyang Hou, Yanxiu Wuwang, Zhi Wang}
+\author{André Ackermann, Xuyang Hou, Zhi Wang, Yanxiu Wuwang}
 
 
 \begin{document}
@@ -136,7 +136,7 @@ In this section all mandatory requirements are listed. The program is considered
 		\begin{sloppypar}
 			The user MUST be able to manually settle transactions with others after the required amount of debt is paid in reality.
 		\end{sloppypar}
-	\item[FR08] Minimal number of Transactions(Optimization)							
+	\item[FR08] Minimal number of Transactions (Optimization)							
 		\begin{sloppypar}
 			The user MUST be able to view and settle transactions in the most simplified way, that is, debts with each other are cancelled and the number of observed transactions are at minimum.
 		\end{sloppypar}
@@ -195,7 +195,6 @@ Note that the IDs of non-functional requirements are not incremental. This is do
 		\item[NF23] Performance: The application SHOULD optimize its algorithmic time behaviour, especially avoid exponential time operations on data structures.
 		\item[NF24] Security: The application SHOULD provide data confidentiality and integrity to users. It SHOULD use existing Matrix APIs to perform data encryption if possible.
 		\item[NF25] Security: The application MAY support other authentication methods like E-Mail authentication and third-party authentication.
-		\item[NF26] Maintainability \& Expandability: The application MAY provide documentations on its internals.
 \end{itemize}
 \subsection{Delimitation Criteria}
 In this section functionalities that must be excluded are listed. Implementing them would either disrupt core features or greatly increases development and maintenance cost. 
@@ -570,7 +569,7 @@ As an user in a payment room, I can invite other users to this room.
 % ------------------EP05-------------------------------
 \subsubsection{\Gls{ep}: Join/Leave Payment Group}
     \paragraph{Description}
-	The user MUST be able to join a Payment Group(Room) when he/she received an invitation.
+	The user MUST be able to join a Payment Group (Room) when he/she received an invitation.
 	\paragraph{\Glspl{d-e}:}
 	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
 		\task Load User State
