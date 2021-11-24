@@ -411,6 +411,59 @@ As a new user, I am able to know how to register a new account.
 	\end{itemize}
 \end{itemize}
 
+\paragraph{\Gls{us} 1}
+As a logged-in user, I am able to read the latest messages and transactions after logging in. 
+\paragraph{User Acceptance Tests}
+\begin{enumerate}
+	\item If the latest state is not reachable, an error report SHOULD be given. The client MAY continue display the old state.
+	\item If old state exists on the client and the new state is reachable, the client MUST replace them with the new state. 
+	\item The user MUST be presented with the latest state and information of the Matrix server immediately after finishing the login procedure, including but not limited to: 
+	\begin{itemize}
+		\item Account information (Personal Profile, Avatar, etc.)
+		\item Room Information (Room membership, etc.)
+		\item Chat Information (chat log, etc.)
+		\item Transaction Information
+	\end{itemize}
+\end{enumerate}
+
+\paragraph{\Gls{us} 2}
+As a user who is in a payment room, I am able to refresh manually to get the latest messages and transactions.
+\paragraph{User Acceptance Tests}
+\begin{enumerate}
+	\item If the latest state is not reachable, an error report SHOULD be given. The client MAY continue display the old state.
+	\item If old state exists on the client and the new state is reachable, the client MUST replace them with the new state. 
+	\item If partial refresh is requested, the client SHOULD only refresh the specified part.
+	\item A control MUST be given to refresh. The client MAY use browser control.
+	\item The user MUST be presented with the latest state and information of the Matrix server after initiating the refresh, including but not limited to:
+	\begin{itemize}
+		\item Account information (Personal Profile, Avatar, etc.)
+		\item Room Information (Room membership, etc.)
+		\item Chat Information (chat log, etc.)
+		\item Transaction Information
+	\end{itemize}
+\end{enumerate}
+
+
+\paragraph{\Gls{us} 3}
+As a logged-in user, I am able to receive the latest messages and transactions periodically, without manual operation. 
+
+\paragraph{User Acceptance Tests}
+\begin{enumerate}
+	\item If the latest state is not reachable, an error report MAY NOT be given. The client SHOULD continue display the old state.
+	\item If old state exists on the client and the new state is reachable, the client MUST replace them with the new state. 
+	\item The user MUST NOT be able to interfere the automatic refresh process.
+	\item The user MUST NOT be able to start this process manually.
+	\item The user MUST be presented with the latest state and information of the Matrix server after the periodical refresh, including but not limited to:
+	\begin{itemize}
+		\item Account information (Personal Profile, Avatar, etc.)
+		\item Room Information (Room membership, etc.)
+		\item Chat Information (chat log, etc.)
+		\item Transaction Information
+	\end{itemize}
+\end{enumerate}
+
+
+
 \subsubsection{\Gls{ep}: Create Payment Group}
 
 	\paragraph{Description}
@@ -438,7 +491,7 @@ As a logged-in user, I can create my own payment group.
 	\item The user MUST be able to add other users to the group by an user control and he/she MUST input the user id of the member that he/she want to add to the group. 
 	\item If the room is created, the room MUST be set to "private", that is, other users can only join by invitation.
 	\item If the user enters invalid input or the room cannot be created, an error report MUST be given.
-	\end{enumerate}
+\end{enumerate}
 
 \subsubsection{\Gls{ep}: Invite others to Payment Group}
     \paragraph{Description}
@@ -577,6 +630,20 @@ As an administrator of the room, I can ban members out of payment group.
 	\item Related \Glspl{nfr}:
 \end{itemize}
 
+
+\paragraph{\Gls{us} 1}
+As an user who participates in a room, I can see a full chat history of all conversations.
+\paragraph{User Acceptance Tests}
+
+\begin{enumerate}
+	\item The user MUST see all sent chat messages for all his rooms.
+	\item The storage and display of chat messages MUST conform with Matrix standard chat specification.
+	\item The chat messages MUST be updated and synchronized periodically with the server (See also Epic "Load User State").	
+	\item If the user is not in a group he/she MUST NOT be able to read chat messages from that group.
+	\item The client MUST be synchronized properly so that all sent messages are displayed and in the right order.
+	\item If an user leaves a room or gets banned he SHOULD no longer see the messages after leaving. He/She MAY read messages that exist before leaving. 
+\end{enumerate}
+
 \subsubsection{\Gls{ep}: Send Chat Messages}
 \begin{itemize}
 	\item Description:
@@ -595,6 +662,18 @@ As an administrator of the room, I can ban members out of payment group.
 		\item NF21
 	\end{itemize}
 \end{itemize}
+
+\paragraph{\Gls{us} 1}
+As a user who joined a payment group, I can send normal chat messages to the group.
+\paragraph{User Acceptance Tests}
+\begin{enumerate}
+	\item The behaviour of chat message sending SHOULD conform to Matrix specification. 
+	\item The user MUST be able to type in chat content through an input.
+	\item The chat message sent MUST satisfy the standard Matrix chat message specification.
+	\item The chat message MUST be displayed in the chat log (see also Epic "Get Chat Log for Every Room").
+	\item If an error specified in Matrix Specification occurred, an error report MUST be given. 
+\end{enumerate}
+
 
 \subsubsection{\Gls{ep}: Input Transaction Information}
     \paragraph{Description}
@@ -715,6 +794,18 @@ As an user in a payment room, after inputting basic transaction information for 
 	\end{itemize}
 \end{itemize}
 
+\paragraph{\Gls{us} 1}
+As an user after inputting relevant information of a transaction, Matrix will store them.
+\paragraph{User Acceptance Tests}
+\begin{enumerate}
+	\item The program MUST check that the participants, the amount, the description and the Split Configuration are not empty.
+	\item The program MUST check that the participants are in the room.
+	\item The program MUST check that the amount is positive.
+	\item The program MUST check that the Split Configuration is correct.
+	\item The program MUST add a timestamp to the transaction and set it to now.
+	\item The verified transaction MUST be uploaded to Matrix.
+\end{enumerate}
+
 \subsubsection{\Gls{ep}: Transaction Approval}
 \begin{itemize}
 	\item Description:
@@ -750,6 +841,18 @@ As an user in a payment room, after inputting basic transaction information for 
 	\end{itemize}
 \end{itemize}
 
+\paragraph{\Gls{us} 1}
+As an user that participates in a payment group, I can see my transaction history until now.
+\paragraph{User Acceptance Tests}
+\begin{enumerate}
+	\item The user MUST be able to see all transactions which he/she participates in.
+	\item The displayed transaction MUST contain all 5 attributes of a transaction.
+	\item If the transaction is a one-to-many transaction, the user MUST see the original (regrouped) form.
+	\item If the transaction is a one-to-many transaction, the user MUST see split configuration.
+	\item If there is no transaction to display, an empty history MUST be given. An user interface hint MAY be given.
+	\item The showed transaction MUST only contain the newest state, that is, all old transactions before modification MUST be discarded (see also \Gls{ep} "Change transaction before settlement").
+\end{enumerate}
+
 \subsubsection{\Gls{ep}: Display transaction in chat}
 \begin{itemize}
 	\item Description:
@@ -769,6 +872,21 @@ As an user in a payment room, after inputting basic transaction information for 
 		\item NF07
 	\end{itemize}
 \end{itemize}
+
+\paragraph{\Gls{us} 1}
+As a user who participates in a group, I can read chat messages and transactions together in the chatroom.
+\paragraph{User Acceptance Tests}
+\begin{enumerate}
+	\item If an error specified in Matrix Specification occurred, an error report MUST be given.
+	\item The displayed transaction MUST contain the newest state. It MAY still display all transactions before modification for chat message archiving (see also Epic "Change transaction before settlement").
+	\item The user MUST be able to see all transactions in which he/she participates in. The user MAY see other irrelevant transactions in the same room.
+	\item The information of the displayed transaction MUST be summarized in a text message.
+	\item The message containing the transaction SHOULD satisfy the standard Matrix chat message specification. It SHOULD be distinguished from normal chat messages.
+	\item The displayed transaction MAY contain all 5 attributes of a transaction.
+	\item If the transaction is a one-to-many transaction, the other users MUST see the original (regrouped) form.
+	\item If the transaction is a one-to-many transaction, the other user MUST see split configuration.
+	\item The chat messages MUST be displayed in the chat log (see also Epic "Get Chat Log for Every Room").
+\end{enumerate}
 
 \subsubsection{\Gls{ep}: Modify Transaction Before Settlement}
 \begin{itemize}
@@ -806,6 +924,19 @@ As an user in a payment room, after inputting basic transaction information for 
 		\item NF04
 	\end{itemize}
 \end{itemize}
+
+\paragraph{\Gls{us} 1}
+A user who has joined at least 1 payment room can check the balance of his account until any moment.
+\paragraph{User Acceptance Tests}
+\begin{enumerate}
+	\item The balance MUST NOT contain transactions not involving the user logged in. 
+	\item If there is no transaction to calculate, then the balance MUST be given as 0.
+	\item The user MUST be able to specify a moment to calculate the balance until that point through a user control.
+	\item The user MUST be able to see his/her own balance until the given moment.
+	\item The balance MUST only contain approved and frozen transactions.
+	\item The calculated balance MUST match the execution result of all transactions until the given moment.
+\end{enumerate}
+
 
 \subsubsection{\Gls{ep}: Prepare And Provide Settlement Information}
 \begin{itemize}
@@ -863,173 +994,7 @@ As an user in a payment room, after inputting basic transaction information for 
 \end{itemize}
 
 
-\subsubsection{\Gls{us}}
 
-\paragraph{Introduction}
-As a logged-in user, I am able to read the latest messages and transactions after logging in. 
-\paragraph{\Glspl{r-e}}
-	\begin{itemize}
-		\item Load User State
-	\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item The user MUST be presented with the latest state and information of the Matrix server immediately after finishing the login procedure, including but not limited to: 
-	\begin{itemize}
-	\item Account information(Personal Profile, Avatar, etc.)
-	\item Room Information(Room membership, etc.)
-	\item Chat Information(chat log, etc.)
-	\item Transaction Information
-	\end{itemize}
-	\item Any old information (that is, not the latest on Matrix server) SHOULD NOT be presented. The client MAY archive old  information.
-	
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item If the latest state is not reachable, an error report SHOULD be given. The client MAY continue display the old state.
-	\item If old state exists on the client and the new state is reachable, the client MUST replace them with the new state. 
-	
-\end{enumerate}
-
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
-As a user who is in a payment room, I am able to refresh manually to get the latest messages and transactions.
-\paragraph{\Glspl{r-e}}
-	\begin{itemize}
-		\item Load User State
-	\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-    \item A control MUST be given to refresh. The client MAY use browser control.
-	\item The user MUST be presented with the latest state and information of the Matrix server after initiating the refresh, including but not limited to:
-	\begin{itemize}
-	\item Account information(Personal Profile, Avatar, etc.)
-	\item Room Information(Room membership, etc.)
-	\item Chat Information(chat log, etc.)
-	\item Transaction Information
-	\end{itemize}
-	\item Any old information (that is, not the latest on Matrix server) SHOULD NOT be presented. The client MAY archive old  information.
-	\item The user MAY be able to partially refresh state, that is, only refresh information that is related with a specific room.
-	
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item If the latest state is not reachable, an error report SHOULD be given. The client MAY continue display the old state.
-	\item If old state exists on the client and the new state is reachable, the client MUST replace them with the new state. 
-	\item If partial refresh is requested, the client SHOULD only refresh the specified part.
-	
-\end{enumerate}
-
-\subsubsection{\Gls{us}}
-
- \paragraph{Introduction}
-As a logged-in user, I am able to receive the latest messages and transactions periodically, without manual operation. 
-\paragraph{\Glspl{r-e}}
-	\begin{itemize}
-		\item Load User State
-	\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-    \item The user MUST NOT be able to interfere the automatic refresh process.
-    \item The user MUST NOT be able to start this process manually.
-	\item The user MUST be presented with the latest state and information of the Matrix server after the periodical refresh, including but not limited to:
-	\begin{itemize}
-	\item Account information(Personal Profile, Avatar, etc.)
-	\item Room Information(Room membership, etc.)
-	\item Chat Information(chat log, etc.)
-	\item Transaction Information
-	\end{itemize}
-	\item Any old information (that is, not the latest on Matrix server) SHOULD NOT be presented. The client MAY archive old  information.
-	
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item If the latest state is not reachable, an error report MAY NOT be given. The client SHOULD continue display the old state.
-	\item If old state exists on the client and the new state is reachable, the client MUST replace them with the new state. 
-	
-\end{enumerate}
-
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
-As an user who participates in a room, I can see a full chat history of all conversations.
-\paragraph{\Glspl{r-e}}
-\begin{itemize}
-	\item Get Chat Log for Every Room
-\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item The user MUST see all sent chat messages for all his rooms.
-	\item The storage and display of chat messages MUST conform with Matrix standard chat specification.
-	\item The chat messages MUST be updated and synchronized periodically with the server (See also Epic "Load User State").	
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item If the user is not in a group he/she MUST NOT be able to read chat messages from that group.
-	\item The client MUST be synchronized properly so that all sent messages are displayed and in the right order.
-	\item If an user leaves a room or gets banned he SHOULD no longer see the messages after leaving. He/She MAY read messages that exist before leaving. 
-\end{enumerate}
-
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
- As a user who joined a payment group, I can send normal chat messages to the group.
-\paragraph{\Glspl{r-e}}
-	\begin{itemize}
-		\item Send Chat Messages
-	\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item The user MUST be able to type in chat content through an input.
-	\item The chat message sent MUST satisfy the standard Matrix chat message specification.
-	\item The chat message MUST be displayed in the chat log(see also Epic "Get Chat Log for Every Room").
-	
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item The behaviour of chat message sending SHOULD conform to Matrix specification. 
-	\item If an error specified in Matrix Specification occurred, an error report MUST be given. 
-\end{enumerate}
-
-
-
-
-
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
-As an user after inputting relevant information of a transaction, Matrix will store them.
-\paragraph{\Glspl{r-e}}
-	\begin{itemize}
-		\item Store Transaction Information
-	\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item The program MUST check that the participants, the amount, the description and the Split Configuration are not empty.
-	\item The program MUST check that the participants are in the room.
-	\item The program MUST check that the amount is positive.
-	\item The program MUST check that the Split Configuration is correct.
-	\item The program MUST add a timestamp to the transaction and set it to now.
-	\item The verified transaction MUST be uploaded to Matrix.
-\end{enumerate}
-
-\subsubsection{\Gls{us}}
 
 \paragraph{Introduction}
 As a participating user of a transaction, I must approve it before it takes effect.
@@ -1124,57 +1089,7 @@ As a participating user of a transaction, if someone modifies the transaction, I
 	\item If one or more user reject the transaction, the old transaction before modification MUST be set to state "Approved" and continue to take effect. The rejected modification MAY be set to "Rejected" and stored for archive purposes.
 \end{enumerate}
 
-\subsubsection{\Gls{us}}
 
-\paragraph{Introduction}
- As an user that participates in a payment group, I can see my transaction history until now.
-\paragraph{\Glspl{r-e}}
-	\begin{itemize}
-		\item Recall Transaction History
-	\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item The user MUST be able to see all transactions which he/she participates in.
-	\item The displayed transaction MUST contain all 5 attributes of a transaction.
-	\item If the transaction is a one-to-many transaction, the user MUST see the original (regrouped) form.
-	\item If the transaction is a one-to-many transaction, the user MUST see split configuration.
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item If a user does not participate in a transaction, this transaction MUST NOT be given in history.
-	\item If there is no transaction to display, an empty history MUST be given. An user interface hint MAY be given.
-	\item The showed transaction MUST only contain the newest state, that is, all old transactions before modification MUST be discarded(see also \Gls{ep} "Change transaction before settlement").
-\end{enumerate}
-
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
- As a user who participates in a group, I can read chat messages and transactions together in the chatroom.
-\paragraph{\Glspl{r-e}}
-	\begin{itemize}
-		\item Display Transaction in Chat
-	\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item The user MUST be able to see all transactions in which he/she participates in. The user MAY see other irrelevant transactions in the same room.
-	\item The information of the displayed transaction MUST be summarized in a text message.
-	\item The message containing the transaction SHOULD satisfy the standard Matrix chat message specification. It SHOULD be distinguished from normal chat messages.
-	\item The displayed transaction MAY contain all 5 attributes of a transaction.
-	\item If the transaction is a one-to-many transaction, the other users MUST see the original (regrouped) form.
-	\item If the transaction is a one-to-many transaction, the other user MUST see split configuration.
-    \item The chat messages MUST be displayed in the chat log(see also Epic "Get Chat Log for Every Room").
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item If an error specified in Matrix Specification occurred, an error report MUST be given.
-	\item The displayed transaction MUST contain the newest state. It MAY still display all transactions before modification for chat message archiving(see also Epic "Change transaction before settlement").
-\end{enumerate}
 
 
 
@@ -1230,29 +1145,6 @@ As an user who is part of a transaction that was modified, I can approve the mod
 	\item The modifying user MUST NOT be notified to accept or reject.
 \end{enumerate}
 
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
-A user who has joined at least 1 payment room can check the balance of his account until any moment.
-\paragraph{\Glspl{r-e}}
-	\begin{itemize}
-		\item Calculate Balance From History
-	\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item The user MUST be able to specify a moment to calculate the balance until that point through a user control.
-	\item The user MUST be able to see his/her own balance until the given moment.
-	\item The balance MUST only contain approved and frozen transactions.
-	\item The calculated balance MUST match the execution result of all transactions until the given moment.
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item The balance MUST NOT contain transactions not involving the user logged in. 
-	\item If there is no transaction to calculate, then the balance MUST be given as 0.
-\end{enumerate}
 
 \subsubsection{\Gls{us}}
 
