@@ -67,7 +67,7 @@ bookmarks=true,%
 	name={Non-Functional Requirement},
 	description={Requirements that are generally not related to system features}}
 \title{MatPay: Project Planning}
-\author{Andre Ackermann, Xuyang Hou, Yanxiu Wuwang, Zhi Wang}
+\author{André Ackermann, Xuyang Hou, Zhi Wang, Yanxiu Wuwang}
 
 
 \begin{document}
@@ -136,7 +136,7 @@ In this section all mandatory requirements are listed. The program is considered
 		\begin{sloppypar}
 			The user MUST be able to manually settle transactions with others after the required amount of debt is paid in reality.
 		\end{sloppypar}
-	\item[FR08] Minimal number of Transactions(Optimization)							
+	\item[FR08] Minimal number of Transactions (Optimization)							
 		\begin{sloppypar}
 			The user MUST be able to view and settle transactions in the most simplified way, that is, debts with each other are cancelled and the number of observed transactions are at minimum.
 		\end{sloppypar}
@@ -195,7 +195,6 @@ Note that the IDs of non-functional requirements are not incremental. This is do
 		\item[NF23] Performance: The application SHOULD optimize its algorithmic time behaviour, especially avoid exponential time operations on data structures.
 		\item[NF24] Security: The application SHOULD provide data confidentiality and integrity to users. It SHOULD use existing Matrix APIs to perform data encryption if possible.
 		\item[NF25] Security: The application MAY support other authentication methods like E-Mail authentication and third-party authentication.
-		\item[NF26] Maintainability \& Expandability: The application MAY provide documentations on its internals.
 \end{itemize}
 \subsection{Delimitation Criteria}
 In this section functionalities that must be excluded are listed. Implementing them would either disrupt core features or greatly increases development and maintenance cost. 
@@ -227,7 +226,11 @@ This section is divided into 2 subsections: the first overview section defines a
  The entire application is designed around "Transaction" with its information and states. Therefore, this section is oriented on transactions and its relevant concepts.
 
 \subsubsection{Transaction}
+<<<<<<< HEAD
 A transaction represents a single money flow. A transaction contains 5 attributes:
+=======
+A transaction represents a single money flow. A transaction contains 5 (and only 5) attributes:
+>>>>>>> a93532ae44f5f22deff35ac08951b89b99478b4f
 
 \begin{itemize}
 	\item From (a user)
@@ -278,7 +281,7 @@ A transaction has 5 possible states:
 	\caption{State Diagram for Transactions}
 \end{figure}
 \paragraph{Transaction State: Nonexistent}
-In this state a transaction does not even exist, that is, all of its attributes are undefined. This is the only state that a transaction cannot be queried(in any way) in Matrix. The view of users MAY be restricted.
+In this state a transaction does not even exist, that is, all of its attributes are undefined. This is the only state that a transaction cannot be queried (in any way) in Matrix. The view of users MAY be restricted.
 \paragraph{Transaction State: Defined}
 A transaction is defined if and only if all of its 5 attributes are given and not all of the participants have approved this transaction. For a one-to-many transaction, it is defined if and only if a transaction split is also given. 
 \paragraph{Transaction State: Approved}
@@ -436,6 +439,7 @@ Table 1 summarizes all \Glspl{ep} specified in this section. Figure 2 is a diagr
 	\item Static information SHOULD be displayed to lead the user to register a Matrix account.
 	\item If the user is already logged in, he/she SHOULD NOT see any registration information.
 \end{enumerate}
+
 \paragraph{\Gls{us} 2}
 As a new user, I am able to know how to register a new account.
 \paragraph{User Acceptance Tests}
@@ -444,28 +448,24 @@ As a new user, I am able to know how to register a new account.
 	\item Static information SHOULD be displayed to lead the user to register a Matrix account.
 	\item If the user is already logged in, he/she SHOULD NOT see any registration information.
 \end{enumerate}
-% ------------------EP01-------------------------------
-	
+% ------------------EP02-------------------------------
 \subsubsection{\Gls{ep}: Load User State}
-\begin{itemize}
-	\item Description:
+	\paragraph{Description}
 	The user MUST be presented with the latest state and information about his/her account, including but not limited to chatting information and transaction information.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item None
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item None
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	\begin{itemize}
-		\item NF06
-		\item NF07
-		\item NF11
-		\item NF14
-	\end{itemize}
-\end{itemize}
+  	\paragraph{\Glspl{d-e}:} 
+  	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task None
+  	\end{tasks}
+  	\paragraph{\Glspl{r-fr}:}
+  	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task None
+  	\end{tasks}
+  	\paragraph{Related \Glspl{nfr}:} 
+  	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task NF06
+		\task NF11
+		\task NF14
+ 	\end{tasks}	
 
 \paragraph{\Gls{us} 1}
 As a logged-in user, I am able to read the latest messages and transactions after logging in. 
@@ -499,10 +499,8 @@ As a user who is in a payment room, I am able to refresh manually to get the lat
 	\end{itemize}
 \end{enumerate}
 
-
 \paragraph{\Gls{us} 3}
 As a logged-in user, I am able to receive the latest messages and transactions periodically, without manual operation. 
-
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item If the latest state is not reachable, an error report MAY NOT be given. The client SHOULD continue display the old state.
@@ -517,11 +515,8 @@ As a logged-in user, I am able to receive the latest messages and transactions p
 		\item Transaction Information
 	\end{itemize}
 \end{enumerate}
-
-
-
+% ------------------EP03-------------------------------
 \subsubsection{\Gls{ep}: Create Payment Group}
-
 	\paragraph{Description}
 	The user MUST be able to create a new payment group.
 	\paragraph{\Glspl{d-e}:}
@@ -548,7 +543,7 @@ As a logged-in user, I can create my own payment group.
 	\item If the room is created, the room MUST be set to "private", that is, other users can only join by invitation.
 	\item If the user enters invalid input or the room cannot be created, an error report MUST be given.
 \end{enumerate}
-
+% ------------------EP04-------------------------------
 \subsubsection{\Gls{ep}: Invite others to Payment Group}
     \paragraph{Description}
 	An administrating user MUST be able to invite other user to the Payment Group.
@@ -564,6 +559,7 @@ As a logged-in user, I can create my own payment group.
 	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
 		\task None
 	\end{tasks}
+
 \paragraph{\Gls{us} 1}
 As an user in a payment room, I can invite other users to this room. 
 \paragraph{User Acceptance Tests}
@@ -573,11 +569,11 @@ As an user in a payment room, I can invite other users to this room.
 	\item If the user lacks sufficient permission to invite other users, an error report MUST be given.
 	\item If the user being invited does not exist, an error report MAY be given.
 	\item If an user is being invited, a notification SHOULD be given. The user MUST be able to join the group through a control.
-	\end{enumerate}
-
+\end{enumerate}
+% ------------------EP05-------------------------------
 \subsubsection{\Gls{ep}: Join/Leave Payment Group}
     \paragraph{Description}
-	The user MUST be able to join a Payment Group(Room) when he/she received an invitation.
+	The user MUST be able to join a Payment Group: (Room) when he/she received an invitation.
 	\paragraph{\Glspl{d-e}:}
 	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
 		\task Load User State
@@ -593,6 +589,7 @@ As an user in a payment room, I can invite other users to this room.
 		\task NF16
 		\task NF20
 	\end{tasks}
+
 \paragraph{\Gls{us} 1}
 As a logged-in user, after receiving an invitation, I am able to join a Payment Group.
 \paragraph{User Acceptance Tests}
@@ -602,6 +599,7 @@ As a logged-in user, after receiving an invitation, I am able to join a Payment 
 	\item The balance MUST NOT contain transactions not involving the user logged in. 
 	\item If there is no transaction to calculate, then the balance MUST be given as 0.
 \end{enumerate}
+
 \paragraph{\Gls{us} 2}
 As a logged-in user, after receiving an invitation, I am able to reject an invitation.
 \paragraph{User Acceptance Tests}
@@ -610,6 +608,7 @@ As a logged-in user, after receiving an invitation, I am able to reject an invit
 	\item The user MUST be able to reject the invitation by clicking on a control.
 	\item The rejection MUST NOT create any side effects, that is, the user should behave as if he/she never received the invitation. 
 \end{enumerate}
+
 \paragraph{\Gls{us} 3}
 As a user participating in a payment group, I am able to leave the room.
 \paragraph{User Acceptance Tests}
@@ -620,9 +619,8 @@ As a user participating in a payment group, I am able to leave the room.
 	\item If the user rejoins the room after leaving, transactions SHOULD behave as if he/she never left the room possibly except early leave settlement (see also Definition "Early Leave Settlement").
 	\item If the user leaves the room through other mechanisms that does not belong to this application (e.g. through Element), the application MUST behave as if the user left the room through this application, that is, the Early Leave Settlement MUST be triggered. 
 \end{enumerate}
-
+% ------------------EP06-------------------------------
 \subsubsection{\Gls{ep}: Permission management}
-
 	\paragraph{Description}
 	An administrating user MUST be able to manage the permissions for group members.
 	\paragraph{\Glspl{d-e}:}
@@ -658,6 +656,7 @@ As an administrator of the room, I can kick members out of payment group.
 	\item The kicked user MAY rejoin the group later (see also \Gls{ep} "Invite others to Payment Group", "Join/Leave Payment Group")
 	\item If the user participates in an open transaction that is not yet settled and he/she is being kicked, the early leave settlement must be executed (see also \Gls{ep} "Join/Leave Payment Group").
 \end{enumerate}
+
 \paragraph{\Gls{us} 3}
 As an administrator of the room, I can ban members out of payment group. 
 \paragraph{User Acceptance Tests}
@@ -669,28 +668,27 @@ As an administrator of the room, I can ban members out of payment group.
 	\item The banned user MUST NOT rejoin the group later(see also \Gls{ep} "Invite others to Payment Group", "Join/Leave Payment Group").
 	\item If the user participates in an open transaction that is not yet settled and he/she is being banned, the early leave settlement must be executed (see also \Gls{ep} "Join/Leave Payment Group").
 \end{enumerate}
-
+% ------------------EP07-------------------------------
 \subsubsection{\Gls{ep}: Get Chat Log for Every Room}
-\begin{itemize}
-	\item Description:
+	\paragraph{Description}
 	The user MUST be able to read all chat messages sent in all rooms.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Load User State
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR03
-		\item FR13
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-\end{itemize}
-
+	\paragraph{\Glspl{d-e}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task Load User State
+	\end{tasks}
+	\paragraph{\Glspl{r-fr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task FR03
+		\task FR13
+	\end{tasks}
+	\paragraph{Related \Glspl{nfr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task None
+	\end{tasks}	
 
 \paragraph{\Gls{us} 1}
 As an user who participates in a room, I can see a full chat history of all conversations.
 \paragraph{User Acceptance Tests}
-
 \begin{enumerate}
 	\item The user MUST see all sent chat messages for all his rooms.
 	\item The storage and display of chat messages MUST conform with Matrix standard chat specification.
@@ -699,25 +697,22 @@ As an user who participates in a room, I can see a full chat history of all conv
 	\item The client MUST be synchronized properly so that all sent messages are displayed and in the right order.
 	\item If an user leaves a room or gets banned he SHOULD no longer see the messages after leaving. He/She MAY read messages that exist before leaving. 
 \end{enumerate}
-
+% ------------------EP08-------------------------------
 \subsubsection{\Gls{ep}: Send Chat Messages}
-\begin{itemize}
-	\item Description:
+	\paragraph{Description}
 	A user MUST be able to send chat messages in group.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Get Chat Log for Every Room
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR03
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	\begin{itemize}
-		\item NF19
-		\item NF21
-	\end{itemize}
-\end{itemize}
+	\paragraph{\Glspl{d-e}:} 
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task Get Chat Log for Every Room
+	\end{tasks}
+	\paragraph{\Glspl{r-fr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task FR03
+	\end{tasks}
+	\paragraph{Related \Glspl{nfr}:} 
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task None
+	\end{tasks}	
 
 \paragraph{\Gls{us} 1}
 As a user who joined a payment group, I can send normal chat messages to the group.
@@ -729,8 +724,7 @@ As a user who joined a payment group, I can send normal chat messages to the gro
 	\item The chat message MUST be displayed in the chat log (see also Epic "Get Chat Log for Every Room").
 	\item If an error specified in Matrix Specification occurred, an error report MUST be given. 
 \end{enumerate}
-
-
+% ------------------EP09-------------------------------
 \subsubsection{\Gls{ep}: Input Transaction Information}
     \paragraph{Description}
 	The user MUST be able to input relevant transaction information after joining a Payment Group.
@@ -749,6 +743,7 @@ As a user who joined a payment group, I can send normal chat messages to the gro
 		\task NF13
 		\task NF24
 	\end{tasks}
+
 \paragraph{\Gls{us} 1}
 As an user in a payment room, I am able to input relevant transaction information of a one-to-one transaction in any payment group I joined.
 \paragraph{User Acceptance Tests}
@@ -788,6 +783,7 @@ As an user in a payment room, I am able to input relevant transaction informatio
 	\item If a user in the "From" or "To" side does not exist or is not part of the room, an error report SHOULD be given.
 	\item If any input is empty, an user interface hint SHOULD be given. 
 \end{enumerate}
+
 \paragraph{\Gls{us} 3}
 As an user in a payment room, while entering information on a transaction, I am able to clear the input of the new transaction.
 \paragraph{User Acceptance Tests}
@@ -795,7 +791,7 @@ As an user in a payment room, while entering information on a transaction, I am 
 	\item The user MUST be able to clear the transaction information by an user control.
 	\item If the information is cleared, the transaction MUST not be stored.
 \end{enumerate}
-
+% ------------------EP10-------------------------------
 \subsubsection{\Gls{ep}: Define Payment Split Configuration}
     \paragraph{Description}
 	The user MUST be able to set split configurations for one-to-many transactions.
@@ -826,29 +822,26 @@ As an user in a payment room, after inputting basic transaction information for 
 	\end{enumerate}
 	\item If the split configuration is not correct, an error report MUST be given.
 \end{enumerate}
-
-
+% ------------------EP11-------------------------------
 \subsubsection{\Gls{ep}: Store Transaction Information}
-\begin{itemize}
-	\item Description:
+	\paragraph{Description}
 	The transaction information MUST be stored in Matrix and persists.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Define Payment Split Methods/Percentages
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR04
-		\item FR09
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	\begin{itemize}
-		\item NF11
-		\item NF13
-		\item NF16
-		\item NF22
-	\end{itemize}
-\end{itemize}
+  	\paragraph{\Glspl{d-e}:}
+  	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task Define Payment Split Methods/Percentages
+  	\end{tasks}
+  	\paragraph{\Glspl{r-fr}:}
+  	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task FR04
+		\task FR09
+  	\end{tasks}
+  	\paragraph{Related \Glspl{nfr}:} 
+  	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task NF11
+		\task NF13
+		\task NF16
+		\task NF22
+  	\end{tasks}
 
 \paragraph{\Gls{us} 1}
 As an user after inputting relevant information of a transaction, Matrix will store them.
@@ -861,41 +854,83 @@ As an user after inputting relevant information of a transaction, Matrix will st
 	\item The program MUST add a timestamp to the transaction and set it to now.
 	\item The verified transaction MUST be uploaded to Matrix.
 \end{enumerate}
-
+% ------------------EP12-------------------------------
 \subsubsection{\Gls{ep}: Transaction Approval}
-\begin{itemize}
-	\item Description:
+	\paragraph{Description}
 	A transaction MUST be approved by all participants.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Store Transaction Information
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR09
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-\end{itemize}
+	\paragraph{\Glspl{d-e}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task Store Transaction Information
+	\end{tasks}
+	\paragraph{\Glspl{r-fr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task FR09
+	\end{tasks}
+	\paragraph{Related \Glspl{nfr}:} 
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task None
+	\end{tasks}
 
+\paragraph{\Gls{us} 1}
+As a participating user of a transaction, I can reject it before it takes effect.
+\paragraph{User Acceptance Test}
+\begin{enumerate}
+	\item All participants MUST be notified to approve except the creator (See also Definition "Transaction Approval").
+	\item There MUST be an input option for rejection.
+	\item If one or more user reject the transaction, it MUST enter "Rejected" state.
+\end{enumerate}
+
+\paragraph{\Gls{us} 2}
+As a participating user of a transaction, if someone modifies the transaction, I must approve it before it takes effect.
+\paragraph{User Acceptance Test}
+\begin{enumerate}
+	\item All participants MUST be notified to approve except the modifier (See also Definition "Transaction Approval").
+	\item All participants MUST have an overview over what was changed.
+	\item There MUST be an input option for approval.
+	\item If all users approved the modification, it MUST enter "Approved" state.
+	\item If all users approved the modification, the old transaction before modification MUST enter state "Rejected".
+	\item If someone makes modifications to the transaction, it MUST return to the "Defined" state (See also Definition "Transaction Approval").
+\end{enumerate}
+
+\paragraph{\Gls{us} 3}
+As a participating user of a transaction, if someone modifies the transaction, I can reject it before it takes effect.
+\paragraph{User Acceptance Tests}
+\begin{enumerate}
+	\item All participants MUST be notified to approve except the modifier (See also Definition "Transaction Approval").
+	\item All participants MUST have an overview over what was changed.
+	\item There MUST be an input option for rejection.
+	\item If one or more user reject the transaction, it MUST enter "Rejected" state.
+	\item If one or more user reject the transaction, the old transaction before modification MUST be set to state "Approved" and continue to take effect. The rejected modification MAY be set to "Rejected" and stored for archive purposes.
+\end{enumerate}
+
+\paragraph{\Gls{us} 4}
+As a participating user of a transaction, I must approve it before it takes effect.
+\paragraph{User Acceptance Tests}
+\begin{enumerate}
+	\item All participants MUST be notified to approve except the creator (See also Definition "Transaction Approval").
+	\item There MUST be an input option for approval.
+	\item All participants MUST approve the transaction for it to be approved.
+	\item If one or more user reject the transaction, it MUST NOT be able to enter "Approved" state any more.
+	\item If someone makes modifications to the transaction, it MUST return to the "Defined" state (See also Definition "Transaction Approval").
+\end{enumerate}
+% ------------------EP13-------------------------------
 \subsubsection{\Gls{ep}: Recall Transaction History}
-\begin{itemize}
-	\item Description:
-	A user MUST be able to recall all transaction history.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Store transaction information
-		\item Transaction Approval
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR10
-		\item FR12
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	\begin{itemize}
-		\item NF15
-	\end{itemize}
-\end{itemize}
+  \paragraph{Description}
+  A user MUST be able to recall all transaction history.
+  \paragraph{\Glspl{d-e}:}
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task Store transaction information
+	\task Transaction Approval
+  \end{tasks}
+  \paragraph{\Glspl{r-fr}:}
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task FR10
+	\task FR12
+  \end{tasks}
+  \paragraph{Related \Glspl{nfr}:} 
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task None
+  \end{tasks}
 
 
 \paragraph{\Gls{us} 1}
@@ -910,25 +945,24 @@ As an user that participates in a payment group, I can see my transaction histor
 	\item The showed transaction MUST only contain the newest state, that is, all old transactions before modification MUST be discarded (see also \Gls{ep} "Change transaction before settlement").
 \end{enumerate}
 
+% ------------------EP14-------------------------------
 \subsubsection{\Gls{ep}: Display Transaction in Chat}
-\begin{itemize}
-	\item Description:
-    Transactions SHOULD also be displayed alongside chat messages in the chat panel.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Get Chat Log for Every Room
-		\item Recall Transaction History
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR03
-		\item FR13
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	\begin{itemize}
-		\item NF07
-	\end{itemize}
-\end{itemize}
+	\paragraph{Description}
+	Transactions SHOULD also be displayed alongside chat messages in the chat panel.
+	\paragraph{\Glspl{d-e}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task Get Chat Log for Every Room
+		\task Recall Transaction History
+	\end{tasks}
+	\paragraph{\Glspl{r-fr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task FR03
+		\task FR13
+	\end{tasks}
+	\paragraph{Related \Glspl{nfr}:} 
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task None
+	\end{tasks}
 
 \paragraph{\Gls{us} 1}
 As a user who participates in a group, I can read chat messages and transactions together in the chatroom.
@@ -944,43 +978,66 @@ As a user who participates in a group, I can read chat messages and transactions
 	\item If the transaction is a one-to-many transaction, the other user MUST see split configuration.
 	\item The chat messages MUST be displayed in the chat log (see also Epic "Get Chat Log for Every Room").
 \end{enumerate}
-
+% ------------------EP15-------------------------------
 \subsubsection{\Gls{ep}: Modify Transaction Before Settlement}
-\begin{itemize}
-	\item Description:
+	\paragraph{Description}
 	The user MUST be able to perform modifications to the transaction after it was already set up, before settlement.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Transaction Approval
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR04
-		\item FR11
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-\end{itemize}
+	\paragraph{\Glspl{d-e}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task Transaction Approval
+	\end{tasks}
+	\paragraph{\Glspl{r-fr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task FR04
+		\task FR11
+	\end{tasks}
+	\paragraph{Related \Glspl{nfr}:} 
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task None
+	\end{tasks}
 
+\paragraph{\Gls{us} 1}
+As an user who is part of a transaction, I can change the transaction amount and the split configuration before it is settled.
+\paragraph{User Acceptance Tests}
+\begin{enumerate}
+	\item The user MUST have an input to change the amount of the transaction.
+	\item The user MUST have an input to change the split configuration.
+	\item The state MUST change from "Approved" to "Defined" after modification.
+	\item Other involved users MUST get the option to approve/reject the modification.
+	\item The transaction MUST be in state "Approved" or "Defined" before modification.
+	\item If a user is not part of the transaction, he/she MUST NOT be able to make modifications.
+	\item If modifications are performed the transaction state MUST be set to "Defined" after modification
+	\item If the transaction was NOT in state "Approved" or "Defined", the user MUST NOT be able to make changes, especially in the Frozen state.
+	\item If the modification is rejected, then the transaction MUST be reset to its original state and information before modification.
+	\item If the modification is approved, then the new transaction MUST take effect and the old transaction MUST NOT take effect, that is, all other parts of the program SHOULD NOT reference the old transaction and MUST use the new transaction. Other parts of the program MAY perform archival operations.
+\end{enumerate}
+
+\paragraph{\Gls{us} 2}
+As an user who is part of a transaction that was modified, I can approve the modification or reject them.
+\paragraph{User Acceptance Tests}
+\begin{enumerate}
+	\item The user MUST be informed about the modification itself and the transaction content before and after the modification.
+	\item The user MUST have an user control to approve or reject.
+	\item A non-participating user MUST NOT be notified to accept or reject.
+	\item The modifying user MUST NOT be notified to accept or reject.
+\end{enumerate}
+% ------------------EP16-------------------------------
 \subsubsection{\Gls{ep}: Calculate Balance from History}
-\begin{itemize}
-	\item Description:
+  \paragraph{Description}
 	A user MUST be able to calculate the balance from his/her transactions until any moment.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Recall Transaction History
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR10
-		\item FR12
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	\begin{itemize}
-		\item NF01
-		\item NF02
-		\item NF04
-	\end{itemize}
-\end{itemize}
+  \paragraph{\Glspl{d-e}:}
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task Recall Transaction History
+  \end{tasks}
+  \paragraph{\Glspl{r-fr}:}
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task FR10
+	\task FR12
+  \end{tasks}
+  \paragraph{Related \Glspl{nfr}:} 
+  \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\task NF02
+  \end{tasks}
 
 \paragraph{\Gls{us} 1}
 A user who has joined at least 1 payment room can check the balance of his account until any moment.
@@ -993,226 +1050,29 @@ A user who has joined at least 1 payment room can check the balance of his accou
 	\item The balance MUST only contain approved and frozen transactions.
 	\item The calculated balance MUST match the execution result of all transactions until the given moment.
 \end{enumerate}
-
-
+% ------------------EP17-------------------------------
 \subsubsection{\Gls{ep}: Prepare And Provide Settlement Information}
-\begin{itemize}
-	\item Description:
+	\paragraph{Description}
 	After recalling the stored transactions, the user can request the program to provide information to settle with other users with minimal number of transactions.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Recall Transaction History
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR06
-		\item FR07
-		\item FR08
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	\begin{itemize}
-		\item NF15
-		\item NF23
-	\end{itemize}
-\end{itemize}
+	\paragraph{\Glspl{d-e}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task Recall Transaction History
+	\end{tasks}
+	\paragraph{\Glspl{r-fr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task FR06
+		\task FR07
+		\task FR08
+	\end{tasks}
+	\paragraph{\Glspl{nfr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task NF15
+		\task NF23
+	\end{tasks}
 
-\subsubsection{\Gls{ep}: Transaction Optimization}
-\begin{itemize}
-	\item Description:
-	The transaction settlement MUST use a minimum amount of required transactions.
-	\item \Glspl{d-e}:
-	\begin{itemize}
-		\item Prepare and Provide Settlement Information
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR06
-		\item FR07
-		\item FR08
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-\end{itemize}
-
-\subsubsection{\Gls{ep}: Transaction Settlement, Freezing}
-\begin{itemize}
-	\item Description:
-	A participating user MUST be able to choose settling open transactions with other users.
-	\item  \Glspl{d-e}:
-	\begin{itemize}
-		\item Transaction Optimization
-	\end{itemize}
-	\item \Glspl{r-fr}:
-	\begin{itemize}
-		\item FR07
-		\item FR08
-	\end{itemize}
-	\item Related \Glspl{nfr}:
-	
-\end{itemize}
-
-
-
-
-\paragraph{Introduction}
-As a participating user of a transaction, I must approve it before it takes effect.
-\paragraph{\Glspl{r-e}}
-\begin{itemize}
-	\item Transaction Approval
-\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item All participants MUST be notified to approve except the creator (See also Definition "Transaction Approval").
-	\item There MUST be an input option for approval.
-	\item All participants MUST approve the transaction for it to be approved.
-	
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item If one or more user reject the transaction, it MUST NOT be able to enter "Approved" state any more.
-	\item If all users approved the transaction, it MUST enter "Approved" state.
-	\item If someone makes modifications to the transaction, it MUST return to the "Defined" state (See also Definition "Transaction Approval").
-\end{enumerate}
-
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
-As a participating user of a transaction, I can reject it before it takes effect.
-\paragraph{\Glspl{r-e}}
-\begin{itemize}
-	\item Transaction Approval
-\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item All participants MUST be notified to approve except the creator (See also Definition "Transaction Approval").
-	\item There MUST be an input option for rejection.
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item If one or more user reject the transaction, it MUST enter "Rejected" state.
-	
-\end{enumerate}
-
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
-As a participating user of a transaction, if someone modifies the transaction, I must approve it before it takes effect.
-\paragraph{\Glspl{r-e}}
-\begin{itemize}
-	\item Transaction Approval
-\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item All participants MUST be notified to approve except the modifier (See also Definition "Transaction Approval").
-	\item All participants MUST have an overview over what was changed.
-	\item There MUST be an input option for approval.
-	\item All participants MUST approve for the changes to be approved.
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item If all users approved the modification, it MUST enter "Approved" state.
-	\item If all users approved the modification, the old transaction before modification MUST enter state "Rejected".
-	\item If someone makes modifications to the transaction, it MUST return to the "Defined" state (See also Definition "Transaction Approval").
-\end{enumerate}
-
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
-As a participating user of a transaction, if someone modifies the transaction, I can reject it before it takes effect.
-\paragraph{\Glspl{r-e}}
-\begin{itemize}
-	\item Transaction Approval
-\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item All participants MUST be notified to approve except the modifier (See also Definition "Transaction Approval").
-	\item All participants MUST have an overview over what was changed.
-	\item There MUST be an input option for rejection.
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item If one or more user reject the transaction, it MUST enter "Rejected" state.
-	\item If one or more user reject the transaction, the old transaction before modification MUST be set to state "Approved" and continue to take effect. The rejected modification MAY be set to "Rejected" and stored for archive purposes.
-\end{enumerate}
-
-
-
-
-
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
-As an user who is part of a transaction, I can change the transaction amount and the split configuration before it is settled.
-\paragraph{\Glspl{r-e}}
-\begin{itemize}
-	\item Modify Transaction Before Settlement
-\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item The user MUST have an input to change the amount of the transaction.
-	\item The user MUST have an input to change the split configuration.
-	\item The state MUST change from "Approved" to "Defined" after modification.
-	\item Other involved users MUST get the option to approve/reject the modification.
-	\item The transaction MUST be in state "Approved" or "Defined" before modification.
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item If a user is not part of the transaction, he/she MUST NOT be able to make modifications.
-	\item If modifications are performed, other involved users MUST get a corresponding approval/rejection request.
-	\item If modifications are performed the transaction state MUST be set to "Defined" after modification
-	\item If the transaction was NOT in state "Approved" or "Defined", the user MUST NOT be able to make changes, especially in the Frozen state.
-	\item If the modification is rejected, then the transaction MUST be reset to its original state and information before modification.
-	\item If the modification is approved, then the new transaction MUST take effect and the old transaction MUST NOT take effect, that is, all other parts of the program SHOULD NOT reference the old transaction and MUST use the new transaction. Other parts of the program MAY perform archival operations.
-\end{enumerate}
-
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
-As an user who is part of a transaction that was modified, I can approve the modification or reject them.
-\paragraph{\Glspl{r-e}}
-\begin{itemize}
-	\item Modify Transaction Before Settlement
-	\item Transaction Approval
-\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item The user MUST be informed about the modification itself and the transaction content before and after the modification.
-	\item The user MUST have an user control to approve or reject.
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item A non-participating user MUST NOT be notified to accept or reject.
-	\item The modifying user MUST NOT be notified to accept or reject.
-\end{enumerate}
-
-
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
+\paragraph{\Gls{us} 1}
 As an user who participates in a payment group, I can see a graphical overview of the current transactions.
-\paragraph{\Glspl{r-e}}
-\begin{itemize}
-	\item Prepare And Provide Settlement Information
-\end{itemize}
-\paragraph{Detailed Requirements}
-
+\paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item The graphical overview MUST contain all transactions in state "Approved". It MAY contain transactions in state "Frozen". It MUST NOT contain transactions in state "Not exist", "Defined" and "Rejected".
 	\item The graphical overview SHOULD contain all transactions in this room. It MAY contain transactions that the current user does not participate.
@@ -1220,96 +1080,80 @@ As an user who participates in a payment group, I can see a graphical overview o
 	\item The graphical overview MUST represent all transaction attributes, excluding the description. It SHOULD NOT display transaction descriptions.
 	\item If the transaction is a one-to-many transaction, The graphical overview SHOULD display the split configuration.
 	\item The graphical overview SHOULD be able to display an optimized overview (see Epic "Transaction Optimization").
-	
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
-	\item If a transaction is not yet marked as "Approved", then the graph MUST NOT contain this transaction.
 	\item If there is no transaction to display, a user interface hint SHOULD be given.
 	\item The graphical overview MUST NOT contain too many edges to display unreadable information.
-	
 \end{enumerate}
 
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
+\paragraph{\Gls{us} 2}
 As an user who participates in a payment group, I can ask the program to tell me what I should do to settle with other users.
-\paragraph{\Glspl{r-e}}
-\begin{itemize}
-	\item Prepare And Provide Settlement Information
-\end{itemize}
-\paragraph{Detailed Requirements}
-
+\paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item The user MUST be able to request settlement information through a user control.
-	\item The information SHOULD be obtained from the graphical overview (see User Story above)
+	\item The information SHOULD be obtained from the graphical overview (see User Story above).
 	\item The information given MUST match the definition of "Transaction Settlement".
 	\item The information given MUST contain the participating users and the amount to settle.
 	\item The information given SHOULD be in its optimized form(see Epic "Optimization").
-	
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
 	\item If there is no transactions available, a user interface hint SHOULD be given.
 	\item If there is no settlement required, that is, every participating user has 0 balance, then a user interface hint SHOULD be given. 
-	\item If such information is provided, the user SHOULD be able to directly proceed settlement(see Epic "Transaction Settlement"). 
-	
+	\item If all necessary information for settlement is provided, the user SHOULD be able to directly proceed with the settlement(see Epic "Transaction Settlement"). 	
 \end{enumerate}
+% ------------------EP18-------------------------------
+\subsubsection{\Gls{ep}: Transaction Optimization}
+	\paragraph{Description}
+	The transaction settlement MUST use a minimum amount of required transactions.
+	\paragraph{\Glspl{d-e}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task Prepare and Provide Settlement Information
+	\end{tasks}
+	\paragraph{\Glspl{r-fr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task FR06
+		\task FR07
+		\task FR08
+	\end{tasks}
+	\paragraph{\Glspl{nfr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task None
+	\end{tasks}
 
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
+\paragraph{\Gls{us} 1}
 Participating users should only make a minimal amount of transactions to settle their debts.
-\paragraph{\Glspl{r-e}}
-\begin{itemize}
-	\item Transaction Optimization
-\end{itemize}
-\paragraph{Detailed Requirements}
-
+\paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item An algorithm MUST be ran on the underlying data structure to optimize.
 	\item The algorithm SHOULD run based on the graphical transaction overview (see Epic "Prepare \& provide settlement information").
 	\item The optimized transaction MUST contain maximum N-1 equivalent transactions, where N equals the number of users in the room.
 	\item The optimized result MUST be equivalent to the transaction before optimization (see Definition "Transaction Settlement").
 	\item The users MUST only use the optimized transactions for settlement.
-	
-\end{enumerate}
-
-\paragraph{User Acceptance Tests}
-
-\begin{enumerate}
 	\item No circular transactions can exist after optimization. 
-	
 \end{enumerate}
+% ------------------EP19-------------------------------
+\subsubsection{\Gls{ep}: Transaction Settlement, Freezing}
+	\paragraph{Description}
+	A participating user MUST be able to choose settling open transactions with other users.
+	\paragraph{\Glspl{d-e}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task Transaction Optimization
+	\end{tasks}
+	\paragraph{\Glspl{r-fr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task FR07
+		\task FR08
+	\end{tasks}
+	\paragraph{\Glspl{nfr}:}
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+		\task None
+	\end{tasks}
 
-\subsubsection{\Gls{us}}
-
-\paragraph{Introduction}
+\paragraph{\Gls{us} 1}
 As an user who has open transactions with other users, I can manually settle with them.
-\paragraph{\Glspl{r-e}}
-\begin{itemize}
-	\item Transaction Settlement, Freezing
-\end{itemize}
-\paragraph{Detailed Requirements}
-
-\begin{enumerate}
-	\item A transaction MUST only be settled by the receiving side of all open transactions, that is, the user with a negative balance.
-	\item A settlement transaction SHOULD be an one-to-one transaction(see Definition "Transaction Settlement").
-	\item After settlement the transaction MUST enter "Frozen" state, and thus cannot be modified anymore.
-	
-\end{enumerate}
-
 \paragraph{User Acceptance Tests}
-
 \begin{enumerate}
+	\item A settlement transaction SHOULD be an one-to-one transaction(see Definition "Transaction Settlement").
+	\item After settlement the transaction MUST enter "Frozen" state, and thus cannot be modified any more.
 	\item If an user is not the receiving side, that is, he/she has a positive balance, he/she MUST NOT start settlement. The user interface SHOULD forbid this from happening. 
 	\item If a transaction is settled, all previous open transactions MUST be marked as frozen.
-	\item The settlement transaction MUST be marked as frozen.
-	
+	\item The settlement transaction MUST be marked as frozen.	
 \end{enumerate}
 
 \section{Summary}
