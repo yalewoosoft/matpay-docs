@@ -168,7 +168,7 @@ In this section optional requirements are listed. Developers can choose function
 		\end{sloppypar}
 	\item[FR10] Check Account Balance of any Moment
 		\begin{sloppypar}
-			The user MUST be able to see his/her own balance until a given moment.
+			The user MUST be able to see his/her own balance until a given moment, that is, the user specifies a timestamp and all transactions after the given timestamp are ignored.
 		\end{sloppypar}
 	\item[FR11] Modify Transactions after Creation
 		\begin{sloppypar}
@@ -218,12 +218,15 @@ In this section functionalities that must be excluded are listed. Implementing t
 
 
 \section{Requirements Analysis}
+In this section, all requirements stated above are described and examined in detail. Exact behaviours of the expected system are extracted from user-side requirements and defined in precise language, so that developers can design the implementation details accordingly. 
+
+This section is divided into 2 subsections: the first overview section defines all necessary concepts used in the application in order to exclude any possible ambiguities and maintain a common word base between developers. The second section lists all the \glspl{ep} derived from the requirements and decompose them into granular, implementable \glspl{us}.
 
 \subsection{Overview}
 
-The entire application is designed around "Transaction" with its information and state. Therefore, we introduce definitions for relevant concepts in this section.
+ The entire application is designed around "Transaction" with its information and states. Therefore, this section is oriented on transactions and its relevant concepts.
 
-\subsubsection {Transaction}
+\subsubsection{Transaction}
 A transaction represents a single money flow. A transaction contains 5(and only 5) attributes:
 
 \begin{itemize}
@@ -241,24 +244,26 @@ All transactions can therefore be represented using the following notation:
 
 A transaction represents "oweing", that is, A transaction "$ A \rightarrow B_1, B_2, \mbox{ Amount: } X $" means that "$B_1, B_2$ owes $A$ $X$ units of money", or "$A$ has the right to request $X$ from $B_1, B_2$", or "$A$ pays something worths $X$ for $B_1, B_2$". 
 
-Note that this does not define the concept of a "transaction" on the user interface; multiple forms MAY be used to accept transaction information from the user, each representing different payment directions. 
+Note that this does not restrict the concept of a "transaction" on the user interface; multiple forms MAY be used to accept transaction information from the user, each representing different payment directions. 
 
 A transaction is one-to-one if and only if the "To" side contains exactly one user, otherwise it is a one-to-many transaction.
 
-If the transaction is a one-to-many transaction, a splitting configuration(see below: Transaction Split) MUST be attached to the transaction to transform it into a one-to-one transaction. 
+If the transaction is a one-to-many transaction, a splitting configuration (see below: Transaction Split) MUST be attached to the transaction to transform it into a one-to-one transaction. 
 
 \subsubsection{Transaction Source}
 Transaction Source is the user on the "From" side.
 \subsubsection{Transaction Target}
 Transaction Targets are the users on the "To" side. Note that the source of the transaction can also be a part of the target.
+\subsubsection{Transaction Participant}
+The participants of a transaction are the set union of transaction sources and targets.
 \subsubsection{Transaction Split}
-A Transaction Split is a ratio between Transaction Targets of a one-to-many transaction. 
+A Transaction Split is a ratio between transaction targets of a one-to-many transaction. 
 Let $ A \rightarrow R_1, ..., R_n, \mbox{ Amount: } M$ be a one-to-many transaction (the amount does not matter here). Then:
 \begin{equation}
 	s: \{R_1, ..., R_n\} \rightarrow \{w_1, ..., w_n\}, s(R_i) = w_i, s \mbox{ injective},
 	\sum_{i=1}^{n} w_i = 1
 \end{equation}
-is a valid split. This transaction is equivalent to this following series of (one-to-one) transaction:
+is a valid split. This transaction is equivalent to this following series of (one-to-one) transactions:
 \begin{itemize}
 	\item $ A \rightarrow R_1, \mbox{ Amount: } w_1 \cdot M $
 	\item $ A \rightarrow R_2, \mbox{ Amount: } w_2 \cdot M $
@@ -272,75 +277,129 @@ A transaction has 5 possible states:
 	\centering
 	\caption{State Diagram for Transactions}
 \end{figure}
-\paragraph{Transaction State: Not exist}
+\paragraph{Transaction State: Nonexistent}
 In this state a transaction does not even exist, that is, all of its attributes are undefined. This is the only state that a transaction cannot be queried(in any way) in Matrix. The view of users MAY be restricted.
 \paragraph{Transaction State: Defined}
-A transaction is defined if and only if all of its 5 attributes are given and not all of the participants("From" + "To") have approved this transaction. For a one-to-many transaction, it is defined if and only if a transaction split is also given. 
+A transaction is defined if and only if all of its 5 attributes are given and not all of the participants have approved this transaction. For a one-to-many transaction, it is defined if and only if a transaction split is also given. 
 \paragraph{Transaction State: Approved}
-A transaction is approved if and only if all of its participants("From" + "To") have approved it after entering the state "Defined". Note that the creator does not need an explicit approval since the definition is an implicit approval. 
+A transaction is approved if and only if all of its participants have approved it after entering the state "Defined". Note that the creator does not need an explicit approval since the definition is an implicit approval. 
 
 When a transaction is modified (after approval), it SHOULD be approved by all participants in order to restore the "Approved" state. Note that in this case, the modifier does not need an explicit approval since the modification is an implicit approval. 
 
 Transactions in this state are also called as "open transactions" in the following definitions to emphasize that they haven't been settled.
 \paragraph{Transaction State: Rejected}
-A transaction is rejected if there exists one participant("From" + "To") that explicitly rejects the transaction. A rejected transaction cannot enter any other state. The creating user is supposed to redefine the transaction from scratch if he/she is willing to "make a correction" to it. 
+A transaction is rejected if there exists one participant that explicitly rejects the transaction. A rejected transaction cannot enter any other state. The creating user is supposed to redefine the transaction from scratch if he/she is willing to "make a correction" to it. 
 \paragraph{Transaction State: Frozen}
-A transaction is frozen if and only if it participated in a settlement process(see Transaction Settlement below). A frozen transaction is no longer modifiable. It also cannot be "reverted", that is, enter any other state. 
+A transaction is frozen if and only if it participated in a settlement process (see Transaction Settlement below). A frozen transaction is no longer modifiable. It also cannot be "reverted", that is, enter any other state. 
 \subsubsection{Transaction State Transfer}
 \paragraph{Input}
 The program accepts 5 attributes of a transaction from the user and stores it on Matrix. In case of a one-to-many transaction, the program MUST also accepts a Transaction Split from the user. The program SHOULD provide default split configurations.
 \paragraph{Approve}
-In case of a newly created transaction, all participants except the creator signal that they have read the transaction information(5 attributes + Split Configuration if one-to-many) and they agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is approved if and only if all of its participants(except the creator) approved. In other words, all of its equivalent transactions MUST be approved.
+In case of a newly created transaction, all participants except the creator signal that they have read the transaction information (5 attributes + Split Configuration if one-to-many) and they agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is approved if and only if all of its participants (except the creator) approved. In other words, all of its equivalent transactions MUST be approved.
 
-In case of a modified transaction, all participants except the modifier signal that they have read the new transaction information(5 attributes + Split Configuration if one-to-many), compared with the old one and they agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is approved if and only if all of its participants(except the modifier) approved. In other words, all of its equivalent transactions MUST be approved. 
+In case of a modified transaction, all participants except the modifier signal that they have read the new transaction information (5 attributes + Split Configuration if one-to-many), compared with the old one and they agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is approved if and only if all of its participants (except the modifier) approved. In other words, all of its equivalent transactions MUST be approved. 
 
 The program MAY keep the old transaction, create a new transaction instead of in-place modification and MAY mark the new transaction as a subsequent transaction.
 \paragraph{Reject}
-In case of a newly created transaction, one participants except the creator signal that he/she has read the transaction information(5 attributes + Split Configuration if one-to-many) and he/she does not agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is rejected if and only if one of its participants(except the creator) approved. In other words, one of its equivalent transactions MUST be rejected.
+In case of a newly created transaction, one participants except the creator signal that he/she has read the transaction information (5 attributes + Split Configuration if one-to-many) and he/she does not agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is rejected if and only if one of its participants (except the creator) rejected. In other words, one of its equivalent transactions MUST be rejected.
 
-In case of a modified transaction, one of its participants except the modifier signal that he/she has read the new transaction information(5 attributes + Split Configuration if one-to-many), compared with the old one and he/she do not agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is rejected if and only if one of its participants(except the modifier) rejected. In other words, one of its equivalent transactions MUST be approved. 
+In case of a modified transaction, one of its participants except the modifier signal that he/she has read the new transaction information (5 attributes + Split Configuration if one-to-many), compared with the old one and he/she do not agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is rejected if and only if one of its participants (except the modifier) rejected. In other words, one of its equivalent transactions MUST be rejected. 
 
 If a modified transaction is rejected, then the transaction before modification MUST be restored and set to "Approved" state. The program MAY keep the rejected new transaction.
 \paragraph{Modify}
-Any participant of a transaction can modify any 5 attributes of the transaction and the Split configuration if the transaction is one-to-many. The program MAY keep the old transaction before modification. 
+Any participant of a transaction can modify the amount, description and the Split Configuration (if the transaction is one-to-many) of the transaction. The program MAY keep the old transaction before modification. 
 
-If the transaction is in state "Defined", the modification does not change its state. Notice that the required people of approval have changes(see above).
+If the transaction is in state "Defined", the modification does not change its state. Notice that the required people of approval has changed (see above).
 
-If the transaction is in state "Approved", the modified transaction MUST be set to state "Defined" and re-approved(see above). The old transaction before modification MUST no longer be modifiable.
+If the transaction is in state "Approved", the modified transaction MUST be set to state "Defined" and re-approved (see above). The old transaction before modification MUST no longer be modifiable.
 \paragraph{Settlement}
-Before state transfer starts, the transaction graph(see below) MUST be optimized to contain at most N-1 edges, where N is the number of people in the room(that is, the maximum number of people participating in this transaction).
+Before this state transfer starts, the transaction graph (see below: Settlement Information) MUST be optimized to contain at most $N-1$ edges, where $N$ is the number of people in the room (that is, the maximum number of people participating in this transaction).
 
-Only the person that receives money, that is, the person who has a negative balance(see below) can perform the state transfer. The program MAY provide error feedback if another person tries to settle.
+Only the person that receives money, that is, the person who has a negative balance (see below) can perform the state transfer. The program MAY provide error feedback if another person tries to settle.
 
-The state transfer MUST be started manually. The user specifies 2 users in the room, noted as A and B, that currently participates in at least one transaction to start settlement. As a result of the optimization, at most N-1 edges exist in the optimized graph and therefore at most 1 edge can exist between A and B. If there is no edge between A and B, an error SHOULD be given to indicate that there is nothing to settle. For transaction:$A \rightarrow B, \mbox{ Amount } X$ in the graph, a new transaction: $B \rightarrow A, \mbox{ Amount } X$ MUST be created and set to "Frozen" state. This new transaction SHOULD include the world "Settlement" in the description. All current transactions in state "Approved" MUST be set to state "Frozen", including the transactions that don't include A and B as participants.
+The state transfer MUST be started manually. The user specifies 2 users in the room, noted as A and B, that currently participates in at least one transaction to start settlement. As a result of the optimization, at most $N-1$ edges exist in the optimized graph and therefore at most 1 edge can exist between A and B. If there is no edge between A and B, an error SHOULD be given to indicate that there is nothing to settle. For transaction:$A \rightarrow B, \mbox{ Amount } X$ in the graph, a new transaction: $B \rightarrow A, \mbox{ Amount } X$ MUST be created and set to "Frozen" state. This new transaction SHOULD include the world "Settlement" in the description. All current transactions in state "Approved" MUST be set to state "Frozen", including the transactions that don't include A and B as participants.
 
 \paragraph{Special Settlement: Early Leave Settlement}
 Matrix itself has no permission management functionalities to prevent a user from leaving a room. Therefore, special state transfers are defined to perform a "clean exit" whenever a user tries to leave the room, either through MatPay or through other ordinary Matrix clients.
 
-When the user leaves the room, all other users MUST be notified. Then, a settlement MUST be performed between the leaving user and all other users. For instance, $A, B, C$ are in a room and C attempts to leave. Then the application automatically settles between $A, C$ and $B, C$ as if C manually settles with the other 2 users. The application MAY perform optimization to judge whether a settlement is necessary and ignore the unnecessary ones. 
+When the user leaves the room, all other users MUST be notified. Then, a settlement MUST be performed between the leaving user and all other users. Note that whether this user has a positive or negative balance is irrelevant. For instance, $A, B, C$ are in a room and C attempts to leave. Then the application automatically settles between $A, C$ and $B, C$ as if C manually settles with the other 2 users. The application MAY perform optimization to judge whether a settlement is necessary and ignore the unnecessary ones. 
 
 If the user leaves the room through other mechanisms, the application MUST detect this leaving and perform Early Leave Settlement as if the user left through this application. 
 
 The application MAY block the user from leaving when not all transactions are settled. The application MAY use user interface hints to prevent this.
-\subsubsection{Settlement Information(Transaction Graph)}
-Users settle their transactions in reality using Settlement Information provided by this application. 
-The Settlement Information SHOULD be in a vertex-edge-graph style that uses arrows to represent transactions and nodes to represent users. The Graph MUST be easily readable.
-The Graph MUST also be optimized to give the users the simplest way to settle between themselves(see definition below).
+
+\subsubsection{Balance}
+The balance is the "execution result" of all approved and frozen transactions until a certain moment for a user. For every  (approved or frozen) transaction $A \rightarrow B, \mbox{ Amount } X$, a $+X$ MUST be recorded on A's balance and a $-X$ MUST be recorded on B's balance. Therefore, a positive number means "oweing" and a negative number means "requesting" in general. 
+
+\subsubsection{Settlement Information (Transaction Graph)}
+Users settle their transactions in reality using settlement information provided by this application. 
+The settlement information SHOULD be in a vertex-edge-graph style that uses arrows to represent transactions and nodes to represent users. The graph MUST be easily readable.
+The graph MUST also be optimized to give the users the simplest way to settle between themselves (see definition below).
 \subsubsection{Transaction Optimization}
 Optimization is done by running an algorithm to cancel symmetric debts between users. For instance, transaction $A \rightarrow B, \mbox{ Amount } 10$ MUST be cancelled with transaction $B \rightarrow A, \mbox{ Amount } 10$. The optimization MUST also eliminate cycle debts.
 
-The optimized transaction set MUST only contain maximum N-1 transactions, where N is the number of users in the room. The application SHOULD only display the optimized graph under user command. 
+The optimized transaction set MUST only contain maximum $N-1$ transactions, where N is the number of users in the room. The application SHOULD only display the optimized graph under user command. 
 \subsubsection{Transaction History}
-The History is a list of transactions that are at least "Defined" (not in the "Not Exist" state). Each record in the history consists of at least:
-
-- The Transaction itself(5 attributes), and
-- The Split Configuration, if the transaction is one-to-many.
-- The state of the transaction
-
+The history is a list of transactions that are at least "Defined"  (not in the "Nonexistent" state). Each record in the history consists of at least:
+\begin{itemize}
+	\item The transaction itself (5 attributes), and
+	\item The Split Configuration, if the transaction is one-to-many.
+	\item The state of the transaction
+\end{itemize}
 If a transaction is an old unmodified transaction for a newer transaction, the program MAY not display it. 
-\subsubsection{Balance}
-The balance is the "execution result" of all approved and frozen transactions until a certain moment for a user. For every (approved or frozen) transaction A -> B with Amount X, a +X MUST be recorded on A's balance and a -X MUST be recorded on B's balance. Therefore, a positive number means "oweing" and a negative number means "requesting" in general. 
 \subsection{\Glspl{ep}}
+In this section detailed \Glspl{ep} are listed. For each \Gls{ep}, a list of \Glspl{us} is given to further decompose the \Gls{ep} into granular specifications. 
+
+Table 1 summarizes all \Glspl{ep} specified in this section. Figure 2 is a diagram of dependencies between \Glspl{ep} and their relations to \Glspl{fr} (see also Glossary items "\Gls{d-e}" and "\Gls{r-fr}").
+
+\begin{center}
+	\begin{table}[h!]
+		\begin{tabular}{|c|c|c|}
+			\hline
+			Subsection & Epic Name & Number of \Glspl{us} \\
+			\hline
+			3.2.1 & Login Procedure & 2 \\
+			\hline
+			3.2.2 & Load User State & 3 \\
+			\hline
+			3.2.3 & Create Payment Group & 1 \\
+			\hline
+			3.2.4 & Invite Others to Payment Group & 1 \\
+			\hline
+			3.2.5 & Join/Leave Payment Group & 3 \\
+			\hline
+			3.2.6 & Permission Management & 3 \\
+			\hline
+			3.2.7 & Get Chat Log for Every Room & 1 \\
+			\hline
+			3.2.8 & Send Chat Messages & 1 \\
+			\hline
+			3.2.9 & Input Transaction Information & 2 \\
+			\hline
+			3.2.10 & Define Payment Split Configuration & 2 \\
+			\hline
+			3.2.11 & Store Transaction Information & 1 \\
+			\hline
+			3.2.12 & Transaction Approval & 4 \\
+			\hline
+			3.2.13 & Recall Transaction History & 1 \\
+			\hline
+			3.2.14 & Display Transaction in Chat & 1 \\
+			\hline
+			3.2.15 & Modify Transaction Before Settlement & 2 \\
+			\hline
+			3.2.16 & Calculate Balance from History & 1 \\
+			\hline
+			3.2.17 & Prepare \& Provide Settlement Information & 2 \\
+			\hline
+			3.2.18 & Transaction Optimization & 1 \\
+			\hline
+			3.2.19 & Transaction Settlement, Freezing & 1  \\
+			\hline
+		\end{tabular}
+	\caption{Epic Overview}
+	\end{table}
+\end{center}
 \begin{figure}[p]
 	\includegraphics[scale=0.33, angle=270]{diagram.png}
 	\centering
@@ -360,12 +419,9 @@ The balance is the "execution result" of all approved and frozen transactions un
 	\end{tasks}
 	\paragraph{Related \Glspl{nfr}:}
 	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
-		\task NF01
 		\task NF02
 		\task NF03
-		\task NF04
 		\task NF05
-		\task NF08
 		\task NF09
 		\task NF10
 		\task NF17
@@ -466,7 +522,7 @@ As an user in a payment room, I can invite other users to this room.
 	\item If an user is being invited, a notification SHOULD be given. The user MUST be able to join the group through a control.
 	\end{enumerate}
 
-\subsubsection{\Gls{ep}: Join Payment Group(Room)}
+\subsubsection{\Gls{ep}: Join/Leave Payment Group}
     \paragraph{Description}
 	The user MUST be able to join a Payment Group(Room) when he/she received an invitation.
 	\paragraph{\Glspl{d-e}:}
@@ -753,13 +809,13 @@ As an user in a payment room, after inputting basic transaction information for 
 	\end{itemize}
 \end{itemize}
 
-\subsubsection{\Gls{ep}: Display transaction in chat}
+\subsubsection{\Gls{ep}: Display Transaction in Chat}
 \begin{itemize}
 	\item Description:
     Transactions SHOULD also be displayed alongside chat messages in the chat panel.
 	\item \Glspl{d-e}:
 	\begin{itemize}
-		\item Get Chatlog for Every Room
+		\item Get Chat Log for Every Room
 		\item Recall Transaction History
 	\end{itemize}
 	\item \Glspl{r-fr}:
@@ -837,7 +893,7 @@ As an user in a payment room, after inputting basic transaction information for 
 	The transaction settlement MUST use a minimum amount of required transactions.
 	\item \Glspl{d-e}:
 	\begin{itemize}
-		\item Prepare And Provide Settlement Information
+		\item Prepare and Provide Settlement Information
 	\end{itemize}
 	\item \Glspl{r-fr}:
 	\begin{itemize}
@@ -1367,6 +1423,8 @@ As an user who has open transactions with other users, I can manually settle wit
 \end{enumerate}
 
 \section{Summary}
+
+In this document we proposed "MatPay", a decentralized web application based on Matrix that assists users in splitting their bills. We described the motivation for implementing such an application. We analysed user-side requirements and listed all necessary and desired functions. We decomposed functionalities and provided detailed specifications on the expected behaviours of such applications. We provided abstract tests to verity the validity and conformance of such applications.
 
 \begin{thebibliography}{9}
 	
