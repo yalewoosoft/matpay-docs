@@ -42,7 +42,7 @@
 \contentsline {paragraph}{\nonumberline Related \Glspl {nfr}:}{18}{paragraph*.31}%
 \contentsline {paragraph}{\nonumberline \Gls {us} 1}{18}{paragraph*.33}%
 \contentsline {paragraph}{\nonumberline User Acceptance Tests}{18}{paragraph*.35}%
-\contentsline {paragraph}{\nonumberline \Gls {us} 2}{18}{paragraph*.37}%
+\contentsline {paragraph}{\nonumberline \Gls {us} 2}{19}{paragraph*.37}%
 \contentsline {paragraph}{\nonumberline User Acceptance Tests}{19}{paragraph*.39}%
 \contentsline {subsubsection}{\numberline {3.2.2}\Gls {ep}: Load User State}{19}{subsubsection.3.2.2}%
 \contentsline {paragraph}{\nonumberline Description}{19}{paragraph*.41}%
@@ -50,7 +50,7 @@
 \contentsline {paragraph}{\nonumberline \Glspl {r-fr}:}{19}{paragraph*.45}%
 \contentsline {paragraph}{\nonumberline Related \Glspl {nfr}:}{19}{paragraph*.47}%
 \contentsline {paragraph}{\nonumberline \Gls {us} 1}{19}{paragraph*.49}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{19}{paragraph*.51}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{20}{paragraph*.51}%
 \contentsline {paragraph}{\nonumberline \Gls {us} 2}{20}{paragraph*.53}%
 \contentsline {paragraph}{\nonumberline User Acceptance Tests}{20}{paragraph*.55}%
 \contentsline {paragraph}{\nonumberline \Gls {us} 3}{21}{paragraph*.57}%
@@ -58,14 +58,14 @@
 \contentsline {subsubsection}{\numberline {3.2.3}\Gls {ep}: Create Payment Group}{21}{subsubsection.3.2.3}%
 \contentsline {paragraph}{\nonumberline Description}{21}{paragraph*.61}%
 \contentsline {paragraph}{\nonumberline \Glspl {d-e}:}{21}{paragraph*.63}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-fr}:}{21}{paragraph*.65}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-fr}:}{22}{paragraph*.65}%
 \contentsline {paragraph}{\nonumberline Related \Glspl {nfr}:}{22}{paragraph*.67}%
 \contentsline {paragraph}{\nonumberline \Gls {us} 1}{22}{paragraph*.69}%
 \contentsline {paragraph}{\nonumberline User Acceptance Tests}{22}{paragraph*.71}%
 \contentsline {subsubsection}{\numberline {3.2.4}\Gls {ep}: Invite others to Payment Group}{22}{subsubsection.3.2.4}%
 \contentsline {paragraph}{\nonumberline Description}{22}{paragraph*.73}%
 \contentsline {paragraph}{\nonumberline \Glspl {d-e}:}{22}{paragraph*.75}%
-\contentsline {paragraph}{\nonumberline \Glspl {r-fr}:}{22}{paragraph*.77}%
+\contentsline {paragraph}{\nonumberline \Glspl {r-fr}:}{23}{paragraph*.77}%
 \contentsline {paragraph}{\nonumberline Related \Glspl {nfr}:}{23}{paragraph*.79}%
 \contentsline {paragraph}{\nonumberline \Gls {us} 1}{23}{paragraph*.81}%
 \contentsline {paragraph}{\nonumberline User Acceptance Tests}{23}{paragraph*.83}%
@@ -73,7 +73,7 @@
 \contentsline {paragraph}{\nonumberline Description}{23}{paragraph*.85}%
 \contentsline {paragraph}{\nonumberline \Glspl {d-e}:}{23}{paragraph*.87}%
 \contentsline {paragraph}{\nonumberline \Glspl {r-fr}:}{23}{paragraph*.89}%
-\contentsline {paragraph}{\nonumberline Related \Glspl {nfr}:}{23}{paragraph*.91}%
+\contentsline {paragraph}{\nonumberline Related \Glspl {nfr}:}{24}{paragraph*.91}%
 \contentsline {paragraph}{\nonumberline \Gls {us} 1}{24}{paragraph*.93}%
 \contentsline {paragraph}{\nonumberline User Acceptance Tests}{24}{paragraph*.95}%
 \contentsline {paragraph}{\nonumberline \Gls {us} 2}{24}{paragraph*.97}%
@@ -86,7 +86,7 @@
 \contentsline {paragraph}{\nonumberline \Glspl {r-fr}:}{25}{paragraph*.109}%
 \contentsline {paragraph}{\nonumberline Related \Glspl {nfr}:}{25}{paragraph*.111}%
 \contentsline {paragraph}{\nonumberline \Gls {us} 1}{25}{paragraph*.113}%
-\contentsline {paragraph}{\nonumberline User Acceptance Tests}{25}{paragraph*.115}%
+\contentsline {paragraph}{\nonumberline User Acceptance Tests}{26}{paragraph*.115}%
 \contentsline {paragraph}{\nonumberline \Gls {us} 2}{26}{paragraph*.117}%
 \contentsline {paragraph}{\nonumberline User Acceptance Tests}{26}{paragraph*.119}%
 \contentsline {paragraph}{\nonumberline \Gls {us} 3}{26}{paragraph*.121}%
@@ -120,7 +120,7 @@
 \contentsline {paragraph}{\nonumberline Description}{31}{paragraph*.169}%
 \contentsline {paragraph}{\nonumberline \Glspl {d-e}:}{31}{paragraph*.171}%
 \contentsline {paragraph}{\nonumberline \Glspl {r-fr}:}{31}{paragraph*.173}%
-\contentsline {paragraph}{\nonumberline Related \Glspl {nfr}:}{31}{paragraph*.175}%
+\contentsline {paragraph}{\nonumberline Related \Glspl {nfr}:}{32}{paragraph*.175}%
 \contentsline {paragraph}{\nonumberline \Gls {us} 1}{32}{paragraph*.177}%
 \contentsline {paragraph}{\nonumberline User Acceptance Tests}{32}{paragraph*.179}%
 \contentsline {subsubsection}{\numberline {3.2.11}\Gls {ep}: Store Transaction Information}{32}{subsubsection.3.2.11}%

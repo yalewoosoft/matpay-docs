@@ -57,16 +57,6 @@ bookmarks=true,%
 		This dependency is transitive.   
 		Note that this notation only specifies functional dependencies. That is, it does not cover user workflow or the sequence of user operation.}}
 
-\newglossaryentry{r-e}{
-	name={Related Epic},
-	description={A User Story "describes" one Epic in detail. Let C be an Epic and let D be a User Story. "C relates to D" means that:
-		\begin{itemize}
-			\item D gives a detailed description of what SHOULD be implemented in C.
-			\item D decribes the agent, action and consequences of executing the functionalities in C. 
-			\item D makes assertions on the behaviour of C. 
-			\item All Ds combined describe every possible detail of C. 
-		\end{itemize}}}
-
 \newglossaryentry{nfr}{
 	name={Non-Functional Requirement},
 	description={Requirements that are generally not related to system features}}
@@ -92,22 +82,22 @@ However, most current solutions have significant disadvantages:
 	 The entire service would be unavailable if the central server were down, creating a single point of failure. A centralized server also imposes privacy threats to its users, where the user doesn't gain complete control to the transaction data he/she submitted.
 	 \item Hard to maintain and isolated.
 	 Most current services are standalone applications that are built from scratch, fulfilling exactly one purpose of bill splitting. This not only increases the difficulty of developing and maintaining the software ("reinventing the wheel"), but also makes the application isolated from other services. Nothing else except payments can be realized.
-	 \item Expensive
+	 \item Expensive.
 	 Companies charge users for using their software. Important features cannot be accessed without a paid subscription, which is not affordable for everyone. 
 \end{itemize}
 
-Therefore, we propose our solution: MatPay. MatPay is an automatic payment splitting and transaction settlement platform built on top of Matrix \cite{matrix}, a decentralized communication network that uses a federated architecture. By using the Matrix network, 3rd party services, like the Element\cite{element} Instant Messaging service can be easily combined to the payment utility. It also eliminates the single point of failure. Since users can build their own homeserver, they are able to achieve better data control and protect their privacy.
+Therefore, we propose our solution: MatPay. MatPay is an automatic payment splitting and transaction settlement platform built on top of Matrix\cite{matrix}, a decentralized communication network that uses a federated architecture. By using the Matrix network, 3rd party services, like the Element\cite{element} instant messaging service can be easily combined to the payment utility. It also eliminates the single point of failure. Since users can build their own homeserver, they are able to achieve better data control and protect their privacy.
 
 In this document, specifications and requirements for the MatPay application are defined. The purpose of this document is to describe the overall structure and functionalities of the application from users' perspective, enabling developers to design a minimum product that satisfies users' need. 
 
-The document is structured in 3 sections. Section 1 generally describes the motivation of this project. Section 2 states the abstract requirements from potential users without laying out any detail. Section 3 presents detailed \glspl{ep} that decomposes requirements given in Section 2 in order to provide a basis for design and development.
+The document is structured in 3 sections. Section 1 generally describes the motivation of this project. Section 2 states the abstract requirements from potential users without laying out implementation details. Section 3 presents detailed \glspl{ep} that decomposes requirements given in Section 2 to provide a basis for design and development.
 
 \section{End-User Requirements}
-In this section all required and desired user requirements are enumerated. 
+In this section all mandatory and desired user requirements are enumerated. 
 
 Requirements are distinguished by their relative importance: section 2.1 lists requirements that must exist in order to deliver a Minimum Viable Product (MVP); section 2.2 lists optional requirements that further improve existing features; section 2.3 excludes specific functionalities that are not suitable for this application. 
-Requirements are separated into \gls{fr} and \gls{nfr}.
-All key words capitalized to signal requirement levels in this section and further sections are conform to RFC 2119\cite{rfc2119}.
+Requirements are separated into \glspl{fr} and \glspl{nfr}.
+All keywords capitalized to signal requirement levels in this section and further sections are conform to RFC 2119\cite{rfc2119}.
 \subsection{Must Criteria}
 In this section all mandatory requirements are listed. The program is considered as incomplete if one of the following requirements is not fulfilled.
 \subsubsection{\Glspl{fr}}
@@ -118,7 +108,7 @@ In this section all mandatory requirements are listed. The program is considered
 		\end{sloppypar}
 	\item[FR02] Multi-Device Support
 		\begin{sloppypar}
-			The user MUST be able to operate the application on multiple devices without any error.
+			The user MUST be able to operate the application on multiple devices without causing any errors or data inconsistencies.
 		\end{sloppypar}
 	\item[FR03] Establish Payment Groups
 		\begin{sloppypar}
@@ -126,7 +116,7 @@ In this section all mandatory requirements are listed. The program is considered
 		\end{sloppypar}
 	\item[FR04] Establish Transactions
 		\begin{sloppypar}
-			The user MUST be able to create transactions with others for splitting within a payment group.
+			The user MUST be able to create transactions with others.
 		\end{sloppypar}
 	\item[FR05] Transaction Description		
 		\begin{sloppypar}
@@ -140,16 +130,16 @@ In this section all mandatory requirements are listed. The program is considered
 		\begin{sloppypar}
 			The user MUST be able to manually settle transactions with others after the required amount of debt is paid in reality.
 		\end{sloppypar}
-	\item[FR08] Minimal number of Transactions (Optimization)							
+	\item[FR08] Minimal Number of Transactions (Optimization)							
 		\begin{sloppypar}
-			The user MUST be able to view and settle transactions in the most simplified way, that is, debts with each other are cancelled and the number of observed transactions are at minimum.
+			The user MUST be able to view and settle transactions in the most simplified way, that is, debts between each other are cancelled and the number of observed transactions are at minimum.
 		\end{sloppypar}
 \end{itemize}
 \subsubsection{\Glspl{nfr}}
 Note that the IDs of non-functional requirements are not incremental. This is done on purpose to allow further modifications and adjustments in the development phases ("agile development").
 \begin{itemize}
 		\item[NF02] Usability: The application SHOULD be operable without reading a specific manual or documentation.
-		\item[NF03] Usability: The application SHOULD internally provide hints and error feedback.
+		\item[NF03] Usability: The application SHOULD internally provide hints and error feedbacks.
 		\item[NF05] Usability: For sensitive operations, the application MUST prompt for user confirmation.
 		\item[NF06] Performance: All network I/O SHOULD  provide an error feedback after a specific timeout, treating as if the network had been disconnected.
 		\item[NF09] Compatibility: The application SHOULD be usable on desktop, laptop, tablet and mobile devices ("Responsive Application").
@@ -172,7 +162,7 @@ In this section optional requirements are listed. Developers can choose function
 		\end{sloppypar}
 	\item[FR10] Check Account Balance of any Moment
 		\begin{sloppypar}
-			The user MUST be able to see his/her own balance until a given moment, that is, the user specifies a timestamp and all transactions after the given timestamp are ignored.
+			The user MUST be able to see his/her own balance until a given moment, that is, the user specifies a timestamp and all transactions after the given timestamp are ignored within balance calculation.
 		\end{sloppypar}
 	\item[FR11] Modify Transactions after Creation
 		\begin{sloppypar}
@@ -180,11 +170,11 @@ In this section optional requirements are listed. Developers can choose function
 		\end{sloppypar}
 	\item[FR12] Transaction History
 		\begin{sloppypar}
-			The user MUST be able to see a list of transactions he/she are participating in.
+			The user MUST be able to see a list of transactions he/she is participating.
 		\end{sloppypar}
 	\item[FR13] Chatting Functionality
 		\begin{sloppypar}
-			The user MUST be able to perform standard Matrix chatting alongside payment splitting
+			The user MUST be able to perform standard Matrix chatting alongside payment splitting.
 		\end{sloppypar}
 	\item[FR14] Group Management
 		\begin{sloppypar}
@@ -195,7 +185,7 @@ In this section optional requirements are listed. Developers can choose function
 Note that the IDs of non-functional requirements are not incremental. This is done on purpose to allow further modifications and adjustments in the development phases.
 \begin{itemize}
 		\item[NF20] Usability: The application MAY have an user interface to display an overview on the account status.
-		\item[NF22] Performance: The application SHOULD optimize client-side storage to prevent storing all data from Matrix servers.
+		\item[NF22] Performance: The application SHOULD optimize client-side storage to prevent storing all data from Matrix servers permanently.
 		\item[NF23] Performance: The application SHOULD optimize its algorithmic time behaviour, especially avoid exponential time operations on data structures.
 		\item[NF24] Security: The application SHOULD provide data confidentiality and integrity to users. It SHOULD use existing Matrix APIs to perform data encryption if possible.
 		\item[NF25] Security: The application MAY support other authentication methods like E-Mail authentication and third-party authentication.
@@ -215,7 +205,7 @@ In this section functionalities that must be excluded are listed. Implementing t
 \begin{itemize}
 	\item Usability: The application SHOULD NOT support command interfaces.
 	\item Robustness: The application SHOULD NOT attempt to resolve fraudulent activities or actions with bad faith in reality.
-	\item Maintainability: The application SHOULD NOT be expandable, that is, providing external APIs.
+	\item Maintainability: The application SHOULD NOT be expandable on itself, that is, providing external APIs to other applications. It MAY integrate with other Matrix functionalities using standard Matrix APIs.
 \end{itemize}
 
 
@@ -223,7 +213,7 @@ In this section functionalities that must be excluded are listed. Implementing t
 \section{Requirements Analysis}
 In this section, all requirements stated above are described and examined in detail. Exact behaviours of the expected system are extracted from user-side requirements and defined in precise language, so that developers can design the implementation details accordingly. 
 
-This section is divided into 2 subsections: the first overview section defines all necessary concepts used in the application in order to exclude any possible ambiguities and maintain a common word base between developers. The second section lists all the \glspl{ep} derived from the requirements and decompose them into granular, implementable \glspl{us}.
+This section is divided into 2 subsections: the first definition section defines all necessary concepts used in the application in order to exclude any possible ambiguities and maintain a common vocabulary base between developers. The second section lists all the \glspl{ep} derived from the requirements and decompose them into granular, implementable \glspl{us}.
 
 \subsection{Definitions}
 
@@ -246,13 +236,13 @@ All transactions can therefore be represented using the following notation:
 	F \rightarrow T_1, T_2, ... T_n, \mbox{ Amount: } X
 \end{equation}
 
-A transaction represents "oweing", that is, a transaction "$ A \rightarrow B_1, B_2, \mbox{ Amount: } X $" means that "$B_1, B_2$ owes $A$ $X$ units of money", or "$A$ has the right to request $X$ from $B_1, B_2$", or "$A$ pays something worths $X$ for $B_1, B_2$". 
+A transaction represents "owing", that is, a transaction "$ A \rightarrow B_1, B_2, \mbox{ Amount: } X $" means that "$B_1, B_2$ owe $A$ $X$ units of money", or "$A$ has the right to request $X$ from $B_1, B_2$", or "$A$ pays something worths $X$ for $B_1, B_2$". 
 
-Note that this does not restrict the concept of a "transaction" on the user interface; multiple forms MAY be used to accept transaction information from the user, each representing different payment directions. 
+Note that this does not restrict the concept of a transaction on the user interface; multiple forms MAY be used to accept transaction information from the user, each representing different payment directions. 
 
 A transaction is one-to-one if and only if the "To" side contains exactly one user, otherwise it is a one-to-many transaction.
 
-If the transaction is a one-to-many transaction, a splitting configuration (see below: Transaction Split) MUST be attached to the transaction to transform it into a one-to-one transaction. 
+If the transaction is a one-to-many transaction, a splitting configuration (see below: Transaction Split) MUST be attached to the transaction to transform it into a series of one-to-one transactions. 
 
 \subsubsection{Transaction Source}
 Transaction Source is the user on the "From" side.
@@ -261,11 +251,11 @@ Transaction Targets are the users on the "To" side. Note that the source of the 
 \subsubsection{Transaction Participant}
 The participants of a transaction are the set union of transaction sources and targets.
 \subsubsection{Transaction Split}
-A Transaction Split is a ratio between transaction targets of a one-to-many transaction. 
+A Transaction Split is a list of ratios between transaction targets of a one-to-many transaction. 
 Let $ A \rightarrow R_1, ..., R_n, \mbox{ Amount: } M$ be a one-to-many transaction (the amount does not matter here). Then:
 \begin{equation}
 	s: \{R_1, ..., R_n\} \rightarrow \{w_1, ..., w_n\}, s(R_i) = w_i, s \mbox{ injective},
-	\sum_{i=1}^{n} w_i = 1
+	\sum_{i=1}^{n} w_i = 1, w_i \geq 0
 \end{equation}
 is a valid split. This transaction is equivalent to this following series of (one-to-one) transactions:
 \begin{itemize}
@@ -298,13 +288,13 @@ A transaction has 5 possible states:
 	\caption{State Diagram for Transactions}
 \end{figure}
 \paragraph{Transaction State: Nonexistent}
-In this state a transaction does not even exist, that is, all of its attributes are undefined. This is the only state that a transaction cannot be queried (in any way) in Matrix. The view of users MAY be restricted.
+In this state a transaction does not even exist, that is, all of its attributes are undefined. This is the only state that a transaction cannot be queried (in any way) in Matrix.
 \paragraph{Transaction State: Defined}
 A transaction is defined if and only if all of its 5 attributes are given and not all of the participants have approved this transaction. For a one-to-many transaction, it is defined if and only if a transaction split is also given. 
 \paragraph{Transaction State: Approved}
 A transaction is approved if and only if all of its participants have approved it after entering the state "Defined". Note that the creator does not need an explicit approval since the definition is an implicit approval. 
 
-When a transaction is modified (after approval), it SHOULD be approved by all participants in order to restore the "Approved" state. Note that in this case, the modifier does not need an explicit approval since the modification is an implicit approval. 
+When a transaction is modified (after approval), it SHOULD be re-approved by all participants in order to restore the "Approved" state. Note that in this case, the modifier does not need an explicit approval since the modification is an implicit approval. 
 
 Transactions in this state are also called as "open transactions" in the following definitions to emphasize that they haven't been settled.
 \paragraph{Transaction State: Rejected}
@@ -313,43 +303,45 @@ A transaction is rejected if there exists one participant that explicitly reject
 A transaction is frozen if and only if it participated in a settlement process (see Transaction Settlement below). A frozen transaction is no longer modifiable. It also cannot be "reverted", that is, enter any other state. 
 \subsubsection{Transaction State Transfer}
 \paragraph{Input}
-The program accepts 5 attributes of a transaction from the user and stores it on Matrix. In case of a one-to-many transaction, the program MUST also accepts a Transaction Split from the user. The program SHOULD provide default split configurations.
+The program accepts 5 attributes of a transaction from the user and stores it on Matrix. In case of a one-to-many transaction, the program MUST also accepts a transaction split from the user. The program SHOULD provide default split configurations.
 \paragraph{Approve}
-In case of a newly created transaction, all participants except the creator signal that they have read the transaction information (5 attributes + Split Configuration if one-to-many) and they agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is approved if and only if all of its participants (except the creator) approved. In other words, all of its equivalent transactions MUST be approved.
+In case of a newly created transaction, all participants except the creator signal that they have read the transaction information (5 attributes plus split configuration if one-to-many) and they agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is approved if and only if all of its participants (except the creator) approved. In other words, all of its equivalent transactions are be approved.
 
-In case of a modified transaction, all participants except the modifier signal that they have read the new transaction information (5 attributes + Split Configuration if one-to-many), compared with the old one and they agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is approved if and only if all of its participants (except the modifier) approved. In other words, all of its equivalent transactions MUST be approved. 
+In case of a modified transaction, all participants except the modifier signal that they have read the new transaction information (5 attributes + Split Configuration if one-to-many), compared with the old one and they agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is approved if and only if all of its participants (except the modifier) approved. In other words, all of its equivalent transactions are approved. 
 
-The program MAY keep the old transaction, create a new transaction instead of in-place modification and MAY mark the new transaction as a subsequent transaction.
+The program MAY keep the old transaction, create a new transaction instead of in-place modification and MAY mark the new transaction as a subsequent transaction of the old one.
 \paragraph{Reject}
-In case of a newly created transaction, one participants except the creator signal that he/she has read the transaction information (5 attributes + Split Configuration if one-to-many) and he/she does not agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is rejected if and only if one of its participants (except the creator) rejected. In other words, one of its equivalent transactions MUST be rejected.
+In case of a newly created transaction, one participants except the creator signal that he/she has read the transaction information (5 attributes plus split configuration if one-to-many) and he/she does not agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is rejected if and only if one of its participants (except the creator) rejected. In other words, one of its equivalent transactions are rejected.
 
-In case of a modified transaction, one of its participants except the modifier signal that he/she has read the new transaction information (5 attributes + Split Configuration if one-to-many), compared with the old one and he/she do not agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is rejected if and only if one of its participants (except the modifier) rejected. In other words, one of its equivalent transactions MUST be rejected. 
+In case of a modified transaction, one of its participants except the modifier signal that he/she has read the new transaction information (5 attributes + Split Configuration if one-to-many), compared with the old one and he/she do not agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is rejected if and only if one of its participants (except the modifier) rejected. In other words, one of its equivalent transactions are rejected. 
 
 If a modified transaction is rejected, then the transaction before modification MUST be restored and set to "Approved" state. The program MAY keep the rejected new transaction.
 \paragraph{Modify}
-Any participant of a transaction can modify the amount, description and the Split Configuration (if the transaction is one-to-many) of the transaction. The program MAY keep the old transaction before modification. 
+Any participant of a transaction can modify the amount, description and the split configuration (if the transaction is one-to-many) of the transaction. The participating users of a transaction SHOULD NOT be modifiable. The program MAY keep the old transaction before modification. 
 
-If the transaction is in state "Defined", the modification does not change its state. Notice that the required people of approval has changed (see above).
+If the transaction is in state "Defined", the modification does not change its state. Notice that after modification, instead of the creator who did not need to approve it, the modifier does not need to approve it. 
 
 If the transaction is in state "Approved", the modified transaction MUST be set to state "Defined" and re-approved (see above). The old transaction before modification MUST no longer be modifiable.
 \paragraph{Settlement}
-Before this state transfer starts, the transaction graph (see below: Settlement Information) MUST be optimized to contain at most $N-1$ edges, where $N$ is the number of people in the room (that is, the maximum number of people participating in this transaction).
+Before settlement starts, the transaction graph (see below: Settlement Information) MUST be optimized to contain at most $N-1$ edges, where $N$ is the number of people in the room (that is, the maximum number of people participating in this transaction).
 
-Only the person that receives money, that is, the person who has a negative balance (see below) can perform the state transfer. The program MAY provide error feedback if another person tries to settle.
+Only the person that receives money, that is, the person who has a negative balance (see below) can perform settlement. The program MAY provide error feedback if another person tries to settle.
 
-The state transfer MUST be started manually. The user specifies 2 users in the room, noted as A and B, that currently participates in at least one transaction to start settlement. As a result of the optimization, at most $N-1$ edges exist in the optimized graph and therefore at most 1 edge can exist between A and B. If there is no edge between A and B, an error SHOULD be given to indicate that there is nothing to settle. For transaction:$A \rightarrow B, \mbox{ Amount } X$ in the graph, a new transaction: $B \rightarrow A, \mbox{ Amount } X$ MUST be created and set to "Frozen" state. This new transaction SHOULD include the world "Settlement" in the description. All current transactions in state "Approved" MUST be set to state "Frozen", including the transactions that don't include A and B as participants.
+Settlement MUST be started manually. The user specifies 2 users in the room (one SHOULD be himself/herself), noted as $A$ and $B$, that currently participate in at least one transaction to start settlement. As a result of the optimization, at most $N-1$ edges exist in the optimized graph and therefore at most 1 edge can exist between $A$ and $B$. If there is no edge between $A$ and $B$, an error SHOULD be given to indicate that there is nothing to settle. 
+
+For transaction $A \rightarrow B, \mbox{ Amount } X$ in the graph, a new transaction  $B \rightarrow A, \mbox{ Amount } X$ MUST be created and set to "Frozen" state. This new transaction SHOULD include the world "Settlement" in the description. All current approved transactions MUST be set to state "Frozen", including transactions that don't include $A$ and $B$ as participants.
 
 \paragraph{Special Settlement: Early Leave Settlement}
 Matrix itself has no permission management functionalities to prevent a user from leaving a room. Therefore, special state transfers are defined to perform a "clean exit" whenever a user tries to leave the room, either through MatPay or through other ordinary Matrix clients.
 
-When the user leaves the room, all other users MUST be notified. Then, a settlement MUST be performed between the leaving user and all other users. Note that whether this user has a positive or negative balance is irrelevant. For instance, $A, B, C$ are in a room and C attempts to leave. Then the application automatically settles between $A, C$ and $B, C$ as if C manually settles with the other 2 users. The application MAY perform optimization to judge whether a settlement is necessary and ignore the unnecessary ones. 
+When the user leaves the room, all other users MUST be notified. Then, a settlement MUST be performed between the leaving user and all other users. Note that whether this user has a positive or negative balance is irrelevant. For instance, $A, B, C$ are in a room and $C$ attempts to leave. Then the application automatically settles between $A, C$ and $B, C$ as if $C$ manually settles with the other 2 users. The application MAY perform optimization to judge whether a settlement is necessary and ignore the unnecessary ones. 
 
 If the user leaves the room through other mechanisms, the application MUST detect this leaving and perform Early Leave Settlement as if the user left through this application. 
 
-The application MAY block the user from leaving when not all transactions are settled. The application MAY use user interface hints to prevent this.
+The application MAY block the user from leaving when not all transactions are settled. The application MAY use user interface hints to prevent early leave.
 
 \subsubsection{Balance}
-The balance is the "execution result" of all approved and frozen transactions until a certain moment for a user. For every  (approved or frozen) transaction $A \rightarrow B, \mbox{ Amount } X$, a $+X$ MUST be recorded on A's balance and a $-X$ MUST be recorded on B's balance. Therefore, a positive number means "oweing" and a negative number means "requesting" in general. 
+The balance is the "execution result" of all approved and frozen transactions until a certain moment for a user. For every  (approved or frozen) transaction $A \rightarrow B, \mbox{ Amount } X$, a $+X$ MUST be recorded on $A$'s balance and a $-X$ MUST be recorded on $B$'s balance. Therefore, a positive number means "owing" and a negative number means "requesting" in general. 
 
 \subsubsection{Settlement Information (Transaction Graph)}
 Users settle their transactions in reality using settlement information provided by this application. 
@@ -358,13 +350,13 @@ The graph MUST also be optimized to give the users the simplest way to settle be
 \subsubsection{Transaction Optimization}
 Optimization is done by running an algorithm to cancel symmetric debts between users. For instance, transaction $A \rightarrow B, \mbox{ Amount } 10$ MUST be cancelled with transaction $B \rightarrow A, \mbox{ Amount } 10$. The optimization MUST also eliminate cycle debts.
 
-The optimized transaction set MUST only contain maximum $N-1$ transactions, where N is the number of users in the room. The application SHOULD only display the optimized graph under user command. 
+The optimized transaction set MUST only contain maximum $N-1$ transactions, where N is the number of users in the room. The application SHOULD only display the optimized graph under user request. 
 \subsubsection{Transaction History}
 The history is a list of transactions that are at least "Defined"  (not in the "Nonexistent" state). Each record in the history consists of at least:
 \begin{itemize}
 	\item The transaction itself (5 attributes), and
-	\item The Split Configuration, if the transaction is one-to-many.
-	\item The state of the transaction
+	\item the split configuration, if the transaction is one-to-many, and
+	\item the state of the transaction
 \end{itemize}
 If a transaction is an old unmodified transaction for a newer transaction, the program MAY not display it. 
 \subsection{\Glspl{ep}}
@@ -439,7 +431,7 @@ The definition of "(user) control" in Epics matches the description of "Basic Fo
 		\task FR01
 	\end{tasks}
 	\paragraph{Related \Glspl{nfr}:}
-	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
+	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](7)%
 		\task NF02
 		\task NF03
 		\task NF05
@@ -450,12 +442,16 @@ The definition of "(user) control" in Epics matches the description of "Basic Fo
 	\end{tasks}
 
 \paragraph{\Gls{us} 1}
-	As a new user, I am able to know how to register a new account.
+	As an anonymous(not logged in) user, I can use my username, homeserver and password to login, after which I would be authenticated.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
-	\item The user MUST be able be guided to perform registration by clicking on a control if the user does not have a Matrix account.
-	\item Static information SHOULD be displayed to lead the user to register a Matrix account.
-	\item If the user is already logged in, he/she SHOULD NOT see any registration information.
+	\item The user MUST be able to input his/her username and password through user inputs.
+	\item The user MUST also be able to manually input a homeserver. The application MAY use homeserver auto-discovery.
+	\item The user MUST perform login through a user control.
+	\item If the user is not authenticated, the "Login" page should be viewable.
+	\item If the user is not authenticated and inputted the correct username, homeserver and password, he/she should be authenticated and can use the application.
+	\item If the user is not authenticated and inputted the wrong username, homeserver and password, an error report should be given.
+	
 \end{enumerate}
 
 \paragraph{\Gls{us} 2}
