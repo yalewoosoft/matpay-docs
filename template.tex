@@ -91,7 +91,7 @@ However, most current solutions have significant disadvantages:
 	\item Centralized server.
 	 The entire service would be unavailable if the central server were down, creating a single point of failure. A centralized server also imposes privacy threats to its users, where the user doesn't gain complete control to the transaction data he/she submitted.
 	 \item Hard to maintain and isolated.
-	 Most current services are standalone applications that are built from scratch, fulfilling exactly one purpose of bill splitting. This not only increases the difficulty of developing and maintaining the software ("reinventing the wheel"), but also makes the application isolated from other services. Nothing else except payments can be realized.
+	 Most current services are stand-alone applications that are built from scratch, fulfilling exactly one purpose of bill splitting. This not only increases the difficulty of developing and maintaining the software ("reinventing the wheel"), but also makes the application isolated from other services. Nothing else except payments can be realized.
 	 \item Expensive
 	 Companies charge users for using their software. Important features cannot be accessed without a paid subscription, which is not affordable for everyone. 
 \end{itemize}
@@ -107,7 +107,7 @@ In this section all required and desired user requirements are enumerated.
 
 Requirements are distinguished by their relative importance: section 2.1 lists requirements that must exist in order to deliver a Minimum Viable Product (MVP); section 2.2 lists optional requirements that further improve existing features; section 2.3 excludes specific functionalities that are not suitable for this application. 
 Requirements are separated into \gls{fr} and \gls{nfr}.
-All key words capitalized to signal requirement levels in this section and further sections are conform to RFC 2119\cite{rfc2119}.
+All key words are capitalized to signal requirement levels in this section and further sections are conform to RFC 2119\cite{rfc2119}.
 \subsection{Must Criteria}
 In this section all mandatory requirements are listed. The program is considered as incomplete if one of the following requirements is not fulfilled.
 \subsubsection{\Glspl{fr}}
@@ -168,7 +168,7 @@ In this section optional requirements are listed. Developers can choose function
 \begin{itemize}
 	\item[FR09] Transaction Approval
 		\begin{sloppypar}
-			Users participating a transaction MUST have the ability to review and approve it before it actually takes effect.
+			Users participating in a transaction MUST have the ability to review and approve it before it actually takes effect.
 		\end{sloppypar}
 	\item[FR10] Check Account Balance of any Moment
 		\begin{sloppypar}
@@ -180,11 +180,11 @@ In this section optional requirements are listed. Developers can choose function
 		\end{sloppypar}
 	\item[FR12] Transaction History
 		\begin{sloppypar}
-			The user MUST be able to see a list of transactions he/she are participating in.
+			The user MUST be able to see a list of transactions he/she is participating in.
 		\end{sloppypar}
 	\item[FR13] Chatting Functionality
 		\begin{sloppypar}
-			The user MUST be able to perform standard Matrix chatting alongside payment splitting
+			The user MUST be able to perform standard Matrix chatting alongside payment splitting.
 		\end{sloppypar}
 	\item[FR14] Group Management
 		\begin{sloppypar}
@@ -209,7 +209,7 @@ In this section functionalities that must be excluded are listed. Implementing t
 	\item The application SHOULD NOT support chat message editing.
 	\item The application SHOULD NOT support adding or removing participating users from transactions.
 	\item The application MUST NOT support removing transaction information.
-	\item The application SHOULD NOT implement features after Section 13.3(including Section 13.3 itself, including Section 14 and later) of the Matrix Client-Server Specification\cite{spec}.
+	\item The application SHOULD NOT implement features after Section 13.3 (including Section 13.3 itself, including Section 14 and later) of the Matrix Client-Server Specification\cite{spec}.
 \end{itemize}
 \subsubsection{\Glspl{nfr}}
 \begin{itemize}
@@ -246,7 +246,7 @@ All transactions can therefore be represented using the following notation:
 	F \rightarrow T_1, T_2, ... T_n, \mbox{ Amount: } X
 \end{equation}
 
-A transaction represents "oweing", that is, a transaction "$ A \rightarrow B_1, B_2, \mbox{ Amount: } X $" means that "$B_1, B_2$ owes $A$ $X$ units of money", or "$A$ has the right to request $X$ from $B_1, B_2$", or "$A$ pays something worths $X$ for $B_1, B_2$". 
+A transaction represents "oweing", that is, a transaction "$ A \rightarrow B_1, B_2, \mbox{ Amount: } X $" means that "$B_1, B_2$ owes $A$ $X$ units of money", or "$A$ has the right to request $X$ from $B_1, B_2$", or "$A$ pays something worth $X$ for $B_1, B_2$". 
 
 Note that this does not restrict the concept of a "transaction" on the user interface; multiple forms MAY be used to accept transaction information from the user, each representing different payment directions. 
 
