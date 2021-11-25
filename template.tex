@@ -1094,7 +1094,7 @@ As an user who participates in a payment group, I can see a graphical overview o
     \item The graphical overview SHOULD consist of dots and lines. It MAY match the mathematical graph definition (edges and vertices)
     \item The graphical overview MUST represent all transaction attributes, excluding the description. It SHOULD NOT display transaction descriptions.
 	\item If the transaction is a one-to-many transaction, The graphical overview SHOULD display the split configuration.
-	\item The graphical overview SHOULD be able to display an optimized overview (see Epic "Transaction Optimization").
+	\item The graphical overview SHOULD be able to display an optimized overview (see \gls{ep} "Transaction Optimization").
 	\item If there is no transaction to display, a user interface hint SHOULD be given.
 	\item The graphical overview MUST NOT contain too many edges to display unreadable information.
 \end{enumerate}
@@ -1104,13 +1104,13 @@ As an user who participates in a payment group, I can ask the program to tell me
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item The user MUST be able to request settlement information through a user control.
-	\item The information SHOULD be obtained from the graphical overview (see User Story above).
+	\item The information SHOULD be obtained from the graphical overview.
 	\item The information given MUST match the definition of "Transaction Settlement".
 	\item The information given MUST contain the participating users and the amount to settle.
-	\item The information given SHOULD be in its optimized form (see Epic "Optimization").
+	\item The information given SHOULD be in its optimized form (see \gls{ep} "Optimization").
 	\item If there is no transactions available, a user interface hint SHOULD be given.
 	\item If there is no settlement required, that is, every participating user has 0 balance, then a user interface hint SHOULD be given. 
-	\item If all necessary information for settlement is provided, the user SHOULD be able to directly proceed with the settlement (see Epic "Transaction Settlement"). 	
+	\item If all necessary information for settlement is provided, the user SHOULD be able to directly proceed with the settlement (see \gls{ep} "Transaction Settlement"). 	
 \end{enumerate}
 % ------------------EP18-------------------------------
 \subsubsection{\Gls{ep}: Transaction Optimization}
@@ -1118,7 +1118,7 @@ As an user who participates in a payment group, I can ask the program to tell me
 	The transaction settlement MUST use a minimum amount of required transactions.
 	\paragraph{\Glspl{d-e}:}
 	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](1)%
-		\task Prepare and Provide Settlement Information
+		\task Prepare And Provide Settlement Information
 	\end{tasks}
 	\paragraph{\Glspl{r-fr}:}
 	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
@@ -1136,7 +1136,7 @@ Participating users should only make a minimal amount of transactions to settle 
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
     \item An algorithm MUST be ran on the underlying data structure to optimize.
-	\item The algorithm SHOULD run based on the graphical transaction overview (see \gls{ep} "Prepare \& provide settlement information").
+	\item The algorithm SHOULD run based on the graphical transaction overview (see \gls{ep} "Prepare \& Provide Settlement Information").
 	\item The optimized transaction MUST contain maximum $N-1$ equivalent transactions, where $N$ equals the number of users in the room.
 	\item The optimized result MUST be equivalent to the transaction before optimization (see definition "Transaction Settlement").
     \item The users MUST only use the optimized transactions for settlement.
@@ -1164,7 +1164,7 @@ Participating users should only make a minimal amount of transactions to settle 
 As an user who has opened transactions with other users, I can manually settle with them.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
-	\item A settlement transaction SHOULD be an one-to-one transaction (see Definition "Transaction Settlement").
+	\item A settlement transaction SHOULD be an one-to-one transaction (see definition "Transaction Settlement").
 	\item After settlement the transaction MUST enter "Frozen" state, and this cannot be modified any more.
 	\item If an user is not the receiving side, that is, he/she has a positive balance, he/she MUST NOT start settlement. The user interface SHOULD forbid this from happening. 
 	\item If a transaction is settled, all previous open transactions MUST be marked as frozen.
@@ -1173,7 +1173,7 @@ As an user who has opened transactions with other users, I can manually settle w
 
 \section{Summary}
 
-In this document we proposed "MatPay", a decentralized web application based on Matrix that assists users in splitting their bills. We described the motivation for implementing such an application. We analysed user-side requirements and listed all necessary and desired functions. We decomposed functionalities and provided detailed specifications on the expected behaviours of such applications. We provided abstract tests to verity the validity and conformance of such applications.
+In this document we proposed "MatPay", a decentralized web application based on Matrix that assists users in splitting their bills. We described the motivation for implementing such an application. We analysed user-side requirements and listed all necessary and desired functions. We decomposed functionalities and provided detailed specifications on the expected behaviours of such applications. We provided user acceptance tests to verify the validity and conformance of such applications.
 
 \begin{thebibliography}{9}
 	
