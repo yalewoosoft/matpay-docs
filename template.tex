@@ -301,14 +301,14 @@ Transactions in this state are also called as "open transactions" in the followi
 \paragraph{Transaction State: Rejected}
 A transaction is rejected if there exists one participant that explicitly rejects the transaction. A rejected transaction cannot enter any other state. The creating user is supposed to redefine the transaction from scratch if he/she is willing to "make a correction" to it. 
 \paragraph{Transaction State: Frozen}
-A transaction is frozen if and only if it participated in a settlement process (see Transaction Settlement below). A frozen transaction is no longer modifiable. It also cannot be "reverted", that is, enter any other state. 
+A transaction is frozen if and only if it participated in a settlement process (see "Transaction Settlement" below). A frozen transaction is no longer modifiable. It also cannot be "reverted", that is, enter any other state. 
 \subsubsection{Transaction State Transfer}
 \paragraph{Input}
 The program accepts 5 attributes of a transaction from the user and stores it on Matrix. In case of a one-to-many transaction, the program MUST also accepts a transaction split from the user. The program SHOULD provide default split configurations.
 \paragraph{Approve}
-In case of a newly created transaction, all participants except the creator signal that they have read the transaction information (5 attributes plus split configuration if one-to-many) and they agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is approved if and only if all of its participants (except the creator) approved. In other words, all of its equivalent transactions are be approved.
+In case of a newly created transaction, all participants except the creator signal that they have read the transaction information (5 attributes plus split configuration if one-to-many) and they agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is approved if and only if all of its participants (except the creator) approved. In other words, all of its equivalent transactions are approved.
 
-In case of a modified transaction, all participants except the modifier signal that they have read the new transaction information (5 attributes + Split Configuration if one-to-many), compared with the old one and they agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is approved if and only if all of its participants (except the modifier) approved. In other words, all of its equivalent transactions are approved. 
+In case of a modified transaction, all participants except the modifier signal that they have read the new transaction information (5 attributes plus split configuration if one-to-many), compared with the old one and they agree that these information corresponds with the reality. In a one-to-many transaction, a transaction is approved if and only if all of its participants (except the modifier) approved. In other words, all of its equivalent transactions are approved. 
 
 The program MAY keep the old transaction, create a new transaction instead of in-place modification and MAY mark the new transaction as a subsequent transaction of the old one.
 \paragraph{Reject}
@@ -324,9 +324,9 @@ If the transaction is in state "Defined", the modification does not change its s
 
 If the transaction is in state "Approved", the modified transaction MUST be set to state "Defined" and re-approved (see above). The old transaction before modification MUST no longer be modifiable.
 \paragraph{Settlement}
-Before settlement starts, the transaction graph (see below: Settlement Information) MUST be optimized to contain at most $N-1$ edges, where $N$ is the number of people in the room (that is, the maximum number of people participating in this transaction).
+Before settlement starts, the transaction graph (see below: "Settlement Information") MUST be optimized to contain at most $N-1$ edges, where $N$ is the number of people in the room (that is, the maximum number of people participating in this transaction).
 
-Only the person that receives money, that is, the person who has a negative balance (see below) can perform settlement. The program MAY provide error feedback if another person tries to settle.
+Only the person that receives money, that is, the person who has a negative balance (see "Balance" below) can perform settlement. The program MAY provide error feedback if another person tries to settle.
 
 Settlement MUST be started manually. The user specifies 2 users in the room (one SHOULD be himself/herself), noted as $A$ and $B$, that currently participate in at least one transaction to start settlement. As a result of the optimization, at most $N-1$ edges exist in the optimized graph and therefore at most 1 edge can exist between $A$ and $B$. If there is no edge between $A$ and $B$, an error SHOULD be given to indicate that there is nothing to settle. 
 
@@ -349,7 +349,7 @@ Users settle their transactions in reality using settlement information provided
 The settlement information SHOULD be in a vertex-edge-graph style that uses arrows to represent transactions and nodes to represent users. The graph MUST be easily readable.
 The graph MUST also be optimized to give the users the simplest way to settle between themselves (see definition below).
 \subsubsection{Transaction Optimization}
-Optimization is done by running an algorithm to cancel symmetric debts between users. For instance, transaction $A \rightarrow B, \mbox{ Amount } 10$ MUST be cancelled with transaction $B \rightarrow A, \mbox{ Amount } 10$. The optimization MUST also eliminate cycle debts.
+Optimization is done by running an algorithm to cancel symmetric debts between users. For instance, transaction $A \rightarrow B, \mbox{ Amount } 10$ MUST be cancelled with transaction $B \rightarrow A, \mbox{ Amount } 10$. The optimization MUST also eliminate cyclic debts.
 
 The optimized transaction set MUST only contain maximum $N-1$ transactions, where N is the number of users in the room. The application SHOULD only display the optimized graph under user request. 
 \subsubsection{Transaction History}
@@ -625,14 +625,14 @@ As a logged-in user, after receiving an invitation, I am able to reject an invit
 \end{enumerate}
 
 \paragraph{\Gls{us} 3}
-As a user participating in a payment group, I am able to leave the room.
+As an user participating in a payment group, I am able to leave the room.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item The user MUST be able to leave the room through a user control. The control MAY be disabled if not all participating transactions in the room are settled, that is, the user has a non-zero balance.
 	\item All other users SHOULD be notified if a user left the room. 
 	\item If the user leaves the room, he/she MUST not be able to perform any further transaction actions in this room.
-	\item If the user rejoins the room after leaving, transactions SHOULD behave as if he/she never left the room possibly except early leave settlement (see also Definition "Early Leave Settlement").
-	\item If the user leaves the room through other mechanisms that does not belong to this application (e.g. through Element), the application MUST behave as if the user left the room through this application, that is, the Early Leave Settlement MUST be triggered. 
+	\item If the user rejoins the room after leaving, transactions SHOULD behave as if he/she never left the room possibly except early leave settlement (see also definition "Early Leave Settlement").
+	\item If the user leaves the room through other mechanisms that does not belong to this application (e.g. through Element), the application MUST behave as if the user left the room through this application, that is, the "Early Leave Settlement" MUST be triggered. 
 \end{enumerate}
 % ------------------EP06-------------------------------
 \subsubsection{\Gls{ep}: Permission management}
@@ -737,12 +737,12 @@ As a user who joined a payment group, I can send normal chat messages to the gro
 	\item The user MUST be able to type in chat content through an input.
 	\item The chat message sent MUST satisfy the standard Matrix chat message specification.
 	\item The chat message MUST be displayed in the chat log (see also Epic "Get Chat Log for Every Room").
-	\item If an error specified in Matrix Specification occurred, an error report MUST be given. 
+	\item If an error specified in Matrix specification occurred, an error report MUST be given. 
 \end{enumerate}
 % ------------------EP09-------------------------------
 \subsubsection{\Gls{ep}: Input Transaction Information}
     \paragraph{Description}
-	The user MUST be able to input relevant transaction information after joining a Payment Group.
+	The user MUST be able to input relevant transaction information after joining a payment group.
 	\paragraph{\Glspl{d-e}:}
 	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
 		\task Join/Leave Payment Group
@@ -792,8 +792,8 @@ As an user in a payment room, I am able to input relevant transaction informatio
 		\item Description
 	\end{itemize}
 	\item The program MUST check the user input for validation.
-	\item The user MUST be prompted to input a Split Configuration.
-	\item The correctness of the Split Configuration MUST be checked.
+	\item The user MUST be prompted to input a split configuration.
+	\item The correctness of the split configuration MUST be checked.
 	\item If the amount input contains non-number characters, an user interface hint SHOULD be given.
 	\item If a user in the "From" or "To" side does not exist or is not part of the room, an error report SHOULD be given.
 	\item If any input is empty, an user interface hint SHOULD be given. 
