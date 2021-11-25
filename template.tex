@@ -469,11 +469,11 @@ As a new user, I am able to know how to register a new account.
 	The user MUST be presented with the latest state and information about his/her account, including but not limited to chatting information and transaction information.
   	\paragraph{\Glspl{d-e}:} 
   	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
-		\task None
+		\task Login Procedure
   	\end{tasks}
   	\paragraph{\Glspl{r-fr}:}
   	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
-		\task None
+		\task FR01
   	\end{tasks}
   	\paragraph{Related \Glspl{nfr}:} 
   	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
@@ -486,13 +486,13 @@ As a new user, I am able to know how to register a new account.
 As a logged-in user, I am able to read the latest messages and transactions after logging in. 
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
-	\item If the latest state is not reachable, an error report SHOULD be given. The client MAY continue display the old state.
+	\item If the latest state is not reachable, an error report SHOULD be given. The client MAY continue displaying the old state.
 	\item If old state exists on the client and the new state is reachable, the client MUST replace them with the new state. 
 	\item The user MUST be presented with the latest state and information of the Matrix server immediately after finishing the login procedure, including but not limited to: 
 	\begin{itemize}
-		\item Account information (Personal Profile, Avatar, etc.)
-		\item Room Information (Room membership, etc.)
-		\item Chat Information (chat log, etc.)
+		\item Account information (personal profile, avatar)
+		\item Room information (room membership)
+		\item Chat information (chat log)
 		\item Transaction Information
 	\end{itemize}
 \end{enumerate}
@@ -504,13 +504,13 @@ As a user who is in a payment room, I am able to refresh manually to get the lat
 	\item If the latest state is not reachable, an error report SHOULD be given. The client MAY continue display the old state.
 	\item If old state exists on the client and the new state is reachable, the client MUST replace them with the new state. 
 	\item If partial refresh is requested, the client SHOULD only refresh the specified part.
-	\item A control MUST be given to refresh. The client MAY use browser control.
+	\item A control MUST be given to refresh. The client MAY use browser native control like the refresh button.
 	\item The user MUST be presented with the latest state and information of the Matrix server after initiating the refresh, including but not limited to:
 	\begin{itemize}
-		\item Account information (Personal Profile, Avatar, etc.)
-		\item Room Information (Room membership, etc.)
-		\item Chat Information (chat log, etc.)
-		\item Transaction Information
+		\item Account information (personal profile, avatar)
+		\item Room information (room membership)
+		\item Chat information (chat log)
+		\item Transaction information
 	\end{itemize}
 \end{enumerate}
 
@@ -524,10 +524,10 @@ As a logged-in user, I am able to receive the latest messages and transactions p
 	\item The user MUST NOT be able to start this process manually.
 	\item The user MUST be presented with the latest state and information of the Matrix server after the periodical refresh, including but not limited to:
 	\begin{itemize}
-		\item Account information (Personal Profile, Avatar, etc.)
-		\item Room Information (Room membership, etc.)
-		\item Chat Information (chat log, etc.)
-		\item Transaction Information
+		\item Account information (personal profile, avatar)
+		\item Room information (room membership)
+		\item Chat information (chat log)
+		\item Transaction information
 	\end{itemize}
 \end{enumerate}
 % ------------------EP03-------------------------------
@@ -561,7 +561,7 @@ As a logged-in user, I can create my own payment group.
 % ------------------EP04-------------------------------
 \subsubsection{\Gls{ep}: Invite others to Payment Group}
     \paragraph{Description}
-	An administrating user MUST be able to invite other user to the Payment Group.
+	An administrating user MUST be able to invite other user to the payment group.
 	\paragraph{\Glspl{d-e}:}
 	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
 		\task Load User State
@@ -588,7 +588,7 @@ As an user in a payment room, I can invite other users to this room.
 % ------------------EP05-------------------------------
 \subsubsection{\Gls{ep}: Join/Leave Payment Group}
     \paragraph{Description}
-	The user MUST be able to join a Payment Group: (Room) when he/she received an invitation.
+	The user MUST be able to join a payment group when he/she receives an invitation.
 	\paragraph{\Glspl{d-e}:}
 	\begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](6)%
 		\task Load User State
@@ -606,7 +606,7 @@ As an user in a payment room, I can invite other users to this room.
 	\end{tasks}
 
 \paragraph{\Gls{us} 1}
-As a logged-in user, after receiving an invitation, I am able to join a Payment Group.
+As a logged-in user, after receiving an invitation, I am able to join a payment group.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item The user MUST be able to see a control when other users invite him/her.
