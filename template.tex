@@ -1022,7 +1022,7 @@ As an user who is part of a transaction, I can change the transaction amount and
 	\item The transaction MUST be in state "Approved" or "Defined" before modification.
 	\item If a user is not part of the transaction, he/she MUST NOT be able to make modifications.
 	\item If modifications are performed the transaction state MUST be set to "Defined" after modification
-	\item If the transaction was NOT in state "Approved" or "Defined", the user MUST NOT be able to make changes, especially in the Frozen state.
+	\item If the transaction was NOT in state "Approved" or "Defined", the user MUST NOT be able to make changes, especially in the frozen state.
 	\item If the modification is rejected, then the transaction MUST be reset to its original state and information before modification.
 	\item If the modification is approved, then the new transaction MUST take effect and the old transaction MUST NOT take effect, that is, all other parts of the program SHOULD NOT reference the old transaction and MUST use the new transaction. Other parts of the program MAY perform archival operations.
 \end{enumerate}
@@ -1091,8 +1091,8 @@ As an user who participates in a payment group, I can see a graphical overview o
 \begin{enumerate}
 	\item The graphical overview MUST contain all transactions in state "Approved". It MAY contain transactions in state "Frozen". It MUST NOT contain transactions in state "Nonexistent", "Defined" and "Rejected".
 	\item The graphical overview SHOULD contain all transactions in this room. It MAY contain transactions that the current user does not participate.
-	\item The graphical overview SHOULD consists of dots and lines. It MAY match the mathematical graph definition (edges and vertices)
-	\item The graphical overview MUST represent all transaction attributes, excluding the description. It SHOULD NOT display transaction descriptions.
+    \item The graphical overview SHOULD consist of dots and lines. It MAY match the mathematical graph definition (edges and vertices)
+    \item The graphical overview MUST represent all transaction attributes, excluding the description. It SHOULD NOT display transaction descriptions.
 	\item If the transaction is a one-to-many transaction, The graphical overview SHOULD display the split configuration.
 	\item The graphical overview SHOULD be able to display an optimized overview (see Epic "Transaction Optimization").
 	\item If there is no transaction to display, a user interface hint SHOULD be given.
@@ -1107,10 +1107,10 @@ As an user who participates in a payment group, I can ask the program to tell me
 	\item The information SHOULD be obtained from the graphical overview (see User Story above).
 	\item The information given MUST match the definition of "Transaction Settlement".
 	\item The information given MUST contain the participating users and the amount to settle.
-	\item The information given SHOULD be in its optimized form(see Epic "Optimization").
+	\item The information given SHOULD be in its optimized form (see Epic "Optimization").
 	\item If there is no transactions available, a user interface hint SHOULD be given.
 	\item If there is no settlement required, that is, every participating user has 0 balance, then a user interface hint SHOULD be given. 
-	\item If all necessary information for settlement is provided, the user SHOULD be able to directly proceed with the settlement(see Epic "Transaction Settlement"). 	
+	\item If all necessary information for settlement is provided, the user SHOULD be able to directly proceed with the settlement (see Epic "Transaction Settlement"). 	
 \end{enumerate}
 % ------------------EP18-------------------------------
 \subsubsection{\Gls{ep}: Transaction Optimization}
@@ -1135,11 +1135,11 @@ As an user who participates in a payment group, I can ask the program to tell me
 Participating users should only make a minimal amount of transactions to settle their debts.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
-	\item An algorithm MUST be ran on the underlying data structure to optimize.
+    \item An algorithm MUST be ran on the underlying data structure to optimize.
 	\item The algorithm SHOULD run based on the graphical transaction overview (see \gls{ep} "Prepare \& provide settlement information").
 	\item The optimized transaction MUST contain maximum $N-1$ equivalent transactions, where $N$ equals the number of users in the room.
 	\item The optimized result MUST be equivalent to the transaction before optimization (see definition "Transaction Settlement").
-	\item The users MUST only use the optimized transactions for settlement.
+    \item The users MUST only use the optimized transactions for settlement.
 	\item No circular transactions can exist after optimization. 
 \end{enumerate}
 % ------------------EP19-------------------------------
@@ -1161,11 +1161,11 @@ Participating users should only make a minimal amount of transactions to settle 
 	\end{tasks}
 
 \paragraph{\Gls{us} 1}
-As an user who has open transactions with other users, I can manually settle with them.
+As an user who has opened transactions with other users, I can manually settle with them.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
-	\item A settlement transaction SHOULD be an one-to-one transaction(see Definition "Transaction Settlement").
-	\item After settlement the transaction MUST enter "Frozen" state, and thus cannot be modified any more.
+	\item A settlement transaction SHOULD be an one-to-one transaction (see Definition "Transaction Settlement").
+	\item After settlement the transaction MUST enter "Frozen" state, and this cannot be modified any more.
 	\item If an user is not the receiving side, that is, he/she has a positive balance, he/she MUST NOT start settlement. The user interface SHOULD forbid this from happening. 
 	\item If a transaction is settled, all previous open transactions MUST be marked as frozen.
 	\item The settlement transaction MUST be marked as frozen.	
