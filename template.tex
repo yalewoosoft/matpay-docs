@@ -16,6 +16,10 @@ bookmarks=true,%
 \usepackage{enumitem}
 \usepackage{pdfpages}
 \usepackage{tasks}
+\usepackage{listings}
+\usepackage{mathtools}
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
 \makeglossaries
 
 
@@ -221,9 +225,11 @@ In this section, all requirements stated above are described and examined in det
 
 This section is divided into 2 subsections: the first overview section defines all necessary concepts used in the application in order to exclude any possible ambiguities and maintain a common word base between developers. The second section lists all the \glspl{ep} derived from the requirements and decompose them into granular, implementable \glspl{us}.
 
-\subsection{Overview}
+\subsection{Definitions}
 
- The entire application is designed around "Transaction" with its information and states. Therefore, this section is oriented on transactions and its relevant concepts.
+ This section provides all definitions required for this application. It essentially constructs a mathematical model for the concept "Transaction" and derives necessary concepts that the user might encounter during a bill splitting process. 
+ 
+ Note that the user does not necessarily think of these definitions and operates under them. It is under no circumstances that the user can only operate the application when they understood the concepts below. The purpose of these definitions is to provide an overview of the abstract data and behavioural model for developers.
 
 \subsubsection{Transaction}
 A transaction represents a single money flow. A transaction contains 5 attributes:
@@ -267,6 +273,22 @@ is a valid split. This transaction is equivalent to this following series of (on
 	\item $ A \rightarrow R_2, \mbox{ Amount: } w_2 \cdot M $
 	\item ...
 	\item $ A \rightarrow R_n, \mbox{ Amount: } w_n \cdot M $
+\end{itemize}
+To deal with the case that the entire amount of the transaction is not dividable by the split configuration, the following algorithm is given to split the transaction as close to the intended (infinite precision) split ratio as possible. This algorithm is used in the Dinero.js currency calculation library\cite{dinero}, and assumes that the currency is represented in its smallest unit:
+\begin{itemize}
+	\item Divide as usual and sum up the floored divided total: $s_i = \floor{w_i \cdot M}, S = \sum_{i=1}^{n} s_i $
+	\item Calculate the remainder that is not divided in the first step: $r = M - S$
+	\item Split the remainder until all amount has been drained:
+		\begin{lstlisting}[language=c]
+i <- 0;
+while (r > 0) {
+	if (w[i] > 0) {
+		s[i] <- s[i] + 1;
+		r <- r - 1;
+	}
+	i++;
+}
+		\end{lstlisting}
 \end{itemize}
 \subsubsection{Transaction States}
 A transaction has 5 possible states:
@@ -350,8 +372,9 @@ In this section detailed \Glspl{ep} are listed. For each \Gls{ep}, a list of \Gl
 
 Table 1 summarizes all \Glspl{ep} specified in this section. Figure 2 is a diagram of dependencies between \Glspl{ep} and their relations to \Glspl{fr} (see also Glossary items "\Gls{d-e}" and "\Gls{r-fr}").
 
+The definition of "(user) control" in Epics matches the description of "Basic Form Controls" in the Mozilla documentation\cite{uc}.
 \begin{center}
-	\begin{table}[h!]
+	\begin{table}[h]
 		\begin{tabular}{|c|c|c|}
 			\hline
 			Subsection & Epic Name & Number of \Glspl{us} \\
@@ -1180,6 +1203,12 @@ In this document we proposed "MatPay", a decentralized web application based on 
 	
 	\bibitem{spec}
 	Matrix Client-Server API, https://matrix.org/docs/spec/client\_server/r0.6.1
+	
+	\bibitem{uc}
+	Basic Native Form Controls, MDN Web Docs, https://developer.mozilla.org/en-US/docs/Learn/Forms/Basic\_native\_form\_controls
+	
+	\bibitem{dinero}
+	Dinero.js source code, Dinero.js, https://v1.dinerojs.com/dinero.js.html
 	
 \end{thebibliography}
 
