@@ -890,7 +890,7 @@ As an user after inputting relevant information of a transaction, Matrix will st
 As a participating user of a transaction, I can reject it before it takes effect.
 \paragraph{User Acceptance Test}
 \begin{enumerate}
-	\item All participants MUST be notified to approve except the creator (See also Definition "Transaction Approval").
+	\item All participants MUST be notified to approve except the creator (see also definition "Transaction Approval").
 	\item There MUST be an input option for rejection.
 	\item If one or more user reject the transaction, it MUST enter "Rejected" state.
 \end{enumerate}
@@ -899,19 +899,19 @@ As a participating user of a transaction, I can reject it before it takes effect
 As a participating user of a transaction, if someone modifies the transaction, I must approve it before it takes effect.
 \paragraph{User Acceptance Test}
 \begin{enumerate}
-	\item All participants MUST be notified to approve except the modifier (See also Definition "Transaction Approval").
+	\item All participants MUST be notified to approve except the modifier (see also definition "Transaction Approval").
 	\item All participants MUST have an overview over what was changed.
 	\item There MUST be an input option for approval.
 	\item If all users approved the modification, it MUST enter "Approved" state.
 	\item If all users approved the modification, the old transaction before modification MUST enter state "Rejected".
-	\item If someone makes modifications to the transaction, it MUST return to the "Defined" state (See also Definition "Transaction Approval").
+	\item If someone makes modifications to the transaction, it MUST return to the "Defined" state (see also definition "Transaction Approval").
 \end{enumerate}
 
 \paragraph{\Gls{us} 3}
 As a participating user of a transaction, if someone modifies the transaction, I can reject it before it takes effect.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
-	\item All participants MUST be notified to approve except the modifier (See also Definition "Transaction Approval").
+	\item All participants MUST be notified to approve except the modifier (see also definition "Transaction Approval").
 	\item All participants MUST have an overview over what was changed.
 	\item There MUST be an input option for rejection.
 	\item If one or more user reject the transaction, it MUST enter "Rejected" state.
@@ -922,11 +922,11 @@ As a participating user of a transaction, if someone modifies the transaction, I
 As a participating user of a transaction, I must approve it before it takes effect.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
-	\item All participants MUST be notified to approve except the creator (See also Definition "Transaction Approval").
+	\item All participants MUST be notified to approve except the creator (see also definition "Transaction Approval").
 	\item There MUST be an input option for approval.
 	\item All participants MUST approve the transaction for it to be approved.
 	\item If one or more user reject the transaction, it MUST NOT be able to enter "Approved" state any more.
-	\item If someone makes modifications to the transaction, it MUST return to the "Defined" state (See also Definition "Transaction Approval").
+	\item If someone makes modifications to the transaction, it MUST return to the "Defined" state (see also definition "Transaction Approval").
 \end{enumerate}
 % ------------------EP13-------------------------------
 \subsubsection{\Gls{ep}: Recall Transaction History}
@@ -1089,9 +1089,9 @@ A user who has joined at least 1 payment room can check the balance of his accou
 As an user who participates in a payment group, I can see a graphical overview of the current transactions.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
-	\item The graphical overview MUST contain all transactions in state "Approved". It MAY contain transactions in state "Frozen". It MUST NOT contain transactions in state "Not exist", "Defined" and "Rejected".
+	\item The graphical overview MUST contain all transactions in state "Approved". It MAY contain transactions in state "Frozen". It MUST NOT contain transactions in state "Nonexistent", "Defined" and "Rejected".
 	\item The graphical overview SHOULD contain all transactions in this room. It MAY contain transactions that the current user does not participate.
-	\item The graphical overview SHOULD consists of dots and lines. It MAY match the mathematical graph definition (Edges and Vertexes)
+	\item The graphical overview SHOULD consists of dots and lines. It MAY match the mathematical graph definition (edges and vertices)
 	\item The graphical overview MUST represent all transaction attributes, excluding the description. It SHOULD NOT display transaction descriptions.
 	\item If the transaction is a one-to-many transaction, The graphical overview SHOULD display the split configuration.
 	\item The graphical overview SHOULD be able to display an optimized overview (see Epic "Transaction Optimization").
@@ -1136,9 +1136,9 @@ Participating users should only make a minimal amount of transactions to settle 
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item An algorithm MUST be ran on the underlying data structure to optimize.
-	\item The algorithm SHOULD run based on the graphical transaction overview (see Epic "Prepare \& provide settlement information").
-	\item The optimized transaction MUST contain maximum N-1 equivalent transactions, where N equals the number of users in the room.
-	\item The optimized result MUST be equivalent to the transaction before optimization (see Definition "Transaction Settlement").
+	\item The algorithm SHOULD run based on the graphical transaction overview (see \gls{ep} "Prepare \& provide settlement information").
+	\item The optimized transaction MUST contain maximum $N-1$ equivalent transactions, where $N$ equals the number of users in the room.
+	\item The optimized result MUST be equivalent to the transaction before optimization (see definition "Transaction Settlement").
 	\item The users MUST only use the optimized transactions for settlement.
 	\item No circular transactions can exist after optimization. 
 \end{enumerate}
