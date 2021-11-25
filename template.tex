@@ -830,7 +830,7 @@ As an user in a payment room, after inputting basic transaction information for 
 	\item The user MUST be able to match every user on the "To" side with a split percentage.
 	\item The user MUST be able to input the percentage in an user control.
 	\item The program SHOULD provide default split configurations.
-	\item The Split Configuration MUST be correct before being stored, that is:
+	\item The split configuration MUST be correct before being stored, that is:
 	\begin{enumerate}
 		\item The sum of the percentage of every participant should be 100.
 		\item The length of the split configuration MUST equal to the length of the "To" side of the transaction.
@@ -865,7 +865,7 @@ As an user after inputting relevant information of a transaction, Matrix will st
 	\item The program MUST check that the participants, the amount, the description and the Split Configuration are not empty.
 	\item The program MUST check that the participants are in the room.
 	\item The program MUST check that the amount is positive.
-	\item The program MUST check that the Split Configuration is correct.
+	\item The program MUST check that the split configuration is correct.
 	\item The program MUST add a timestamp to the transaction and set it to now.
 	\item The verified transaction MUST be uploaded to Matrix.
 \end{enumerate}
@@ -934,7 +934,7 @@ As a participating user of a transaction, I must approve it before it takes effe
   A user MUST be able to recall all transaction history.
   \paragraph{\Glspl{d-e}:}
   \begin{tasks}[style=itemize, column-sep=-35mm, label-align=left, label-offset={0mm}, label-width={3mm}, item-indent={5mm}](2)%
-	\task Store transaction information
+	\task Store Transaction Information
 	\task Transaction Approval
   \end{tasks}
   \paragraph{\Glspl{r-fr}:}
@@ -957,7 +957,7 @@ As an user that participates in a payment group, I can see my transaction histor
 	\item If the transaction is a one-to-many transaction, the user MUST see the original (regrouped) form.
 	\item If the transaction is a one-to-many transaction, the user MUST see split configuration.
 	\item If there is no transaction to display, an empty history MUST be given. An user interface hint MAY be given.
-	\item The showed transaction MUST only contain the newest state, that is, all old transactions before modification MUST be discarded (see also \Gls{ep} "Change transaction before settlement").
+	\item The showed transaction MUST only contain the newest state, that is, all old transactions before modification MUST be discarded (see also \Gls{ep} "Modify Transaction before Settlement").
 \end{enumerate}
 
 % ------------------EP14-------------------------------
@@ -984,14 +984,14 @@ As a user who participates in a group, I can read chat messages and transactions
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item If an error specified in Matrix Specification occurred, an error report MUST be given.
-	\item The displayed transaction MUST contain the newest state. It MAY still display all transactions before modification for chat message archiving (see also Epic "Change transaction before settlement").
+	\item The displayed transaction MUST contain the newest state. It MAY still display all transactions before modification for chat message archiving (see also \gls{ep} Modify Transaction before Settlement").
 	\item The user MUST be able to see all transactions in which he/she participates in. The user MAY see other irrelevant transactions in the same room.
 	\item The information of the displayed transaction MUST be summarized in a text message.
 	\item The message containing the transaction SHOULD satisfy the standard Matrix chat message specification. It SHOULD be distinguished from normal chat messages.
 	\item The displayed transaction MAY contain all 5 attributes of a transaction.
 	\item If the transaction is a one-to-many transaction, the other users MUST see the original (regrouped) form.
 	\item If the transaction is a one-to-many transaction, the other user MUST see split configuration.
-	\item The chat messages MUST be displayed in the chat log (see also Epic "Get Chat Log for Every Room").
+	\item The chat messages MUST be displayed in the chat log (see also \gls{ep} "Get Chat Log for Every Room").
 \end{enumerate}
 % ------------------EP15-------------------------------
 \subsubsection{\Gls{ep}: Modify Transaction Before Settlement}
