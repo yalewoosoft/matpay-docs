@@ -96,6 +96,7 @@ The document is structured in 3 sections. Section 1 generally describes the moti
 In this section all mandatory and desired user requirements are enumerated. 
 
 Requirements are distinguished by their relative importance: section 2.1 lists requirements that must exist in order to deliver a Minimum Viable Product (MVP); section 2.2 lists optional requirements that further improve existing features; section 2.3 excludes specific functionalities that are not suitable for this application. 
+
 Requirements are separated into \glspl{fr} and \glspl{nfr}.
 All keywords capitalized to signal requirement levels in this section and further sections are conform to RFC 2119\cite{rfc2119}.
 \subsection{Must Criteria}
@@ -158,7 +159,7 @@ In this section optional requirements are listed. Developers can choose function
 \begin{itemize}
 	\item[FR09] Transaction Approval
 		\begin{sloppypar}
-			Users participating a transaction MUST have the ability to review and approve it before it actually takes effect.
+			Users participating in a transaction MUST have the ability to review and approve it before it actually takes effect.
 		\end{sloppypar}
 	\item[FR10] Check Account Balance of any Moment
 		\begin{sloppypar}
@@ -199,7 +200,7 @@ In this section functionalities that must be excluded are listed. Implementing t
 	\item The application SHOULD NOT support chat message editing.
 	\item The application SHOULD NOT support adding or removing participating users from transactions.
 	\item The application MUST NOT support removing transaction information.
-	\item The application SHOULD NOT implement features after Section 13.3(including Section 13.3 itself, including Section 14 and later) of the Matrix Client-Server Specification\cite{spec}.
+	\item The application SHOULD NOT implement features after Section 13.3 (including Section 13.3 itself, including Section 14 and later) of the Matrix Client-Server Specification\cite{spec}.
 \end{itemize}
 \subsubsection{\Glspl{nfr}}
 \begin{itemize}
