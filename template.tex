@@ -26,12 +26,12 @@ bookmarks=true,%
 \newglossaryentry{payment}
 {
 	name=Payment,
-	description={Payment is the process of transferring money in realization of a specific purpose, like purchasing, renting, etc.}
+	description={Payment is the process of transferring money in realization of a specific purpose, like purchasing, renting, etc}
 }
 
 \newglossaryentry{fr}{
 	name={Functional Requirement},
-	description={Functional Requirements are the features and functionalities that the users want to have in this application. They are independent of the design, architechture, technical stack and implementation of the application. They SHOULD also be independent from each other.  Functional Requirements SHOULD be described in natural language without using technical nouns.   Typical phrases that indicate a functional requirement: "I want to do...", "As a user I SHOULD be able to...", "This app CAN...".  }}
+	description={Functional Requirements are the features and functionalities that the users want to have in this application. They are independent of the design, architechture, technical stack and implementation of the application. They SHOULD also be independent from each other.  Functional Requirements SHOULD be described in natural language without using technical nouns.   Typical phrases that indicate a functional requirement: "I want to do...", "As a user I SHOULD be able to...", "This app can..."  }}
 
 \newglossaryentry{ep}{
 	name={Epic},
@@ -41,13 +41,13 @@ bookmarks=true,%
 \newglossaryentry{us}{
 	name={User Story},
 	plural={User Stories},
-	description={A User Story describes the requirements and assertions about an epic in detail. It is always phrased as "As <agent> , I CAN <action>, then <result>.". 
-		A User Story also contains detailed functional requirements(general meaning)  and Assertions(User Acceptance Tests) on user behaviour and system behaviour. }}
+	description={A User Story describes the requirements and assertions about an epic in detail. It is always phrased as "As <agent> , I can <action>, then <result>.". 
+		A User Story also contains detailed functional requirements(general meaning)  and Assertions(User Acceptance Tests) on user behaviour and system behaviour }}
 
 \newglossaryentry{r-fr}{
 	name={Related Functional Requirement},
 	description={An Epic "realizes" one or more Functional Requirements, and one Functional Requirement "points out" one or more Epics.  
-		Let A be a Functional Requirement and B be an Epic. "A relates to B" means that B provides the necessary features for users to "enjoy"/use A. That is, if B is NOT implemented, then the user cannot get A under any circumstances. Alternatively saying, an user accesses A through written code on B. }}
+		Let A be a Functional Requirement and B be an Epic. "A relates to B" means that B provides the necessary features for users to "enjoy"/use A. That is, if B is NOT implemented, then the user cannot get A under any circumstances. Alternatively saying, an user accesses A through written code on B }}
 
 \newglossaryentry{d-e}{
 	name={Dependency on Other Epic},
@@ -55,7 +55,7 @@ bookmarks=true,%
 		Let E1, E2 be two Epics. 
 		"E1 depends on E2" means that E1 cannot be implemented without using the features/funtionalities of E2. Alternatively, E1 MUST call parts of the code in E2 to implement its functions.  
 		This dependency is transitive.   
-		Note that this notation only specifies functional dependencies. That is, it does not cover user workflow or the sequence of user operation.}}
+		Note that this notation only specifies functional dependencies. That is, it does not cover user workflow or the sequence of user operation}}
 
 \newglossaryentry{nfr}{
 	name={Non-Functional Requirement},
@@ -552,8 +552,8 @@ As a logged-in user, I am able to receive the latest messages and transactions p
 As a logged-in user, I can create my own payment group. 
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
-	\item The user SHOULD be able to see the list of other members to choose from.
-	\item The user MUST be able to give a name to the room by an input option.
+	\item The user MAY be able to see the list of other members to choose from.
+	\item The user MUST be able to give a name to the room by an input.
 	\item The user MUST be able to add other users to the group by an user control and he/she MUST input the user id of the member that he/she want to add to the group. 
 	\item If the room is created, the room MUST be set to "private", that is, other users can only join by invitation.
 	\item If the user enters invalid input or the room cannot be created, an error report MUST be given.
@@ -611,8 +611,9 @@ As a logged-in user, after receiving an invitation, I am able to join a payment 
 \begin{enumerate}
 	\item The user MUST be able to see a control when other users invite him/her.
 	\item The user MUST be able to accept the invitation by clicking on a control.
-	\item The balance MUST NOT contain transactions not involving the user logged in. 
-	\item If there is no transaction to calculate, then the balance MUST be given as 0.
+	\item If the user accepts an invitation for a room, he/she MUST then be able to perform transaction actions.
+	\item If the user once left the room and then rejoins, transactions SHOULD behave as if he/she never left the room, possibly except early leave settlement (see also definition "Early Leave Settlement").
+	
 \end{enumerate}
 
 \paragraph{\Gls{us} 2}
@@ -680,7 +681,7 @@ As an administrator of the room, I can ban members out of payment group.
 	\item The user MUST perform a confirmation through a control before actual banning.
 	\item The user being banned SHOULD be able to receive a notification. 
 	\item If the user lacks sufficient permission, an error report MUST be given. The user interface MAY forbid such action in the first place.
-	\item The banned user MUST NOT rejoin the group later(see also \Gls{ep} "Invite others to Payment Group", "Join/Leave Payment Group").
+	\item The banned user MUST NOT rejoin the group later (see also \Gls{ep} "Invite others to Payment Group", "Join/Leave Payment Group"), unless he/she is unbanned in the future.
 	\item If the user participates in an open transaction that is not yet settled and he/she is being banned, the early leave settlement must be executed (see also \Gls{ep} "Join/Leave Payment Group").
 \end{enumerate}
 % ------------------EP07-------------------------------
@@ -707,7 +708,7 @@ As an user who participates in a room, I can see a full chat history of all conv
 \begin{enumerate}
 	\item The user MUST see all sent chat messages for all his rooms.
 	\item The storage and display of chat messages MUST conform with Matrix standard chat specification.
-	\item The chat messages MUST be updated and synchronized periodically with the server (See also Epic "Load User State").	
+	\item The chat messages MUST be updated and synchronized periodically with the server (see also Epic "Load User State").	
 	\item If the user is not in a group he/she MUST NOT be able to read chat messages from that group.
 	\item The client MUST be synchronized properly so that all sent messages are displayed and in the right order.
 	\item If an user leaves a room or gets banned he SHOULD no longer see the messages after leaving. He/She MAY read messages that exist before leaving. 
@@ -760,7 +761,7 @@ As a user who joined a payment group, I can send normal chat messages to the gro
 	\end{tasks}
 
 \paragraph{\Gls{us} 1}
-As an user in a payment room, I am able to input relevant transaction information of a one-to-one transaction in any payment group I joined.
+As an user in a payment room, I am able to input relevant transaction information of a one-to-one transaction.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item The user MUST be able to input transaction information in an input at a payment group.
@@ -779,7 +780,7 @@ As an user in a payment room, I am able to input relevant transaction informatio
 \end{enumerate}
 
 \paragraph{\Gls{us} 2}
-As an user in a payment room, I am able to input relevant transaction information of a one-to-many transaction in any payment group I joined.
+As an user in a payment room, I am able to input relevant transaction information of a one-to-many transaction.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item The user MUST be able to input transaction information in an input at a payment group.
@@ -787,7 +788,7 @@ As an user in a payment room, I am able to input relevant transaction informatio
 	\item The user MUST be able to input all attributes of a transaction, namely:
 	\begin{itemize}
 		\item From (exactly one user)
-		\item To (at least 2 users
+		\item To (at least 2 users)
 		\item Amount
 		\item Description
 	\end{itemize}
@@ -824,7 +825,7 @@ As an user in a payment room, while entering information on a transaction, I am 
 		\task None
 	\end{tasks}
 \paragraph{\Gls{us} 1}
-As an user in a payment room, after inputting basic transaction information for a one-to-many transaction, I am able to set a split configuration of a transaction.
+As an user in a payment room, after inputting basic transaction information for a one-to-many transaction, I am able to set a split configuration of this transaction.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item The user MUST be able to match every user on the "To" side with a split percentage.
@@ -859,7 +860,7 @@ As an user in a payment room, after inputting basic transaction information for 
   	\end{tasks}
 
 \paragraph{\Gls{us} 1}
-As an user after inputting relevant information of a transaction, Matrix will store them.
+As an user, after inputting relevant information of a transaction, Matrix will store them.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item The program MUST check that the participants, the amount, the description and the Split Configuration are not empty.
@@ -952,10 +953,10 @@ As a participating user of a transaction, I must approve it before it takes effe
 As an user that participates in a payment group, I can see my transaction history until now.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
-	\item The user MUST be able to see all transactions which he/she participates in.
+	\item The user MUST be able to see all transactions in which he/she participates.
 	\item The displayed transaction MUST contain all 5 attributes of a transaction.
 	\item If the transaction is a one-to-many transaction, the user MUST see the original (regrouped) form.
-	\item If the transaction is a one-to-many transaction, the user MUST see split configuration.
+	\item If the transaction is a one-to-many transaction, the user MUST see the split configuration.
 	\item If there is no transaction to display, an empty history MUST be given. An user interface hint MAY be given.
 	\item The showed transaction MUST only contain the newest state, that is, all old transactions before modification MUST be discarded (see also \Gls{ep} "Modify Transaction before Settlement").
 \end{enumerate}
@@ -984,8 +985,8 @@ As a user who participates in a group, I can read chat messages and transactions
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item If an error specified in Matrix Specification occurred, an error report MUST be given.
-	\item The displayed transaction MUST contain the newest state. It MAY still display all transactions before modification for chat message archiving (see also \gls{ep} Modify Transaction before Settlement").
-	\item The user MUST be able to see all transactions in which he/she participates in. The user MAY see other irrelevant transactions in the same room.
+	\item The displayed transaction MUST contain the newest state. It MAY still display all transactions before modification for chat message archiving (see also \gls{ep} "Modify Transaction before Settlement").
+	\item The user MUST be able to see all transactions in which he/she participates. The user MAY see other irrelevant transactions in the same room.
 	\item The information of the displayed transaction MUST be summarized in a text message.
 	\item The message containing the transaction SHOULD satisfy the standard Matrix chat message specification. It SHOULD be distinguished from normal chat messages.
 	\item The displayed transaction MAY contain all 5 attributes of a transaction.
@@ -1161,7 +1162,7 @@ Participating users should only make a minimal amount of transactions to settle 
 	\end{tasks}
 
 \paragraph{\Gls{us} 1}
-As an user who has opened transactions with other users, I can manually settle with them.
+As an user who has open transactions with other users, I can manually settle with them.
 \paragraph{User Acceptance Tests}
 \begin{enumerate}
 	\item A settlement transaction SHOULD be an one-to-one transaction (see definition "Transaction Settlement").
