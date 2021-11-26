@@ -1,0 +1,95 @@
+% !TeX document-id = {aabdd72d-edbe-471e-a39a-63625521df65}
+% !TeX spellcheck = en_GB
+% !TeX TXS-program:compile = txs:///pdflatex/[--shell-escape]
+\documentclass[parskip=full,english]{scrartcl}
+\usepackage[utf8]{inputenc} % use utf8 file encoding for TeX sources
+\usepackage[T1]{fontenc}    % avoid garbled Unicode text in pdf
+\usepackage[english]{babel}  
+\usepackage{hyperref}       % detailed hyperlink/pdf configuration
+\hypersetup{                % ‘texdoc hyperref‘ for options
+pdftitle={},%
+bookmarks=true,%
+}
+\usepackage{graphicx}       % provides commands for including figures
+\usepackage{csquotes}       % provides \enquote{} macro for "quotes"
+\usepackage[nonumberlist]{glossaries}     % provides glossary commands
+\usepackage{enumitem}
+\usepackage{pdfpages}
+\usepackage{tasks}
+\usepackage{listings}
+\usepackage{mathtools}
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+\makeglossaries
+
+
+\title{MatPay: System Architecture \& Design}
+\author{André Ackermann, Xuyang Hou, Zhi Wang, Yanxiu Wuwang}
+
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+
+
+
+\section{System Architecture}
+
+\subsection{Architecture Description}
+In this section all mandatory requirements are listed. The program is considered as incomplete if one of the following requirements is not fulfilled.
+
+\subsection{UML Class Diagram}
+
+
+
+
+\section{Data Model}
+.
+
+\subsection{ER Model}
+
+ 
+\subsection{Data Storage}
+
+\subsection{Matrix Events}
+
+
+\section{Application Control \& Data Flow}
+
+\section{Optimization}
+
+\section{Time Estimation}
+
+\begin{thebibliography}{9}
+	
+	
+	
+	\bibitem{matrix}
+	Matrix, https://matrix.org/
+	
+	\bibitem{element}
+	Element, https://element.io/
+	
+	\bibitem{synapse}
+	Synapse: Matrix homeserver written in Python 3/Twisted, https://github.com/matrix-org/synapse
+	
+	\bibitem{rfc2119}
+	Key words for use in RFCs to Indicate Requirement Levels, https://datatracker.ietf.org/doc/html/rfc2119
+	
+	\bibitem{spec}
+	Matrix Client-Server API, https://matrix.org/docs/spec/client\_server/r0.6.1
+	
+	\bibitem{dinero}
+	Dinero.js source code, Dinero.js, https://v1.dinerojs.com/dinero.js.html
+	
+\end{thebibliography}
+
+
+\printglossary
+
+
+\end{document}

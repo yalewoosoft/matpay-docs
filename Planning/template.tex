@@ -26,7 +26,7 @@ bookmarks=true,%
 \newglossaryentry{payment}
 {
 	name=Payment,
-	description={Payment is the process of transferring money in realization of a specific purpose, like purchasing, renting, etc}
+	description={Payment is the process of transferring money in realization of a specific purpose, like purchasing or renting}
 }
 
 \newglossaryentry{fr}{
@@ -50,7 +50,7 @@ bookmarks=true,%
 		Let A be a Functional Requirement and B be an Epic. "A relates to B" means that B provides the necessary features for users to "enjoy"/use A. That is, if B is NOT implemented, then the user cannot get A under any circumstances. Alternatively saying, an user accesses A through written code on B }}
 
 \newglossaryentry{d-e}{
-	name={Dependency on Other Epic},
+	name={Dependency on other Epic},
 	description={An Epic "depends" on zero, one or more other Epics.  
 		Let E1, E2 be two Epics. 
 		"E1 depends on E2" means that E1 cannot be implemented without using the features/funtionalities of E2. Alternatively, E1 MUST call parts of the code in E2 to implement its functions.  
@@ -339,7 +339,7 @@ When the user leaves the room, all other users MUST be notified. Then, a settlem
 
 If the user leaves the room through other mechanisms, the application MUST detect this leaving and perform Early Leave Settlement as if the user left through this application. 
 
-The application MAY block the user from leaving when not all transactions are settled. The application MAY use user interface hints to prevent early leave.
+The application MAY block the user from leaving when not all transactions are settled. The application MAY use user interface hints to prevent early leave form happening, that is, if user $C$ tries to leave the room while there exists non-settled transactions between $C$ and $B$, then the application MAY prompt that $C$ currently cannot leave the room now and guide $C$ settle with $B$. 
 
 \subsubsection{Balance}
 The balance is the "execution result" of all approved and frozen transactions until a certain moment for a user. For every  (approved or frozen) transaction $A \rightarrow B, \mbox{ Amount } X$, a $+X$ MUST be recorded on $A$'s balance and a $-X$ MUST be recorded on $B$'s balance. Therefore, a positive number means "owing" and a negative number means "requesting" in general. 
@@ -400,7 +400,7 @@ The definition of "(user) control" in Epics matches the description of "Basic Fo
 			\hline
 			3.2.14 & Display Transaction in Chat & 1 \\
 			\hline
-			3.2.15 & Modify Transaction Before Settlement & 2 \\
+			3.2.15 & Modify Transaction Before Settlement & 1 \\
 			\hline
 			3.2.16 & Calculate Balance from History & 1 \\
 			\hline
@@ -1028,15 +1028,6 @@ As an user who is part of a transaction, I can change the transaction amount and
 	\item If the modification is approved, then the new transaction MUST take effect and the old transaction MUST NOT take effect, that is, all other parts of the program SHOULD NOT reference the old transaction and MUST use the new transaction. Other parts of the program MAY perform archival operations.
 \end{enumerate}
 
-\paragraph{\Gls{us} 2}
-As an user who is part of a transaction that was modified, I can approve the modification or reject them.
-\paragraph{User Acceptance Tests}
-\begin{enumerate}
-	\item The user MUST be informed about the modification itself and the transaction content before and after the modification.
-	\item The user MUST have an user control to approve or reject.
-	\item A non-participating user MUST NOT be notified to accept or reject.
-	\item The modifying user MUST NOT be notified to accept or reject.
-\end{enumerate}
 % ------------------EP16-------------------------------
 \subsubsection{\Gls{ep}: Calculate Balance from History}
   \paragraph{Description}
