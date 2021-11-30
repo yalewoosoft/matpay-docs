@@ -35,22 +35,57 @@ bookmarks=true,%
 
 \section{Introduction}
 
+This document defines the system architecture and design decisions of the MatPay application. The purpose of this document is to define system components with necessary level of details, so that the application can be developed solely by implementing each component defined here. The document is structured as follows:
 
+The document consists of 6 sections. Section 1 describes the purpose and overview of the document. Section 2 describes the general system architecture of the application and provides abstract relationships between classes and components that are to be implemented. Section 3 describes how data are modelled, stored and transferred between the client (the application itself) and the Matrix server. Section 4 describes the control flow, providing an overview of the business logic and operations. Section 5 defines necessary algorithms that are required to perform optimizations. Section 6 performs a time schedule estimation of the development phase and drafts a development plan. 
 
 \section{System Architecture}
+This sections defines the application architecture from a macroscopic view. It describes the fundamental structure of the application and how agents (clients and servers) interact with each other.
 
+This section is divided into 2 subsections. The first subsection describes the high-level abstraction of the system in natural language. The second subsection uses UML Class Diagrams (defined in \cite{uml}) to further specify the exact behaviour and properties of each system component.
 \subsection{Architecture Description}
-In this section all mandatory requirements are listed. The program is considered as incomplete if one of the following requirements is not fulfilled.
 
+\paragraph{Overview} 
+On the client side, MatPay is a web application that runs inside a browser. It does not use any operating system specific GUI libraries, does not use a specific client (other than a standard-conforming browser), nor does it use a desktop web wrapper like Electron.
+
+MatPay is designed as a Single-Page JavaScript Application (SPA) and uses a strict browser-server (B/S) architecture that separates the frontend logic and the backend logic. The browser fetches all resources from a web server, and then the application fetches data on its own from the backend. No server-side rendering is performed. 
+\begin{figure}[h]
+	\includegraphics[scale=0.5]{arch.png}
+	\centering
+	\caption{System Architecture}
+\end{figure}
+The backend of MatPay is Matrix, a federated network that was originally designed to transmit chat messages. As a result, no additional backend development is needed, since Matrix has the ability do store customized event data and provides an API for loading them. 
+
+Figure 1 is an overview of the 3 architectural endpoints of the system. 
+
+\paragraph{Frontend/Client}
+The frontend part in the browser is the core of MatPay, and it is the sole part to be developed in this project. In this document, the frontend part is also referred as the "client".
+
+The client is a Vue.js single-page application. It uses Vue Components to structure UI elements and pass data between application structures. Specifically, it uses Vue Options API to program components, uses Vue Router to achieve simple navigation and Vuex to maintain client state. 
+
+For better maintainability and readability, the application itself is coded in TypeScript, with support for JavaScript ES6+ syntax. Source files are compiled to JavaScript and, if necessary, transpiled to older versions of JavaScript using Babel, before they are transmitted to the client browser. 
+
+Bootstrap 5 is used as the CSS framework as it provides out-of-the-box user controls and layout assistants. Jest with Vue Test Utils is used as the unit test framework. 
+
+\paragraph{Backend}
+The Matrix network acts as the backend of MatPay. 
+
+Since Matrix is a federated decentralized network, it is the user that specifies which homeserver he/she would like to communicate with. The client communicates with every homeserver using the same standard Matrix Client-Server API. 
+
+To fetch user and transaction information from Matrix, the client sends AJAX requests to the specified homeserver and then processes the response. AJAX requests are performed by the Axios HTTP library. Data are exchanges using the JSON format. 
+
+All transaction data are stored on Matrix using events (see below). The client does not persist any data except necessary credential caches.
+
+\paragraph{Web Server}
+All HTML, CSS, JavaScript files and application assets are served on a standalone web server using the nginx. The user starts the application by making a request to the web server and the browser downloads all necessary resources. After this step, the client no longer communicates with the web server.
 \subsection{UML Class Diagram}
 
 
 
-
 \section{Data Model}
-.
 
-\subsection{ER Model}
+\subsection{Entities}
+
 
  
 \subsection{Data Storage}
@@ -66,27 +101,12 @@ In this section all mandatory requirements are listed. The program is considered
 
 \begin{thebibliography}{9}
 	
+	\bibitem{uml}
+	OMG Unified Modeling Language, Object Management Group, https://www.omg.org/spec/UML/2.5/PDF
 	
-	
-	\bibitem{matrix}
-	Matrix, https://matrix.org/
-	
-	\bibitem{element}
-	Element, https://element.io/
-	
-	\bibitem{synapse}
-	Synapse: Matrix homeserver written in Python 3/Twisted, https://github.com/matrix-org/synapse
-	
-	\bibitem{rfc2119}
-	Key words for use in RFCs to Indicate Requirement Levels, https://datatracker.ietf.org/doc/html/rfc2119
-	
-	\bibitem{spec}
-	Matrix Client-Server API, https://matrix.org/docs/spec/client\_server/r0.6.1
-	
-	\bibitem{dinero}
-	Dinero.js source code, Dinero.js, https://v1.dinerojs.com/dinero.js.html
 	
 \end{thebibliography}
+
 
 
 \printglossary
