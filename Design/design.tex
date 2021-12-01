@@ -84,11 +84,127 @@ All HTML, CSS, JavaScript files and application assets are served on a standalon
 
 \section{Data Model}
 
-\subsection{Entities}
+This section describes the data model, that is, all entities required for this application and relationships between them. 
+The first subsection describes the model using the classic entity-relationship (ER) diagram. The second subsection gives an overview on how entities are stored and processed on the client side. The third section describes how entities are actually persisted through Matrix events on the Matrix network.
 
+\subsection{Entities and Relationships}
+This section defines the entity-relationship data model. All MatPay functionalities are implemented within a Matrix room (that is, MatPay behaves as a standard Matrix client on room-independent features), therefore all following definitions assume that the user already joined a room.
 
- 
-\subsection{Data Storage}
+Since no database storage is possible, this ER model cannot be directly transformed into an SQL relationship model. Entities given in this section are persisted on Matrix through custom state and message events (see subsection 3.3) and the event types does not necessarily match the ER entity types. Therefore, the ER model serves solely as an abstract description and implementation reference and does not in any sense represents the actual attributes and states defined on the backend storage.
+
+Figure \ref{fig:er} is an ER diagram that visualizes all 3 entities. All cardinalities are given in Crow's foot notation\cite{card}. This notation is equivalent (one-to-one correspondence, bijective) to the ISO/IEC 19763\cite{iso} (min, max) notation.
+
+\begin{figure}[h]
+	\includegraphics[scale=0.5]{er.png}
+	\centering
+	\caption{Entity-Relationship Diagram}
+	\label{fig:er}
+\end{figure}
+
+\paragraph{Entity: User}
+Users are actual agents that operates MatPay. In MatPay, users are identified by the fully-qualified Matrix user ID (see section 4.4.6.1 of \cite{spec}). Users authenticate against Matrix using username-password authentication (section 4.4.4.1 of \cite{spec})  to prove their control over the account. Users also have a display name to be shown in a room. 
+
+Table \ref{table:er_user} is a list of all attributes. Relationships are defined on entity "Grouped Transaction" and "Simple Transaction". 
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|c|c|}
+			\hline
+			Attribute & Type & Key & Description \\
+			\hline
+			user\_id & string & Primary Key & Fully-qualified Matrix ID \\
+			\hline
+			display\_name & string & & Name shown in room \\
+			\hline
+		\end{tabular}
+		\caption{Entity Attributes: User}
+		\label{table:er_user}
+	\end{table}
+\end{center}
+
+\paragraph{Entity: Grouped Transaction}
+A grouped transaction is a transaction that can be inputted, processed and displayed on the user side, that is, on the user interface. It matches the definition of a transaction before split in the planning document\cite{plan}. 
+
+A grouped transaction has one user as transaction source ("from") and one or more users as transaction target ("to"). One-to-one transactions and one-to-many transactions are not distinguished explicitly; they are identified through the length of the "to" association. 
+
+A grouped transaction has a group ID that acts as the unique identifier within a room. Since a grouped transaction is always split into simple transactions (see entity "Simple Transaction" below), there must be an attribute that allows regrouping of individual simple transactions after split. Same group ID is assigned to simple transactions that are split with the same grouped transaction.
+
+Every grouped transaction also has a description and a state. It does not have an 'amount' attribute since it can be calculated from the amount of all related simple transactions. It also does not have an explicit split configuration (see Definition "Split Configuration" in \cite{spec}) since it can be calculated by summing all amounts of simple transactions and dividing each one against the sum. 
+
+Table \ref{table:er_grouped_tx_attr} is a list of all attributes. Table \ref{table:er_grouped_tx_rel} is a list of all relationships with other entities. The "splits" relationship is defined on the entity "Simple Transaction".
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|c|c|}
+			\hline
+			Attribute & Type & Key & Description \\
+			\hline
+			group\_id & integer & Primary Key & Unique within a room \\
+			\hline
+			description & string & & Set by user \\
+			\hline
+			state & string & & See "Transaction States" in \cite{spec} \\
+			\hline
+		\end{tabular}
+		\caption{Entity Attributes: Grouped Transaction}
+		\label{table:er_grouped_tx_attr}
+	\end{table}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|c|c|}
+			\hline
+			Relationship & Entity & Cardinality & Description \\
+			\hline
+			from & User & one-to-one & Transaction source \\
+			\hline
+			to & User & one-to-many & Transaction target \\
+			\hline
+		\end{tabular}
+		\caption{Entity Relationships: Grouped Transaction}
+		\label{table:er_grouped_tx_rel}
+	\end{table}
+\end{center}
+
+\paragraph{Entity: Simple Transaction}
+A simple transaction represents a transaction after split. It is the "transaction data type" that the application actually processes and persists and should not be displayed to the user.
+
+A grouped transaction is split into simple transactions according to the split algorithm given in \cite{plan}. As a result, it contains only one user as transaction source ("from") and one user as transaction target ("to"). Note that a one-to-one grouped transaction is also "split" into exactly one simple transaction, keeping its original source and (single-user) target unchanged.
+
+Through the relationship "splits", all simple transactions also store the attribute "group ID". The group ID of every simple transaction is the same as the group ID of its originating grouped transaction (a foreign key). This allows the application to distinguish simple transactions from different grouped transactions and be able to reconstruct the original form at any time, since what the users would see is always the original grouped form. In addition, every simple transaction has a unique ID to identify itself. 
+
+The amount of a simple transaction equals to the amount after running the split algorithm on the originating grouped transaction against a given split configuration.
+
+Table \ref{table:er_simple_tx_attr} is a list of all attributes. Table \ref{table:er_simple_tx_rel} is a list of all relationships with other entities.
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|c|c|}
+			\hline
+			Attribute & Type & Key & Description \\
+			\hline
+			tx\_id & string & Primary Key & Globally unique \\
+			\hline
+			amount & integer & & Set by split algorithm \\
+			\hline
+		\end{tabular}
+		\caption{Entity Attributes: Simple Transaction}
+		\label{table:er_simple_tx_attr}
+	\end{table}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|c|c|}
+			\hline
+			Relationship & Entity & Cardinality & Description \\
+			\hline
+			from & User & one-to-one & Transaction source \\
+			\hline
+			to & User & one-to-one & Transaction target \\
+			\hline
+			splits & Grouped Transaction & one-to-many & Transaction before split \\
+			\hline
+		\end{tabular}
+		\caption{Entity Relationships: Simple Transaction}
+		\label{table:er_simple_tx_rel}
+	\end{table}
+\end{center}
+
+\subsection{Client Storage}
+
 
 \subsection{Matrix Events}
 
@@ -103,6 +219,19 @@ All HTML, CSS, JavaScript files and application assets are served on a standalon
 	
 	\bibitem{uml}
 	OMG Unified Modeling Language, Object Management Group, https://www.omg.org/spec/UML/2.5/PDF
+	
+	\bibitem{spec}
+	Matrix Client-Server API (Version 1.1), https://spec.matrix.org/latest/client-server-api/
+	
+	\bibitem{plan}
+	MatPay: Project Planning, https://git.scc.kit.edu/dsn-stud-projects/pse/matrix-micropayments/2021-winter/matpay-docs/-/blob/planning\_final/Planning/template.pdf
+	
+	\bibitem{card}
+	Relationship Syntax, Mermaid.js Entity Relationship Diagrams, https://mermaid-js.github.io/mermaid/\#/entityRelationshipDiagram?id=relationship-syntax
+	
+	\bibitem{iso}
+	ISO/IEC 19763-12:2015(en)
+	Information technology — Metamodel framework for interoperability (MFI) — Part 12: Metamodel for information model registration
 	
 	
 \end{thebibliography}
