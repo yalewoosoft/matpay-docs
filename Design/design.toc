@@ -1,20 +1,20 @@
 \babel@toc {english}{}
 \contentsline {section}{\numberline {1}Introduction}{1}{section.1}%
 \contentsline {section}{\numberline {2}System Architecture}{2}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Architecture Description}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.1}Architecture Overview}{2}{subsection.2.1}%
 \contentsline {paragraph}{\nonumberline Overview}{2}{paragraph*.3}%
-\contentsline {paragraph}{\nonumberline Frontend/Client}{3}{paragraph*.5}%
+\contentsline {paragraph}{\nonumberline Client: Browser \& Frontend}{2}{paragraph*.5}%
 \contentsline {paragraph}{\nonumberline Backend}{3}{paragraph*.7}%
-\contentsline {paragraph}{\nonumberline Web Server}{3}{paragraph*.9}%
-\contentsline {subsection}{\numberline {2.2}UML Class Diagram}{4}{subsection.2.2}%
+\contentsline {paragraph}{\nonumberline Web Server}{4}{paragraph*.9}%
+\contentsline {subsection}{\numberline {2.2}System Components}{4}{subsection.2.2}%
 \contentsline {section}{\numberline {3}Data Model}{4}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Entities and Relationships}{4}{subsection.3.1}%
-\contentsline {paragraph}{\nonumberline Entity: User}{4}{paragraph*.11}%
+\contentsline {paragraph}{\nonumberline Entity: User}{5}{paragraph*.11}%
 \contentsline {paragraph}{\nonumberline Entity: Grouped Transaction}{5}{paragraph*.13}%
 \contentsline {paragraph}{\nonumberline Entity: Simple Transaction}{6}{paragraph*.15}%
-\contentsline {subsection}{\numberline {3.2}Client Storage}{7}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Matrix Events}{7}{subsection.3.3}%
-\contentsline {section}{\numberline {4}Application Control \& Data Flow}{7}{section.4}%
-\contentsline {section}{\numberline {5}Optimization}{7}{section.5}%
-\contentsline {section}{\numberline {6}Time Estimation}{7}{section.6}%
+\contentsline {subsection}{\numberline {3.2}Client Storage}{8}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Matrix Events}{8}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Application Control \& Data Flow}{8}{section.4}%
+\contentsline {section}{\numberline {5}Optimization}{8}{section.5}%
+\contentsline {section}{\numberline {6}Time Estimation}{8}{section.6}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

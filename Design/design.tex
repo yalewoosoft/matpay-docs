@@ -43,7 +43,7 @@ The document consists of 6 sections. Section 1 describes the purpose and overvie
 This sections defines the application architecture from a macroscopic view. It describes the fundamental structure of the application and how agents (clients and servers) interact with each other.
 
 This section is divided into 2 subsections. The first subsection describes the high-level abstraction of the system in natural language. The second subsection uses UML Class Diagrams (defined in \cite{uml}) to further specify the exact behaviour and properties of each system component.
-\subsection{Architecture Description}
+\subsection{Architecture Overview}
 
 \paragraph{Overview} 
 On the client side, MatPay is a web application that runs inside a browser. It does not use any operating system specific GUI libraries, does not use a specific client (other than a standard-conforming browser), nor does it use a desktop web wrapper like Electron.
@@ -58,12 +58,14 @@ The backend of MatPay is Matrix, a federated network that was originally designe
 
 Figure 1 is an overview of the 3 architectural endpoints of the system. 
 
-\paragraph{Frontend/Client}
-The frontend part in the browser is the core of MatPay, and it is the sole part to be developed in this project. In this document, the frontend part is also referred as the "client".
+\paragraph{Client: Browser \& Frontend}
+The frontend part in the browser is the core of MatPay, and it is the sole part to be developed in this project. 
+
+Since the only task of the browser is to fetch the frontend from the web server, the word "client" in this document always refers to the frontend itself (not including the browser), unless otherwise specified.
 
 The client is a Vue.js single-page application. It uses Vue Components to structure UI elements and pass data between application structures. Specifically, it uses Vue Options API to program components, uses Vue Router to achieve simple navigation and Vuex to maintain client state. 
 
-For better maintainability and readability, the application itself is coded in TypeScript, with support for JavaScript ES6+ syntax. Source files are compiled to JavaScript and, if necessary, transpiled to older versions of JavaScript using Babel, before they are transmitted to the client browser. 
+For better maintainability and readability, the client itself is coded in TypeScript, with support for JavaScript ES6+ syntax. Source files are compiled to JavaScript and, if necessary, transpiled to older versions of JavaScript using Babel, before they are transmitted to the client browser. 
 
 Bootstrap 5 is used as the CSS framework as it provides out-of-the-box user controls and layout assistants. Jest with Vue Test Utils is used as the unit test framework. 
 
@@ -77,8 +79,10 @@ To fetch user and transaction information from Matrix, the client sends AJAX req
 All transaction data are stored on Matrix using events (see below). The client does not persist any data except necessary credential caches.
 
 \paragraph{Web Server}
-All HTML, CSS, JavaScript files and application assets are served on a standalone web server using the nginx. The user starts the application by making a request to the web server and the browser downloads all necessary resources. After this step, the client no longer communicates with the web server.
-\subsection{UML Class Diagram}
+All HTML, CSS, JavaScript files and application assets are served on a standalone web server using the nginx. The user starts the application by making a request on the browser to the web server and the browser downloads all necessary resources. After this step, the browser executes frontend code and the client no longer communicates with the web server.
+\subsection{System Components}
+
+This section describes tasks and functionalities of client components and the interactions between them. 
 
 
 
