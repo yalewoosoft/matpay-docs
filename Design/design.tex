@@ -141,7 +141,7 @@ Table \ref{table:er_grouped_tx_attr} is a list of all attributes. Table \ref{tab
 			\hline
 			Attribute & Type & Key & Description \\
 			\hline
-			group\_id & integer & Primary Key & Unique within a room \\
+			group\_id & string & Primary Key & Unique within a room \\
 			\hline
 			description & string & & Set by user \\
 			\hline
@@ -201,6 +201,8 @@ Table \ref{table:er_simple_tx_attr} is a list of all attributes. Table \ref{tabl
 			\hline
 			splits & Grouped Transaction & one-to-many & Transaction before split \\
 			\hline
+			prev & Simple Transaction & one-to-one & Old transaction before modification \\
+			\hline
 		\end{tabular}
 		\caption{Entity Relationships: Simple Transaction}
 		\label{table:er_simple_tx_rel}
@@ -212,8 +214,155 @@ Table \ref{table:er_simple_tx_attr} is a list of all attributes. Table \ref{tabl
 
 \subsection{Matrix Events}
 
+This section defines all Matrix events used in MatPay. Through the following events, the client is able to transmit and persist transaction data on the Matrix network and manipulate them when necessary. 
+
+Since transactions always happen within a room, all events given below are "Room Events" defined in section 7.1.2 of \cite{spec} and have implicit fields \texttt{event\_id}, \texttt{origin\_server\_ts}, \texttt{room\_id}, \texttt{sender} , \texttt{unsigned} and \texttt{prev\_content} (if state event), matching the definitions in the specification. For each event below, the event \texttt{type} and the object fields within \texttt{content} and their meanings are defined. All MatPay custom event types begin with \texttt{com.matpay.} and are conform to Java package naming convention.
+
+State events and message events are explicitly distinguished. For state events, the definition of \texttt{state\_key} and its meaning (if nonempty) are given. 
+
+Some events can only be sent with specific permissions. If this is the case, relevant permission requirements in \texttt{m.room.power\_levels} are described.
+
+\subsubsection{Event: \texttt{com.matpay.create}}
+
+\paragraph{Event Type} Message Event
+
+Creates a simple transaction.
+
+Sending this event signals a creation of a new transaction. Since a grouped transaction is always split into simple transactions (see below), there is no need to create grouped transactions on Matrix, only simple transactions can be created. 
+
+To create a simple transaction, specify the source and target in the \texttt{from} and \texttt{to} field. The \texttt{amount} is calculated by running the split algorithm. 
+
+\paragraph{Content}
+
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|p{11cm}|}
+			\hline
+			Name & Type & Description \\
+			\hline
+			\texttt{from} & \texttt{string} & Fully qualified Matrix ID of the transaction source. \\
+			\hline
+			\texttt{to} & \texttt{string} & Fully qualified Matrix ID of the transaction target. \\
+			\hline
+			\texttt{group\_id} & \texttt{string} & Group ID of the transaction. Transactions that belong to the same grouped transaction have the same group ID.\\
+			\hline
+			\texttt{tx\_id} & \texttt{string} & Globally unique Identifier of the simple transaction.\\
+			\hline
+			\texttt{amount} & \texttt{integer} & The amount of the simple transaction (after split). \\
+			\hline
+		\end{tabular}
+		\caption{Event Content: \texttt{com.matpay.create}}
+		\label{table:event_create}
+	\end{table}
+\end{center}
+
+\subsubsection{Event: \texttt{com.matpay.describe}}
+
+\paragraph{Content}
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|p{11cm}|}
+			\hline
+			Name & Type & Description \\
+			\hline
+			\texttt{group\_id} & \texttt{string} & Group ID of the transaction to append description.\\
+			\hline
+			\texttt{description} & \texttt{string} & Description text\\
+			\hline
+		\end{tabular}
+		\caption{Event Content: \texttt{com.matpay.describe}}
+		\label{table:event_describe}
+	\end{table}
+\end{center}
+
+\subsubsection{Event: \texttt{com.matpay.modify}}
+
+\paragraph{Content}
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|p{11cm}|}
+			\hline
+			Name & Type & Description \\
+			\hline
+			\texttt{tx\_id} & \texttt{string} & Transaction ID of the simple transaction to modify.\\
+			\hline
+			\texttt{amount} & \texttt{integer} & Amount of the new transaction after modification.\\
+			\hline
+		\end{tabular}
+		\caption{Event Content: \texttt{com.matpay.modify}}
+		\label{table:event_modify}
+	\end{table}
+\end{center}
+
+
+\subsubsection{Event: \texttt{com.matpay.approve}}
+\paragraph{Content}
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|p{11cm}|}
+			\hline
+			Name & Type & Description \\
+			\hline
+			\texttt{group\_id} & \texttt{string} & Group ID of the transaction to approve.\\
+			\hline
+		\end{tabular}
+		\caption{Event Content: \texttt{com.matpay.modify}}
+		\label{table:event_approve}
+	\end{table}
+\end{center}
+
+\subsubsection{Event: \texttt{com.matpay.reject}}
+\paragraph{Content}
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|p{11cm}|}
+			\hline
+			Name & Type & Description \\
+			\hline
+			\texttt{group\_id} & \texttt{string} & Group ID of the transaction to reject.\\
+			\hline
+		\end{tabular}
+		\caption{Event Content: \texttt{com.matpay.reject}}
+		\label{table:event_reject}
+	\end{table}
+\end{center}
+
+\subsubsection{Event: \texttt{com.matpay.modifydes}}
+\paragraph{Content}
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|p{11cm}|}
+			\hline
+			Name & Type & Description \\
+			\hline
+			\texttt{group\_id} & \texttt{string} & Group ID of the transaction to modify description.\\
+			\hline
+			\texttt{description} & \texttt{string} & New description text\\
+			\hline
+		\end{tabular}
+		\caption{Event Content: \texttt{com.matpay.modifydes}}
+		\label{table:event_modifydes}
+	\end{table}
+\end{center}
+
+\subsubsection{Event: \texttt{com.matpay.freeze}}
+
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|p{11cm}|}
+			\hline
+			Name & Type & Description \\
+			\hline
+			\texttt{group\_id} & \texttt{string} & Group ID of the transaction to freeze.\\
+			\hline
+		\end{tabular}
+		\caption{Event Content: \texttt{com.matpay.freeze}}
+		\label{table:event_freeze}
+	\end{table}
+\end{center}
 
 \section{Application Control \& Data Flow}
+
 
 \section{Optimization}
 
