@@ -17,9 +17,30 @@ bookmarks=true,%
 \usepackage{pdfpages}
 \usepackage{tasks}
 \usepackage{listings}
+\usepackage{textcomp}
 \usepackage{mathtools}
+\usepackage{xcolor}
+\usepackage{bera}
 \DeclarePairedDelimiter\ceil{\lceil}{\rceil}
 \DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+\colorlet{punct}{red!60!black}
+\definecolor{background}{HTML}{EEEEEE}
+\definecolor{delim}{RGB}{20,105,176}
+\colorlet{numb}{magenta!60!black}
+
+\lstdefinelanguage{json}{
+	basicstyle=\normalfont\ttfamily,
+	numbers=left,
+	numberstyle=\scriptsize,
+	stepnumber=1,
+	numbersep=8pt,
+	showstringspaces=false,
+	breaklines=true,
+	frame=lines,
+	backgroundcolor=\color{background},
+}
+
 \makeglossaries
 
 
@@ -28,6 +49,7 @@ bookmarks=true,%
 
 
 \begin{document}
+\lstset{upquote=true}
 
 \maketitle
 
@@ -173,7 +195,7 @@ A grouped transaction is split into simple transactions according to the split a
 
 Through the relationship "splits", all simple transactions also store the attribute "group ID". The group ID of every simple transaction is the same as the group ID of its originating grouped transaction (a foreign key). This allows the application to distinguish simple transactions from different grouped transactions and be able to reconstruct the original form at any time, since what the users would see is always the original grouped form. In addition, every simple transaction has a unique ID to identify itself. 
 
-The amount of a simple transaction equals to the amount after running the split algorithm on the originating grouped transaction against a given split configuration.
+The amount of a simple transaction equals to the amount after running the split algorithm on the originating grouped transaction against a given split configuration. The integer represents the smallest currency unit, in this case the Euro cent.
 
 Table \ref{table:er_simple_tx_attr} is a list of all attributes. Table \ref{table:er_simple_tx_rel} is a list of all relationships with other entities.
 \begin{center}
@@ -184,7 +206,7 @@ Table \ref{table:er_simple_tx_attr} is a list of all attributes. Table \ref{tabl
 			\hline
 			tx\_id & string & Primary Key & Globally unique \\
 			\hline
-			amount & integer & & Set by split algorithm \\
+			amount & integer & & Set by split algorithm, in Euro cents \\
 			\hline
 		\end{tabular}
 		\caption{Entity Attributes: Simple Transaction}
@@ -209,8 +231,6 @@ Table \ref{table:er_simple_tx_attr} is a list of all attributes. Table \ref{tabl
 	\end{table}
 \end{center}
 
-\subsection{Client Storage}
-
 
 \subsection{Matrix Events}
 
@@ -220,17 +240,20 @@ Since transactions always happen within a room, all events given below are "Room
 
 State events and message events are explicitly distinguished. For state events, the definition of \texttt{state\_key} and its meaning (if nonempty) are given. 
 
-Some events can only be sent with specific permissions. If this is the case, relevant permission requirements in \texttt{m.room.power\_levels} are described.
+Matrix does not (and cannot) validate custom event types, therefore the client cannot enforce the validity of events sent by the server on itself. An event can be syntactically invalid or semantically invalid. Behaviours of the application when receiving invalid events will be described in section 4. For each event below, this section describes necessary conditions for this event to be valid.
 
 \subsubsection{Event: \texttt{com.matpay.create}}
-
 \paragraph{Event Type} Message Event
 
 Creates a simple transaction.
 
-Sending this event signals a creation of a new transaction. Since a grouped transaction is always split into simple transactions (see below), there is no need to create grouped transactions on Matrix, only simple transactions can be created. 
+Sending this event signals a creation of a new transaction. Since a grouped transaction is always split into equivalent simple transactions (see below), this event is sufficient to create both one-to-one and one-to-many transactions.
 
-To create a simple transaction, specify the source and target in the \texttt{from} and \texttt{to} field. The \texttt{amount} is calculated by running the split algorithm. 
+To create a simple transaction, specify the source and target in the \texttt{from} and \texttt{to} field. The sending user must participate in the transaction. The \texttt{amount} is calculated by running the split algorithm on the original grouped transaction.
+
+\texttt{group\_id} and \texttt{tx\_id} are both Universally Unique Identifiers (UUID), Version 4\cite{uuid}. For simple transactions coming from the same grouped transaction, one random \texttt{group\_id} is generated and used by all of them in order to perform reconstruction later. For each individual simple transaction, a random \texttt{tx\_id} is generated. 
+
+A user should be able to create new transactions regardless of other transactions. Therefore, this event should be able to be sent at almost anytime, as long as the syntax is valid. One cannot create transactions with users outside the room. It is also forbidden to create transactions based on frozen transactions (see also "Frozen" state in \cite{plan}) since they are not modifiable.
 
 \paragraph{Content}
 
@@ -248,7 +271,7 @@ To create a simple transaction, specify the source and target in the \texttt{fro
 			\hline
 			\texttt{tx\_id} & \texttt{string} & Globally unique Identifier of the simple transaction.\\
 			\hline
-			\texttt{amount} & \texttt{integer} & The amount of the simple transaction (after split). \\
+			\texttt{amount} & \texttt{integer} & The amount of the simple transaction (after split). In Euro cents.\\
 			\hline
 		\end{tabular}
 		\caption{Event Content: \texttt{com.matpay.create}}
@@ -256,7 +279,63 @@ To create a simple transaction, specify the source and target in the \texttt{fro
 	\end{table}
 \end{center}
 
+\paragraph{Event Validation}
+This event is syntactically valid if and only if:
+\begin{itemize}
+	\item \texttt{from} and \texttt{to} fields are fully qualified Matrix user IDs, and
+	\item \texttt{group\_id} and \texttt{tx\_id} fields are UUIDs, and
+	\item \texttt{tx\_id} is globally unique in the entire application, and
+	\item \texttt{amount} is a non-negative integer.
+\end{itemize}
+This event is semantically invalid if and only if:
+\begin{itemize}
+	\item \texttt{from} and \texttt{to} fields contain users that does not belong to this room;
+	\item \texttt{from} and \texttt{to} fields combined (set union) does not contain the sending user;
+	\item There must not exist a previous \texttt{com.matpay.freeze} event, in which the \texttt{group\_id} field is the same as this event.
+\end{itemize}
+In all other cases, the event is valid and the client must perform relevant operations to create such transaction.
+
+\paragraph{Example}
+In the following example \texttt{<A>}, \texttt{<B>}, \texttt{<C>} represents 3 different Matrix user IDs.
+To create a grouped transaction $A \rightarrow B, C, \mbox{ Amount: } 100$ with split $\{0.5, 0.5\}$, the following events are sent:
+\begin{lstlisting}[language=json, firstnumber=1]
+[
+  {
+    content: {
+  	from: <A>,
+  	to: <B>,
+  	group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+  	tx_id: 'aa10b3ca-1ba5-4f44-92a4-3ea7e0f47c9a',
+  	amount: 50
+    },
+    type: 'com.matpay.create',
+    event_id: ...,
+    origin_server_ts: 60000,
+    room_id: ...,
+    sender: <A>
+  },
+  {
+    content: {
+	    from: <A>,
+	    to: <C>,
+	    group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+	    tx_id: '5aeb3060-92fd-4f94-b2c2-47c59fe330a2',
+	    amount: 50
+    },
+    type: 'com.matpay.create',
+    event_id: ...,
+    origin_server_ts: 62000,
+    room_id: ...,
+    sender: <A>
+  }
+]
+\end{lstlisting}
+
 \subsubsection{Event: \texttt{com.matpay.describe}}
+
+Appends a description to the event. 
+
+The description is part of the original grouped transaction. Therefore, the \texttt{group\_id} is specified alongside the description text (instead of \texttt{tx\_id}). The user interface can provide some keywords or default texts for the \texttt{description} under certain contexts like settlement, but generally all valid UTF-8 texts can be used as a description. 
 
 \paragraph{Content}
 \begin{center}
@@ -361,6 +440,7 @@ To create a simple transaction, specify the source and target in the \texttt{fro
 	\end{table}
 \end{center}
 
+\subsection{Client Storage \& State Maintenance}
 \section{Application Control \& Data Flow}
 
 
@@ -385,6 +465,9 @@ To create a simple transaction, specify the source and target in the \texttt{fro
 	\bibitem{iso}
 	ISO/IEC 19763-12:2015(en)
 	Information technology — Metamodel framework for interoperability (MFI) — Part 12: Metamodel for information model registration
+	
+	\bibitem{uuid}
+	Recommendation ITU-T X.667 | ISO/IEC 9834-8 specifies procedures for the generation of universally unique identifiers (UUIDs) and for their use in the international object identifier tree under the joint UUID arc., https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=11746\&lang=en
 	
 	
 \end{thebibliography}
