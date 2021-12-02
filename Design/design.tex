@@ -242,7 +242,7 @@ State events and message events are explicitly distinguished. For state events, 
 
 Matrix does not (and cannot) validate custom event types, therefore the client cannot enforce the validity of events sent by the server on itself. An event can be syntactically invalid or semantically invalid. Behaviours of the application when receiving invalid events will be described in section 4. For each event below, this section describes necessary conditions for this event to be valid.
 
-\subsubsection{Event: \texttt{com.matpay.create}}
+\subsubsection{Event: \texttt{com.matpay.create}} \label{sec:event_create}
 \paragraph{Event Type} Message Event
 
 Creates a simple transaction.
@@ -291,12 +291,13 @@ This event is semantically invalid if and only if:
 \begin{itemize}
 	\item \texttt{from} and \texttt{to} fields contain users that does not belong to this room;
 	\item \texttt{from} and \texttt{to} fields combined (set union) does not contain the sending user;
-	\item There must not exist a previous \texttt{com.matpay.freeze} event, in which the \texttt{group\_id} field is the same as this event.
+	\item there exists a previous \texttt{com.matpay.freeze} event, in which the \texttt{group\_id} field is the same as this event.
 \end{itemize}
 In all other cases, the event is valid and the client must perform relevant operations to create such transaction.
 
 \paragraph{Example}
 In the following example \texttt{<A>}, \texttt{<B>}, \texttt{<C>} represents 3 different Matrix user IDs.
+
 To create a grouped transaction $A \rightarrow B, C, \mbox{ Amount: } 100$ with split $\{0.5, 0.5\}$, the following events are sent:
 \begin{lstlisting}[language=json, firstnumber=1]
 [
@@ -333,9 +334,13 @@ To create a grouped transaction $A \rightarrow B, C, \mbox{ Amount: } 100$ with 
 
 \subsubsection{Event: \texttt{com.matpay.describe}}
 
-Appends a description to the event. 
+Adds a description to the event. 
 
 The description is part of the original grouped transaction. Therefore, the \texttt{group\_id} is specified alongside the description text (instead of \texttt{tx\_id}). The user interface can provide some keywords or default texts for the \texttt{description} under certain contexts like settlement, but generally all valid UTF-8 texts can be used as a description. 
+
+A description can only be attached to an "existing" grouped transaction; that is, at least one \texttt{com.matpay.create} event must be sent with the same \texttt{group\_id} before a \texttt{com.matpay.describe} event. A \texttt{describe} event without a previous \texttt{create} event is invalid.
+
+This event is used for both "creating" the description (attaching for the first time) and modifying the description. A \texttt{com.matpay.describe} event that was sent after an existing one modifies the transaction and triggers corresponding modification behaviours.
 
 \paragraph{Content}
 \begin{center}
@@ -354,6 +359,48 @@ The description is part of the original grouped transaction. Therefore, the \tex
 	\end{table}
 \end{center}
 
+\paragraph{Event Validation}
+This event is syntactically valid if and only if:
+\begin{itemize}
+	\item \texttt{group\_id} field is valid UUID, and
+	\item \texttt{description} is valid UTF-8 text.
+\end{itemize}
+This event is semantically invalid if:
+\begin{itemize}
+	\item no \texttt{com.matpay.create} events with the same \texttt{group\_id} as this event was sent before this event, 
+	\item there exists a previous \texttt{com.matpay.freeze} event, in which the \texttt{group\_id} field is the same as this event.
+\end{itemize}
+In other cases this event is semantically valid. If no previous \texttt{com.matpay.describe} events exist, this event attaches a new description; if there is, this event modifies the existing description.
+
+\paragraph{Example}
+Following the example in \ref{sec:event_create}, A describes the transaction as 'paying for dinner'. A sends this event:
+\begin{lstlisting}[language=json, firstnumber=1]
+{
+	content: {
+		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+		description: 'paying for dinner'
+	},
+	type: 'com.matpay.describe',
+	event_id: ...,
+	origin_server_ts: 64000,
+	room_id: ...,
+	sender: <A>
+}
+\end{lstlisting}
+Then, B rephrases this to be 'A paying for dinner B, C':
+\begin{lstlisting}[language=json, firstnumber=1]
+{
+	content: {
+		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+		description: 'A paying for dinner B, C'
+	},
+	type: 'com.matpay.describe',
+	event_id: ...,
+	origin_server_ts: 65000,
+	room_id: ...,
+	sender: <B>
+}
+\end{lstlisting}
 \subsubsection{Event: \texttt{com.matpay.modify}}
 
 \paragraph{Content}
@@ -403,24 +450,6 @@ The description is part of the original grouped transaction. Therefore, the \tex
 		\end{tabular}
 		\caption{Event Content: \texttt{com.matpay.reject}}
 		\label{table:event_reject}
-	\end{table}
-\end{center}
-
-\subsubsection{Event: \texttt{com.matpay.modifydes}}
-\paragraph{Content}
-\begin{center}
-	\begin{table}[h]
-		\begin{tabular}{|c|c|p{11cm}|}
-			\hline
-			Name & Type & Description \\
-			\hline
-			\texttt{group\_id} & \texttt{string} & Group ID of the transaction to modify description.\\
-			\hline
-			\texttt{description} & \texttt{string} & New description text\\
-			\hline
-		\end{tabular}
-		\caption{Event Content: \texttt{com.matpay.modifydes}}
-		\label{table:event_modifydes}
 	\end{table}
 \end{center}
 

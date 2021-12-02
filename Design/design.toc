@@ -20,17 +20,17 @@
 \contentsline {paragraph}{\nonumberline Example}{10}{paragraph*.23}%
 \contentsline {subsubsection}{\numberline {3.2.2}Event: \texttt {com.matpay.describe}}{11}{subsubsection.3.2.2}%
 \contentsline {paragraph}{\nonumberline Content}{11}{paragraph*.25}%
-\contentsline {subsubsection}{\numberline {3.2.3}Event: \texttt {com.matpay.modify}}{12}{subsubsection.3.2.3}%
-\contentsline {paragraph}{\nonumberline Content}{12}{paragraph*.27}%
-\contentsline {subsubsection}{\numberline {3.2.4}Event: \texttt {com.matpay.approve}}{12}{subsubsection.3.2.4}%
-\contentsline {paragraph}{\nonumberline Content}{12}{paragraph*.29}%
-\contentsline {subsubsection}{\numberline {3.2.5}Event: \texttt {com.matpay.reject}}{12}{subsubsection.3.2.5}%
-\contentsline {paragraph}{\nonumberline Content}{12}{paragraph*.31}%
-\contentsline {subsubsection}{\numberline {3.2.6}Event: \texttt {com.matpay.modifydes}}{12}{subsubsection.3.2.6}%
-\contentsline {paragraph}{\nonumberline Content}{12}{paragraph*.33}%
-\contentsline {subsubsection}{\numberline {3.2.7}Event: \texttt {com.matpay.freeze}}{13}{subsubsection.3.2.7}%
-\contentsline {subsection}{\numberline {3.3}Client Storage \& State Maintenance}{13}{subsection.3.3}%
-\contentsline {section}{\numberline {4}Application Control \& Data Flow}{13}{section.4}%
-\contentsline {section}{\numberline {5}Optimization}{13}{section.5}%
-\contentsline {section}{\numberline {6}Time Estimation}{13}{section.6}%
+\contentsline {paragraph}{\nonumberline Event Validation}{12}{paragraph*.27}%
+\contentsline {paragraph}{\nonumberline Example}{12}{paragraph*.29}%
+\contentsline {subsubsection}{\numberline {3.2.3}Event: \texttt {com.matpay.modify}}{13}{subsubsection.3.2.3}%
+\contentsline {paragraph}{\nonumberline Content}{13}{paragraph*.31}%
+\contentsline {subsubsection}{\numberline {3.2.4}Event: \texttt {com.matpay.approve}}{13}{subsubsection.3.2.4}%
+\contentsline {paragraph}{\nonumberline Content}{13}{paragraph*.33}%
+\contentsline {subsubsection}{\numberline {3.2.5}Event: \texttt {com.matpay.reject}}{14}{subsubsection.3.2.5}%
+\contentsline {paragraph}{\nonumberline Content}{14}{paragraph*.35}%
+\contentsline {subsubsection}{\numberline {3.2.6}Event: \texttt {com.matpay.freeze}}{14}{subsubsection.3.2.6}%
+\contentsline {subsection}{\numberline {3.3}Client Storage \& State Maintenance}{14}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Application Control \& Data Flow}{14}{section.4}%
+\contentsline {section}{\numberline {5}Optimization}{14}{section.5}%
+\contentsline {section}{\numberline {6}Time Estimation}{14}{section.6}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
