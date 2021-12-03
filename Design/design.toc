@@ -9,7 +9,7 @@
 \contentsline {subsection}{\numberline {2.2}System Components}{4}{subsection.2.2}%
 \contentsline {section}{\numberline {3}Data Model}{4}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Entities and Relationships}{5}{subsection.3.1}%
-\contentsline {paragraph}{\nonumberline Entity: User}{6}{paragraph*.11}%
+\contentsline {paragraph}{\nonumberline Entity: User}{5}{paragraph*.11}%
 \contentsline {paragraph}{\nonumberline Entity: Grouped Transaction}{6}{paragraph*.13}%
 \contentsline {paragraph}{\nonumberline Entity: Simple Transaction}{7}{paragraph*.15}%
 \contentsline {subsection}{\numberline {3.2}Matrix Events}{8}{subsection.3.2}%
@@ -19,18 +19,32 @@
 \contentsline {paragraph}{\nonumberline Event Validation}{10}{paragraph*.21}%
 \contentsline {paragraph}{\nonumberline Example}{10}{paragraph*.23}%
 \contentsline {subsubsection}{\numberline {3.2.2}Event: \texttt {com.matpay.describe}}{11}{subsubsection.3.2.2}%
-\contentsline {paragraph}{\nonumberline Content}{11}{paragraph*.25}%
-\contentsline {paragraph}{\nonumberline Event Validation}{12}{paragraph*.27}%
-\contentsline {paragraph}{\nonumberline Example}{12}{paragraph*.29}%
+\contentsline {paragraph}{\nonumberline Event Type}{11}{paragraph*.25}%
+\contentsline {paragraph}{\nonumberline Content}{12}{paragraph*.27}%
+\contentsline {paragraph}{\nonumberline Event Validation}{12}{paragraph*.29}%
+\contentsline {paragraph}{\nonumberline Example}{13}{paragraph*.31}%
 \contentsline {subsubsection}{\numberline {3.2.3}Event: \texttt {com.matpay.modify}}{13}{subsubsection.3.2.3}%
-\contentsline {paragraph}{\nonumberline Content}{13}{paragraph*.31}%
-\contentsline {subsubsection}{\numberline {3.2.4}Event: \texttt {com.matpay.approve}}{13}{subsubsection.3.2.4}%
-\contentsline {paragraph}{\nonumberline Content}{13}{paragraph*.33}%
-\contentsline {subsubsection}{\numberline {3.2.5}Event: \texttt {com.matpay.reject}}{14}{subsubsection.3.2.5}%
+\contentsline {paragraph}{\nonumberline Event Type}{13}{paragraph*.33}%
 \contentsline {paragraph}{\nonumberline Content}{14}{paragraph*.35}%
-\contentsline {subsubsection}{\numberline {3.2.6}Event: \texttt {com.matpay.freeze}}{14}{subsubsection.3.2.6}%
-\contentsline {subsection}{\numberline {3.3}Client Storage \& State Maintenance}{14}{subsection.3.3}%
-\contentsline {section}{\numberline {4}Application Control \& Data Flow}{14}{section.4}%
-\contentsline {section}{\numberline {5}Optimization}{14}{section.5}%
-\contentsline {section}{\numberline {6}Time Estimation}{14}{section.6}%
+\contentsline {paragraph}{\nonumberline Event Validation}{14}{paragraph*.37}%
+\contentsline {paragraph}{\nonumberline Example}{15}{paragraph*.39}%
+\contentsline {subsubsection}{\numberline {3.2.4}Event: \texttt {com.matpay.approve}}{16}{subsubsection.3.2.4}%
+\contentsline {paragraph}{\nonumberline Event Type}{16}{paragraph*.41}%
+\contentsline {paragraph}{\nonumberline Content}{17}{paragraph*.43}%
+\contentsline {paragraph}{\nonumberline Event Validation}{17}{paragraph*.45}%
+\contentsline {paragraph}{\nonumberline Example}{17}{paragraph*.47}%
+\contentsline {subsubsection}{\numberline {3.2.5}Event: \texttt {com.matpay.settle}}{19}{subsubsection.3.2.5}%
+\contentsline {paragraph}{\nonumberline Event Type}{19}{paragraph*.49}%
+\contentsline {paragraph}{\nonumberline Content}{20}{paragraph*.51}%
+\contentsline {paragraph}{\nonumberline Event Validation}{20}{paragraph*.53}%
+\contentsline {paragraph}{\nonumberline Example}{20}{paragraph*.55}%
+\contentsline {subsubsection}{\numberline {3.2.6}Event: \texttt {com.matpay.freeze}}{21}{subsubsection.3.2.6}%
+\contentsline {paragraph}{\nonumberline Event Type}{21}{paragraph*.57}%
+\contentsline {paragraph}{\nonumberline Content}{22}{paragraph*.59}%
+\contentsline {paragraph}{\nonumberline Event Validation}{22}{paragraph*.61}%
+\contentsline {paragraph}{\nonumberline Example}{23}{paragraph*.63}%
+\contentsline {subsection}{\numberline {3.3}Client Storage \& State Maintenance}{24}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Application Control \& Data Flow}{24}{section.4}%
+\contentsline {section}{\numberline {5}Optimization}{24}{section.5}%
+\contentsline {section}{\numberline {6}Time Estimation}{24}{section.6}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

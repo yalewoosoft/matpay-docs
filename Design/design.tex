@@ -118,6 +118,8 @@ This section defines the entity-relationship data model. All MatPay functionalit
 
 Since no database storage is possible, this ER model cannot be directly transformed into an SQL relationship model. Entities given in this section are persisted on Matrix through custom state and message events (see subsection 3.3) and the event types does not necessarily match the ER entity types. Therefore, the ER model serves solely as an abstract description and implementation reference and does not in any sense represents the actual attributes and states defined on the backend storage.
 
+Note that all transaction structures introduced in this subsection does not contain necessary steps for transaction settlement; settlement is not performed by adding a "real" grouped transaction (see \ref{sec:er_grouped_tx}) but a special operation on its own; see below.
+
 Figure \ref{fig:er} is an ER diagram that visualizes all 3 entities. All cardinalities are given in Crow's foot notation\cite{card}. This notation is equivalent (one-to-one correspondence, bijective) to the ISO/IEC 19763\cite{iso} (min, max) notation.
 
 \begin{figure}[h]
@@ -147,7 +149,7 @@ Table \ref{table:er_user} is a list of all attributes. Relationships are defined
 	\end{table}
 \end{center}
 
-\paragraph{Entity: Grouped Transaction}
+\paragraph{Entity: Grouped Transaction} \label{sec:er_grouped_tx}
 A grouped transaction is a transaction that can be inputted, processed and displayed on the user side, that is, on the user interface. It matches the definition of a transaction before split in the planning document\cite{plan}. 
 
 A grouped transaction has one user as transaction source ("from") and one or more users as transaction target ("to"). One-to-one transactions and one-to-many transactions are not distinguished explicitly; they are identified through the length of the "to" association. 
@@ -240,7 +242,7 @@ Since transactions always happen within a room, all events given below are "Room
 
 State events and message events are explicitly distinguished. For state events, the definition of \texttt{state\_key} and its meaning (if nonempty) are given. 
 
-Matrix does not (and cannot) validate custom event types, therefore the client cannot enforce the validity of events sent by the server on itself. An event can be syntactically invalid or semantically invalid. Behaviours of the application when receiving invalid events will be described in section 4. For each event below, this section describes necessary conditions for this event to be valid.
+Matrix does not (and cannot) validate custom event types, therefore the client cannot enforce the validity of events sent by the server on itself. An event can be syntactically invalid or semantically invalid. Behaviours of the application when receiving invalid events will be described in section 4. For each event below, this section describes necessary conditions for this event to be valid. Note that the event is sufficiently invalid if certain \texttt{content} fields in this document are not present.
 
 \subsubsection{Event: \texttt{com.matpay.create}} \label{sec:event_create}
 \paragraph{Event Type} Message Event
@@ -255,7 +257,12 @@ To create a simple transaction, specify the source and target in the \texttt{fro
 
 A user should be able to create new transactions regardless of other transactions. Therefore, this event should be able to be sent at almost anytime, as long as the syntax is valid. One cannot create transactions with users outside the room. It is also forbidden to create transactions based on frozen transactions (see also "Frozen" state in \cite{plan}) since they are not modifiable.
 
+Note that transactions created by this event cannot be used to perform settlement. A "settlement transaction" does not exist in Matrix events. Settlement is represented by the \texttt{com.matpay.settle} special event, even though it may be displayed as a normal transaction on the user interface.
+
+The transaction is always in state 'Defined' after sending a valid \texttt{com.matpay.create} event.
+
 \paragraph{Content}
+Table \ref{table:event_create} specifies all fields in the event \texttt{content} object.
 
 \begin{center}
 	\begin{table}[h]
@@ -284,10 +291,10 @@ This event is syntactically valid if and only if:
 \begin{itemize}
 	\item \texttt{from} and \texttt{to} fields are fully qualified Matrix user IDs, and
 	\item \texttt{group\_id} and \texttt{tx\_id} fields are UUIDs, and
-	\item \texttt{tx\_id} is globally unique in the entire application, and
+	\item \texttt{tx\_id} is globally unique in the entire application, that is, no previous \texttt{com.matpay.create} event exists with the same \texttt{tx\_id}, and
 	\item \texttt{amount} is a non-negative integer.
 \end{itemize}
-This event is semantically invalid if and only if:
+This event is semantically invalid if:
 \begin{itemize}
 	\item \texttt{from} and \texttt{to} fields contain users that does not belong to this room;
 	\item \texttt{from} and \texttt{to} fields combined (set union) does not contain the sending user;
@@ -332,17 +339,19 @@ To create a grouped transaction $A \rightarrow B, C, \mbox{ Amount: } 100$ with 
 ]
 \end{lstlisting}
 
-\subsubsection{Event: \texttt{com.matpay.describe}}
+\subsubsection{Event: \texttt{com.matpay.describe}} \label{sec:event_describe}
+\paragraph{Event Type} Message Event
 
 Adds a description to the event. 
 
 The description is part of the original grouped transaction. Therefore, the \texttt{group\_id} is specified alongside the description text (instead of \texttt{tx\_id}). The user interface can provide some keywords or default texts for the \texttt{description} under certain contexts like settlement, but generally all valid UTF-8 texts can be used as a description. 
 
-A description can only be attached to an "existing" grouped transaction; that is, at least one \texttt{com.matpay.create} event must be sent with the same \texttt{group\_id} before a \texttt{com.matpay.describe} event. A \texttt{describe} event without a previous \texttt{create} event is invalid.
+A description can only be attached to an "existing" grouped transaction; that is, at least one \texttt{com.matpay.create} event must be sent with the same \texttt{group\_id} before a \texttt{com.matpay.describe} event. A \texttt{describe} event without a previous \texttt{create} event is invalid. In the case of describing a new transaction, this event does not modify transaction state.
 
-This event is used for both "creating" the description (attaching for the first time) and modifying the description. A \texttt{com.matpay.describe} event that was sent after an existing one modifies the transaction and triggers corresponding modification behaviours.
+This event is used for both "creating" the description (attaching for the first time) and modifying the description. A \texttt{com.matpay.describe} event that was sent after an existing one modifies the transaction and triggers corresponding modification behaviours, that is, the transaction state is now "Defined".
 
 \paragraph{Content}
+Table \ref{table:event_describe} specifies all fields in the event \texttt{content} object.
 \begin{center}
 	\begin{table}[h]
 		\begin{tabular}{|c|c|p{11cm}|}
@@ -372,6 +381,7 @@ This event is semantically invalid if:
 \end{itemize}
 In other cases this event is semantically valid. If no previous \texttt{com.matpay.describe} events exist, this event attaches a new description; if there is, this event modifies the existing description.
 
+
 \paragraph{Example}
 Following the example in \ref{sec:event_create}, A describes the transaction as 'paying for dinner'. A sends this event:
 \begin{lstlisting}[language=json, firstnumber=1]
@@ -396,14 +406,25 @@ Then, B rephrases this to be 'A paying for dinner B, C':
 	},
 	type: 'com.matpay.describe',
 	event_id: ...,
-	origin_server_ts: 65000,
+	origin_server_ts: 66000,
 	room_id: ...,
 	sender: <B>
 }
 \end{lstlisting}
-\subsubsection{Event: \texttt{com.matpay.modify}}
+\subsubsection{Event: \texttt{com.matpay.modify}} \label{sec:event_modify}
+\paragraph{Event Type} Message Event
 
+Modifies an existing transaction. 
+
+This event modifies a grouped transaction by "overwriting" information in a relevant simple transaction. That is, the simple transaction with the same \texttt{tx\_id} is modified with the new \texttt{amount} in this modification event.
+
+Note that this event is everything required to modify the "amount" and the "split configuration" in the grouped transaction. To modify the total amount of the grouped transaction, first reconstruct the split configuration and then resplit according to the new total amount. For each simple transaction a \texttt{com.matpay.modify} event is sent. To modify the split configuration, this event is sent for the affected split simple transactions with the new amount. See below for the split process.
+
+Obviously modifying a nonexistent simple transaction is meaningless and invalid. Modifying a frozen transaction is also invalid. The new amount must also be non-negative. 
+
+The transaction state is set to "Defined" after modification. Note that this is not the only event that creates a "modification effect"; the \texttt{com.matpay.describe} event can also modify a transaction and reset transaction state to "Defined".
 \paragraph{Content}
+Table \ref{table:event_modify} specifies all fields in the event \texttt{content} object.
 \begin{center}
 	\begin{table}[h]
 		\begin{tabular}{|c|c|p{11cm}|}
@@ -419,10 +440,82 @@ Then, B rephrases this to be 'A paying for dinner B, C':
 		\label{table:event_modify}
 	\end{table}
 \end{center}
+\paragraph{Event Validation}
+This event is syntactically valid if and only if:
+\begin{itemize}
+	\item \texttt{tx\_id} field is a valid UUID, and
+	\item \texttt{amount} is a non-negative integer.
+\end{itemize}
+This event only semantically valid if:
+\begin{itemize}
+	\item The given \texttt{tx\_id} already exists, that is, a \texttt{com.matpay.create} event before this event was sent with the same \texttt{tx\_id}, and
+	\item The \texttt{group\_id} of the previous \texttt{com.matpay.create} event is not associated with a previous \texttt{com.matpay.freeze} event.
+\end{itemize}
+In this case the old simple transaction should be overridden with the new amount in the event. In all other cases the event is invalid and is discarded.
+\paragraph{Example}
+Following the example in \ref{sec:event_describe}, A modifies his/her transaction with B and C to $A \rightarrow B, C, \mbox{ Amount: } 200$, increasing the total amount to 200. The following 2 events are sent:
+\begin{lstlisting}[language=json, firstnumber=1]
+[
+  {
+	content: {
+		tx_id: 'aa10b3ca-1ba5-4f44-92a4-3ea7e0f47c9a',
+		amount: 100
+	},
+	type: 'com.matpay.modify',
+	event_id: ...,
+	origin_server_ts: 68000,
+	room_id: ...,
+	sender: <A>
+  },
+  {
+	content: {
+		tx_id: '5aeb3060-92fd-4f94-b2c2-47c59fe330a2',
+		amount: 100
+	},
+	type: 'com.matpay.modify',
+	event_id: ...,
+	origin_server_ts: 70000,
+	room_id: ...,
+	sender: <A>
+  }
+]
+\end{lstlisting}
+The following event sent by C is invalid and is discarded by all clients, since it contains an invalid \texttt{tx\_id} (mistakenly using a \texttt{group\_id}):
+\begin{lstlisting}[language=json, firstnumber=1]
+{
+	content: {
+		tx_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+		amount: 150
+	},
+	type: 'com.matpay.modify',
+	event_id: ...,
+	origin_server_ts: 69000,
+	room_id: ...,
+	sender: <C>
+}
+\end{lstlisting}
+\subsubsection{Event: \texttt{com.matpay.approve}} \label{sec:event_approve}
+\paragraph{Event Type} Message Event
 
+Approves the creation or modification of a grouped transaction. 
 
-\subsubsection{Event: \texttt{com.matpay.approve}}
+A transaction, either creation or modification, does not come into effect (entering the "Approved" state) before all participants approve it. This includes the following events (these 3 events are called "data events" in this document):
+\begin{itemize}
+	\item \texttt{com.matpay.create}
+	\item \texttt{com.matpay.describe}
+	\item \texttt{com.matpay.modify}
+\end{itemize}
+Sending this event indicates that the \texttt{sender} of this event is the person who is approving the corresponding transaction.
+
+Approval is granted on grouped transactions, not simple transactions. The \texttt{approve} event gives approval on the latest state and information of the grouped transaction, that is, sending \texttt{com.matpay.approval} signals that the sender has executed all data events before and agrees with the last pieces of information given by the 3 events. Events "overridden" (like a \texttt{modify} after \texttt{create}, a \texttt{describe} after \texttt{describe}) are effectively "ignored", since they are ineffective anyway. 
+
+After a data event is sent, the grouped transaction comes into effect if and only if everyone participating in the grouped transaction sends an \texttt{approved} event, including the \texttt{sender} him/herself of the above 3 events. Typically, the \texttt{sender} immediately sends an \texttt{approve} event after sending one of the above 3 events in a creating or modifying scenario. See below.
+
+There is no opposing \texttt{reject} event. Rejection is done by resending an old \texttt{describe} or \texttt{modify} event. Rejecting a \texttt{create} event is done by modifying a corresponding amount to 0. See below. 
+
+Only existing grouped transactions can be approved. For every data event, a user only needs to approve once. Dangling \texttt{approval} events (that does not match any data event or the transaction is already approved by the sender) are invalid and are discarded.
 \paragraph{Content}
+Table \ref{table:event_approve} specifies all fields in the event \texttt{content} object.
 \begin{center}
 	\begin{table}[h]
 		\begin{tabular}{|c|c|p{11cm}|}
@@ -432,29 +525,170 @@ Then, B rephrases this to be 'A paying for dinner B, C':
 			\texttt{group\_id} & \texttt{string} & Group ID of the transaction to approve.\\
 			\hline
 		\end{tabular}
-		\caption{Event Content: \texttt{com.matpay.modify}}
+		\caption{Event Content: \texttt{com.matpay.approve}}
 		\label{table:event_approve}
 	\end{table}
 \end{center}
+\paragraph{Event Validation}
+This event is syntactically valid if and only if:
+\begin{itemize}
+	\item \texttt{group\_id} field is a valid UUID.
+\end{itemize}
+This event is only semantically valid if:
+\begin{itemize}
+	\item there exists a data event before this event that has the same \texttt{group\_id}, and
+	\item between the data event and this event, an \texttt{approval} event with the same \texttt{group\_id} and the same \texttt{sender} does not exist.
+\end{itemize}
+In all other cases, this event is invalid and should be discarded. 
+An \texttt{approval} event targeting a grouped transaction with a previous \texttt{freeze} event is always invalid, since a frozen transaction must already been approved by all participants.
+\paragraph{Example}
+After sending the \texttt{create} events in \ref{sec:event_create} and \ref{sec:event_describe}, A immediately sends this event for approving him/herself:
+\begin{lstlisting}[language=json, firstnumber=1]
+{
+	content: {
+		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+	},
+	type: 'com.matpay.approve',
+	event_id: ...,
+	origin_server_ts: 65000,
+	room_id: ...,
+	sender: <A>
+}
+\end{lstlisting}
+Following the example in \ref{sec:event_modify}, A, B and C each sends an event to approve the modification:
+\begin{lstlisting}[language=json, firstnumber=1]
+[
+  {
+	content: {
+		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+	},
+	type: 'com.matpay.approve',
+	event_id: ...,
+	origin_server_ts: 72000,
+	room_id: ...,
+	sender: <A>
+  },
+  {
+	content: {
+		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+	},
+	type: 'com.matpay.approve',
+	event_id: ...,
+	origin_server_ts: 72000,
+	room_id: ...,
+	sender: <B>
+  },
+  {
+	content: {
+		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+	},
+	type: 'com.matpay.approve',
+	event_id: ...,
+	origin_server_ts: 72000,
+	room_id: ...,
+	sender: <C>
+  }
+]
+\end{lstlisting}
+After sending these 3 events, this transaction is now approved.
+The following event then sent by B is invalid:
+\begin{lstlisting}[language=json, firstnumber=1]
+{
+	content: {
+		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+	},
+	type: 'com.matpay.approve',
+	event_id: ...,
+	origin_server_ts: 74000,
+	room_id: ...,
+	sender: <B>
+}
+\end{lstlisting}
 
-\subsubsection{Event: \texttt{com.matpay.reject}}
+
+\subsubsection{Event: \texttt{com.matpay.settle}} \label{sec:event_settle}
+\paragraph{Event Type} Message Event
+
+Settles with a given user, zeroing out the relative balance between the sender and the target.
+
+This event signals that the sending user has received the corresponding payment from the specified user (\texttt{user\_id} in the \texttt{content} field) and the specified user "does not owe anything" to the sending user any more. The user-side logic of transaction settlement is defined in \cite{plan}
+
+To settle with a user, send this event with the target's fully-qualified user ID. Sending this event creates a "virtual settlement transaction" that is not defined by data events and does not exist in the Matrix event history. The amount of this transaction is determined by the settlement and optimization algorithm (see below) and takes effect as if the debt was paid using a standard transaction. The user interface displays this process as a normal transaction (see above). This "virtual transaction" is not modifiable and has no \texttt{group\_id}.
+
+The sender must be on the receiving side in order to settle; a \texttt{settle} event with a \texttt{sender} on the owning side is invalid and must be discarded or explicitly hinted. Sending this event when there is nothing to settle is also invalid. The client must maintain relevant data structures (see below) to verify if this event is valid. Only fully approved grouped transactions count in the settlement process.
+
+After this event, the sender should also send corresponding \texttt{freeze} events (see below) to freeze existing transactions.
+
+Settlement transactions are designed to be a special event due to it not following the standard transaction states.
 \paragraph{Content}
+Table \ref{table:event_settle} specifies all fields in the event \texttt{content} object.
 \begin{center}
 	\begin{table}[h]
 		\begin{tabular}{|c|c|p{11cm}|}
 			\hline
 			Name & Type & Description \\
 			\hline
-			\texttt{group\_id} & \texttt{string} & Group ID of the transaction to reject.\\
+			\texttt{user\_id} & \texttt{string} & User ID of the user to settle with.\\
 			\hline
 		\end{tabular}
-		\caption{Event Content: \texttt{com.matpay.reject}}
-		\label{table:event_reject}
+		\caption{Event Content: \texttt{com.matpay.settle}}
+		\label{table:event_settle}
 	\end{table}
 \end{center}
+\paragraph{Event Validation}
+This event is syntactically valid if and only if:
+\begin{itemize}
+	\item \texttt{user\_id} field is a fully qualified Matrix user ID, and
+	\item user with the given \texttt{user\_id} is in the room.
+\end{itemize}
+This event is only semantically valid if:
+\begin{itemize}
+	\item after running the settlement and optimization algorithm, there exists open balance between the sender and the user with specified \texttt{user\_id}, and
+	\item the sending user is on the receiving side.
+\end{itemize}
+After sending this event, a "virtual transaction" is created as if the debt of the specified user is paid to the sending user with this transaction. 
+\paragraph{Example}
+Following the example in \ref{sec:event_approve}, B now has an open debt to A with amount 100. B pays A 100 to clear this debt. A now sends this following event:
+\begin{lstlisting}[language=json, firstnumber=1]
+{
+	content: {
+		user_id: <B>,
+	},
+	type: 'com.matpay.settle',
+	event_id: ...,
+	origin_server_ts: 75000,
+	room_id: ...,
+	sender: <A>
+}
+\end{lstlisting}
+The following event sent by C is invalid since C is on the debt-paying side:
+\begin{lstlisting}[language=json, firstnumber=1]
+{
+	content: {
+		user_id: <A>,
+	},
+	type: 'com.matpay.settle',
+	event_id: ...,
+	origin_server_ts: 76000,
+	room_id: ...,
+	sender: <C>
+}
+\end{lstlisting}
 
-\subsubsection{Event: \texttt{com.matpay.freeze}}
 
+\subsubsection{Event: \texttt{com.matpay.freeze}} \label{sec:event_freeze}
+\paragraph{Event Type} Message Event
+
+Prevents any further modification of a grouped transaction.
+
+A transaction is normally freely modifiable using 3 data events (see Section \ref{sec:event_approve} for the definition of data events). However, under certain circumstances, especially in the context of transaction settlement, a transaction should no longer be modifiable. This event "freezes" a grouped transaction, rendering all data events for the specified transaction after this event invalid. The transaction is now in "Frozen" state.
+
+The \texttt{group\_id} of the grouped transaction to be frozen is specified in this event. Only existing approved transactions can be frozen, that is, following the last data event of the given transaction, all participants have sent one \texttt{approve} event. Freezing a grouped transaction multiple times is also invalid and additional \texttt{freeze} events should be discarded.
+
+This event itself does not restrict its usage context, that is, this event remains valid even if it is not sent after some \texttt{settle} event. This allows the client to possibly implement other behaviours in the future when freezing a transaction makes sense in other scenarios. Currently, this event is only required to be sent after settlement. 
+
+\paragraph{Content}
+Table \ref{table:event_freeze} specifies all fields in the event \texttt{content} object.
 \begin{center}
 	\begin{table}[h]
 		\begin{tabular}{|c|c|p{11cm}|}
@@ -468,7 +702,52 @@ Then, B rephrases this to be 'A paying for dinner B, C':
 		\label{table:event_freeze}
 	\end{table}
 \end{center}
-
+\paragraph{Event Validation}
+This event is syntactically valid if and only if:
+\begin{itemize}
+	\item \texttt{group\_id} field is a valid UUID.
+\end{itemize}
+This event is only semantically valid if:
+\begin{itemize}
+	\item there exists a data event before this event that has the same \texttt{group\_id}, and
+	\item after the last data event, all participants of this transaction have sent one \texttt{approved} event (the grouped transaction is in state "Approved"), and
+	\item the transaction is not associated with a previous \texttt{freeze} event.
+\end{itemize}
+After sending this event, the transaction enters state "Frozen" and is no longer modifiable. All 3 data events:
+\begin{itemize}
+	\item \texttt{com.matpay.create}
+	\item \texttt{com.matpay.describe}
+	\item \texttt{com.matpay.modify}
+\end{itemize}
+after this event are invalid.
+\paragraph{Example}
+Following the example in \ref{sec:event_settle}, A completes the "settlement process" by freezing all previous transactions that exists in this room, in this case only one:
+\begin{lstlisting}[language=json, firstnumber=1]
+{
+	content: {
+		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+	},
+	type: 'com.matpay.freeze',
+	event_id: ...,
+	origin_server_ts: 76000,
+	room_id: ...,
+	sender: <A>
+}
+\end{lstlisting}
+The following event is then invalid since it tries to modify the frozen transaction:
+\begin{lstlisting}[language=json, firstnumber=1]
+{
+	content: {
+		tx_id: '5aeb3060-92fd-4f94-b2c2-47c59fe330a2',
+		amount: 150
+	},
+	type: 'com.matpay.modify',
+	event_id: ...,
+	origin_server_ts: 78000,
+	room_id: ...,
+	sender: <C>
+}
+\end{lstlisting}
 \subsection{Client Storage \& State Maintenance}
 \section{Application Control \& Data Flow}
 
