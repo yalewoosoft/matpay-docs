@@ -199,6 +199,8 @@ Through the relationship "splits", all simple transactions also store the attrib
 
 The amount of a simple transaction equals to the amount after running the split algorithm on the originating grouped transaction against a given split configuration. The integer represents the smallest currency unit, in this case the Euro cent.
 
+A "prev" relationship is defined to point to possibly another simple transaction in order to store the old transaction in a transaction modification. See section 3.3 for implementation details.
+
 Table \ref{table:er_simple_tx_attr} is a list of all attributes. Table \ref{table:er_simple_tx_rel} is a list of all relationships with other entities.
 \begin{center}
 	\begin{table}[h]

@@ -15,16 +15,16 @@
 \contentsline {subsection}{\numberline {3.2}Matrix Events}{8}{subsection.3.2}%
 \contentsline {subsubsection}{\numberline {3.2.1}Event: \texttt {com.matpay.create}}{9}{subsubsection.3.2.1}%
 \contentsline {paragraph}{\nonumberline Event Type}{9}{paragraph*.17}%
-\contentsline {paragraph}{\nonumberline Content}{9}{paragraph*.19}%
+\contentsline {paragraph}{\nonumberline Content}{10}{paragraph*.19}%
 \contentsline {paragraph}{\nonumberline Event Validation}{10}{paragraph*.21}%
-\contentsline {paragraph}{\nonumberline Example}{10}{paragraph*.23}%
-\contentsline {subsubsection}{\numberline {3.2.2}Event: \texttt {com.matpay.describe}}{11}{subsubsection.3.2.2}%
-\contentsline {paragraph}{\nonumberline Event Type}{11}{paragraph*.25}%
+\contentsline {paragraph}{\nonumberline Example}{11}{paragraph*.23}%
+\contentsline {subsubsection}{\numberline {3.2.2}Event: \texttt {com.matpay.describe}}{12}{subsubsection.3.2.2}%
+\contentsline {paragraph}{\nonumberline Event Type}{12}{paragraph*.25}%
 \contentsline {paragraph}{\nonumberline Content}{12}{paragraph*.27}%
 \contentsline {paragraph}{\nonumberline Event Validation}{12}{paragraph*.29}%
 \contentsline {paragraph}{\nonumberline Example}{13}{paragraph*.31}%
-\contentsline {subsubsection}{\numberline {3.2.3}Event: \texttt {com.matpay.modify}}{13}{subsubsection.3.2.3}%
-\contentsline {paragraph}{\nonumberline Event Type}{13}{paragraph*.33}%
+\contentsline {subsubsection}{\numberline {3.2.3}Event: \texttt {com.matpay.modify}}{14}{subsubsection.3.2.3}%
+\contentsline {paragraph}{\nonumberline Event Type}{14}{paragraph*.33}%
 \contentsline {paragraph}{\nonumberline Content}{14}{paragraph*.35}%
 \contentsline {paragraph}{\nonumberline Event Validation}{14}{paragraph*.37}%
 \contentsline {paragraph}{\nonumberline Example}{15}{paragraph*.39}%
@@ -32,12 +32,12 @@
 \contentsline {paragraph}{\nonumberline Event Type}{16}{paragraph*.41}%
 \contentsline {paragraph}{\nonumberline Content}{17}{paragraph*.43}%
 \contentsline {paragraph}{\nonumberline Event Validation}{17}{paragraph*.45}%
-\contentsline {paragraph}{\nonumberline Example}{17}{paragraph*.47}%
+\contentsline {paragraph}{\nonumberline Example}{18}{paragraph*.47}%
 \contentsline {subsubsection}{\numberline {3.2.5}Event: \texttt {com.matpay.settle}}{19}{subsubsection.3.2.5}%
 \contentsline {paragraph}{\nonumberline Event Type}{19}{paragraph*.49}%
 \contentsline {paragraph}{\nonumberline Content}{20}{paragraph*.51}%
 \contentsline {paragraph}{\nonumberline Event Validation}{20}{paragraph*.53}%
-\contentsline {paragraph}{\nonumberline Example}{20}{paragraph*.55}%
+\contentsline {paragraph}{\nonumberline Example}{21}{paragraph*.55}%
 \contentsline {subsubsection}{\numberline {3.2.6}Event: \texttt {com.matpay.freeze}}{21}{subsubsection.3.2.6}%
 \contentsline {paragraph}{\nonumberline Event Type}{21}{paragraph*.57}%
 \contentsline {paragraph}{\nonumberline Content}{22}{paragraph*.59}%
