@@ -751,6 +751,89 @@ The following event is then invalid since it tries to modify the frozen transact
 }
 \end{lstlisting}
 \subsection{Client Storage \& State Maintenance}
+This subsection defines necessary client object storage and state maintenance structures in order to store and react with the Matrix events defined above. 
+
+This subsection focuses on data storage; the entire application workflow and event loop process is defined in Section 4.
+
+\subsubsection{Room Storage}
+
+\subsubsection{User Storage}
+
+All MatPay transaction logic happens within a room; different users and transactions in different rooms cannot interfere with each other. As a result, users on the client-side should also be stored per room. The client can perform optimizations to avoid creating repeating user objects.
+
+A \texttt{User} object consists of at least the user ID and a display name. The display name must be distinguished in different rooms.
+
+All users within room must have a corresponding user structure, not only the ones who are currently participating in a transaction, since the others could also join in a transaction at any moment.
+
+\subsubsection{Self Storage}
+
+Self storage is a special case of user storage that it stores information about the current user logged in. it contains more data and is not stored per room, due to the requirement of calculating a total balance across all rooms.
+
+<TO BE DONE>
+
+\subsubsection{Transaction Storage}
+
+Transactions are stored per room. The event specification in \ref{sec:event_create} requires that \texttt{tx\_id}s are globally unique, but no application logic issues can occur as long as \texttt{tx\_id} does not repeat within a room. Repeating \texttt{tx\_id} across different rooms is theoretically safe but not encouraged. The same statement also applies to \texttt{group\_id}.
+
+There are 2 parts of a transaction storage: basic information and approval status (in combination with an approval cache). Together, a map from \texttt{group\_id}s to the parts forms the storage for all transactions. Note that these 2 parts does not need to be an object or 2 objects; the implementation can choose any object structure for optimization like speeding up cross search.
+
+\paragraph{Basic Information}
+This part stores the participants and the amount of a transaction. It is used to split, manipulate, modify and reconstruct a transaction. It also contains a state indicator to store the current DFA state. 
+
+A grouped transaction, identified by its \texttt{group\_id} is mapped to a list of simple transactions, each identified by its \texttt{tx\_id}. Every simple transaction contains one source, one target and an amount. The grouped transaction also stores a string description and a string as the transaction state. 
+
+For settlement operations (upon receiving \texttt{settle} event), a virtual transaction is inserted to this structure with the special state 'settlement'. (TO BE DONE).
+
+The application may store a "transaction participant" list that simply consists of the set union of all sources and targets of simple transactions. This can be used to speed up querying participants and validating events. The application may also cache the amount sum and the split configuration (not given in the following example):
+
+A simple (not complex) storage for these basic informations (for every grouped transaction) may have the following TypeScript data type:
+\begin{lstlisting}[language=json, firstnumber=1]
+{
+  group_id: string,
+  state: 'defined' | 'approved' | 'frozen' | 'settlement',
+  txs: Array<{
+    tx_id: string,
+    from: string,
+    to: string,
+    amount: number
+  }>,
+  description: string,
+  participants: string[]
+}
+\end{lstlisting}
+Only transactions that are approved at least once are stored inside this storage. Newly defined transactions, along with future modifications are stored in the approval status storage, pending for approval. See the next paragraph.
+\paragraph{Approval Status}
+This part is used to examine the current approval status of a transaction and temporarily store pending modifications. 
+
+The storage object contains a map from \texttt{group\_ids} to the corresponding transaction participants, each mapped to a boolean value indicating their approval. Upon receiving corresponding \texttt{approve} events, the boolean value is toggled.
+
+The storage object also keeps a copy of the pending modifications, either a completely new transaction creation, a transaction modification or a description modification. Since the \texttt{approve} event always indicates the last data event, the pending object must store all cumulative differences between the current data events and the stored information in the basic information storage. 
+
+Once all approvals are achieved, the creation or the modification is merged to the basic information storage. If the user wants to signal a rejection, since the basic information storage always contain the latest approved state, the program simply sends a \texttt{modify} event, recalling the basic information data. The user can also overwrite the modification. See below in application control flow.
+
+A simple storage for approval status (for every grouped transaction) may have the following TypeScript data type:
+\begin{lstlisting}[language=json, firstnumber=1]
+{
+  group_id: string,
+  approvals: Record<string, boolean>,
+  pending: {
+    pending_descrption: string | null,
+    pending_txs: Array<{
+    	tx_id: string,
+    	from: string,
+    	to: string,
+    	amount: number
+    }> | null
+	}
+}
+\end{lstlisting}
+\subsubsection{Transaction Graph}
+A transaction graph must be stored in order to perform settlement or check the validity of other \texttt{settle} events.
+
+The transaction graph is a mathematical vertex-edge-graph that contains all simple transactions plus settlement operations within a room. For every simple transaction: (TO BE DONE)
+
+\subsubsection{Chat Storage}
+
 \section{Application Control \& Data Flow}
 
 
