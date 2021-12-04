@@ -44,13 +44,15 @@
 \contentsline {paragraph}{\nonumberline Event Validation}{22}{paragraph*.61}%
 \contentsline {paragraph}{\nonumberline Example}{23}{paragraph*.63}%
 \contentsline {subsection}{\numberline {3.3}Client Storage \& State Maintenance}{23}{subsection.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.1}User Storage}{24}{subsubsection.3.3.1}%
-\contentsline {subsubsection}{\numberline {3.3.2}Self Storage}{24}{subsubsection.3.3.2}%
-\contentsline {subsubsection}{\numberline {3.3.3}Transaction Storage}{24}{subsubsection.3.3.3}%
-\contentsline {paragraph}{\nonumberline Basic Information}{24}{paragraph*.65}%
+\contentsline {subsubsection}{\numberline {3.3.1}Room Storage}{24}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}User Storage}{24}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}Self Storage}{24}{subsubsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.4}Transaction Storage}{24}{subsubsection.3.3.4}%
+\contentsline {paragraph}{\nonumberline Basic Information}{25}{paragraph*.65}%
 \contentsline {paragraph}{\nonumberline Approval Status}{25}{paragraph*.67}%
-\contentsline {subsubsection}{\numberline {3.3.4}Transaction Graph}{27}{subsubsection.3.3.4}%
-\contentsline {section}{\numberline {4}Application Control \& Data Flow}{27}{section.4}%
-\contentsline {section}{\numberline {5}Optimization}{27}{section.5}%
-\contentsline {section}{\numberline {6}Time Estimation}{27}{section.6}%
+\contentsline {subsubsection}{\numberline {3.3.5}Transaction Graph}{26}{subsubsection.3.3.5}%
+\contentsline {subsubsection}{\numberline {3.3.6}Chat Storage}{28}{subsubsection.3.3.6}%
+\contentsline {section}{\numberline {4}Application Control \& Data Flow}{28}{section.4}%
+\contentsline {section}{\numberline {5}Optimization}{28}{section.5}%
+\contentsline {section}{\numberline {6}Time Estimation}{28}{section.6}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

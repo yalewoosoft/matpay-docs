@@ -824,14 +824,34 @@ A simple storage for approval status (for every grouped transaction) may have th
     	to: string,
     	amount: number
     }> | null
-	}
+  }
 }
 \end{lstlisting}
 \subsubsection{Transaction Graph}
-A transaction graph must be stored in order to perform settlement or check the validity of other \texttt{settle} events.
+A transaction graph must be stored in order to perform settlement or check the validity of other \texttt{settle} events. 
 
-The transaction graph is a mathematical vertex-edge-graph that contains all simple transactions plus settlement operations within a room. For every simple transaction: (TO BE DONE)
+The transaction graph is a vertex-edge directed weighted graph $(V,E)$ that contains all simple transactions plus settlement operations within a room. Only approved transactions, that is, transactions in the basic information storage, are added to the graph. 
 
+For every simple transaction: $ A \rightarrow B, \mbox{ Amount: X} $, there exists in the graph: 
+\begin{itemize}
+	\item vertices $A$, $B$,
+	\item edge $(A, B)$,
+	\item with weight $X$.
+\end{itemize}
+For settlement operations, after receiving a \texttt{settle} event between A and B, optimize the current graph (see below). Then, if there are no remaining edges between A and B, there is "nothing to settle" and this event is invalid. For edge $(A, B)$ with weight $Y$, the virtual settlement transaction is represented in the graph as edge $(B, A)$ with weight $Y$. 
+
+The graph is stored as an adjacency list, where the key is the source of the transactions and the value is the target (edge) list. For every simple transaction, its target, together with the amount (the weight of the graph) is appended to the list.
+
+A graph storage may look like this:
+\begin{lstlisting}[language=json, firstnumber=1]
+{
+  graph: Record<string, Array<[
+    string, number
+    >
+  ]>
+}
+\end{lstlisting}
+All strings above represent user IDs.
 \subsubsection{Chat Storage}
 
 \section{Application Control \& Data Flow}
