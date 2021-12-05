@@ -257,6 +257,8 @@ To create a simple transaction, specify the source and target in the \texttt{fro
 
 \texttt{group\_id} and \texttt{tx\_id} are both Universally Unique Identifiers (UUID), Version 4\cite{uuid}. For simple transactions coming from the same grouped transaction, one random \texttt{group\_id} is generated and used by all of them in order to perform reconstruction later. For each individual simple transaction, a random \texttt{tx\_id} is generated. 
 
+On the user interface, a time is displayed for every grouped transaction. The time corresponds to the \texttt{origin\_server\_ts} field of the last \texttt{create} event.
+
 A user should be able to create new transactions regardless of other transactions. Therefore, this event should be able to be sent at almost anytime, as long as the syntax is valid. One cannot create transactions with users outside the room. It is also forbidden to create transactions based on frozen transactions (see also "Frozen" state in \cite{plan}) since they are not modifiable.
 
 Note that transactions created by this event cannot be used to perform settlement. A "settlement transaction" does not exist in Matrix events. Settlement is represented by the \texttt{com.matpay.settle} special event, even though it may be displayed as a normal transaction on the user interface.
@@ -860,6 +862,8 @@ All strings above represent user IDs.
 \section{Optimization}
 
 \section{Time Estimation}
+
+
 
 \begin{thebibliography}{9}
 	
