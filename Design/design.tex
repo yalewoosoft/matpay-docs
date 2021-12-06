@@ -249,17 +249,21 @@ Matrix does not (and cannot) validate custom event types, therefore the client c
 \subsubsection{Event: \texttt{com.matpay.create}} \label{sec:event_create}
 \paragraph{Event Type} Message Event
 
-Creates a simple transaction.
+Creates a grouped transaction.
 
 Sending this event signals a creation of a new transaction. Since a grouped transaction is always split into equivalent simple transactions (see below), this event is sufficient to create both one-to-one and one-to-many transactions.
 
-To create a simple transaction, specify the source and target in the \texttt{from} and \texttt{to} field. The sending user must participate in the transaction. The \texttt{amount} is calculated by running the split algorithm on the original grouped transaction.
+A grouped transaction contains multiple simple transactions. The transaction source is specified in the grouped transaction in the \texttt{from} field. Also the transaction description is specified. 
 
-\texttt{group\_id} and \texttt{tx\_id} are both Universally Unique Identifiers (UUID), Version 4\cite{uuid}. For simple transactions coming from the same grouped transaction, one random \texttt{group\_id} is generated and used by all of them in order to perform reconstruction later. For each individual simple transaction, a random \texttt{tx\_id} is generated. 
+To create a simple transaction, specify the target in the \texttt{to} subfield field for every simple transaction in the \texttt{txs} field. The \texttt{amount} is calculated by running the split algorithm on the grouped transaction.
 
-On the user interface, a time is displayed for every grouped transaction. The time corresponds to the \texttt{origin\_server\_ts} field of the last \texttt{create} event.
+\texttt{group\_id} and \texttt{tx\_id} are both Universally Unique Identifiers (UUID), Version 4\cite{uuid}. For simple transactions coming from the same grouped transaction, one random \texttt{group\_id} is generated and used in order to perform reconstruction later. For each individual simple transaction, a random \texttt{tx\_id} is generated. 
+
+On the user interface, a time is displayed for every grouped transaction. The time corresponds to the \texttt{origin\_server\_ts} field of the \texttt{create} event.
 
 A user should be able to create new transactions regardless of other transactions. Therefore, this event should be able to be sent at almost anytime, as long as the syntax is valid. One cannot create transactions with users outside the room. It is also forbidden to create transactions based on frozen transactions (see also "Frozen" state in \cite{plan}) since they are not modifiable.
+
+The sending user must participate in the transaction, that is, he/she must be in the \texttt{from} field or at least in one \texttt{to} field.
 
 Note that transactions created by this event cannot be used to perform settlement. A "settlement transaction" does not exist in Matrix events. Settlement is represented by the \texttt{com.matpay.settle} special event, even though it may be displayed as a normal transaction on the user interface.
 
@@ -270,174 +274,119 @@ Table \ref{table:event_create} specifies all fields in the event \texttt{content
 
 \begin{center}
 	\begin{table}[h]
-		\begin{tabular}{|c|c|p{11cm}|}
+		\begin{tabular}{|c|c|p{9cm}|}
 			\hline
 			Name & Type & Description \\
 			\hline
 			\texttt{from} & \texttt{string} & Fully qualified Matrix ID of the transaction source. \\
 			\hline
-			\texttt{to} & \texttt{string} & Fully qualified Matrix ID of the transaction target. \\
+			\texttt{txs} & \texttt{SimpleTransaction} & All simple transactions.\\
 			\hline
-			\texttt{group\_id} & \texttt{string} & Group ID of the transaction. Transactions that belong to the same grouped transaction have the same group ID.\\
+			\texttt{group\_id} & \texttt{string} & Group ID of the transaction. \\
 			\hline
-			\texttt{tx\_id} & \texttt{string} & Globally unique Identifier of the simple transaction.\\
-			\hline
-			\texttt{amount} & \texttt{integer} & The amount of the simple transaction (after split). In Euro cents.\\
+			\texttt{description} & \texttt{string} & Transaction description.\\
 			\hline
 		\end{tabular}
 		\caption{Event Content: \texttt{com.matpay.create}}
 		\label{table:event_create}
 	\end{table}
 \end{center}
+Table \ref{table:event_create_simple} specifies all fields in the type \texttt{SimpleTransaction}.
 
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|p{11cm}|}
+			\hline
+			Name & Type & Description \\
+			\hline
+			\texttt{to} & \texttt{string} & Fully qualified Matrix ID of the transaction target. \\
+			\hline
+			\texttt{tx\_id} & \texttt{string} & Globally unique Identifier of the simple transaction.\\
+			\hline
+			\texttt{amount} & \texttt{integer} & The amount of the simple transaction (after split). In Euro cents.\\
+			\hline
+		\end{tabular}
+		\caption{Subtype: \texttt{SimpleTransaction}}
+		\label{table:event_create_simple}
+	\end{table}
+\end{center}
 \paragraph{Event Validation}
 This event is syntactically valid if and only if:
 \begin{itemize}
-	\item \texttt{from} and \texttt{to} fields are fully qualified Matrix user IDs, and
+	\item \texttt{from} field and \texttt{to} fields are fully qualified Matrix user IDs, and
 	\item \texttt{group\_id} and \texttt{tx\_id} fields are UUIDs, and
-	\item \texttt{tx\_id} is globally unique in the entire application, that is, no previous \texttt{com.matpay.create} event exists with the same \texttt{tx\_id}, and
-	\item \texttt{amount} is a non-negative integer.
+	\item \texttt{tx\_id} is globally unique in the entire application, that is, no previous \texttt{com.matpay.create} event exists containing the same \texttt{tx\_id}, and
+	\item \texttt{amount} is a non-negative integer, and
+	\item \texttt{description} is not empty and contains valid UTF-8 text.
 \end{itemize}
 This event is semantically invalid if:
 \begin{itemize}
+	\item An existing \texttt{create} transaction exists with the same \texttt{group\_id}.
 	\item \texttt{from} and \texttt{to} fields contain users that does not belong to this room;
 	\item \texttt{from} and \texttt{to} fields combined (set union) does not contain the sending user;
-	\item there exists a previous \texttt{com.matpay.freeze} event, in which the \texttt{group\_id} field is the same as this event.
+	\item \texttt{to} fields combined (set union) contains repeating user;
+	% \item The \texttt{group\_id} of the event is associated with a previous \texttt{freeze} event and comes after a \texttt{settle} event indicated by a \texttt{freeze} event.
+  \item The \texttt{group\_id} of the event is not frozen. See section \ref{sec:event_freeze}.
 \end{itemize}
 In all other cases, the event is valid and the client must perform relevant operations to create such transaction.
 
 \paragraph{Example}
 In the following example \texttt{<A>}, \texttt{<B>}, \texttt{<C>} represents 3 different Matrix user IDs.
 
-To create a grouped transaction $A \rightarrow B, C, \mbox{ Amount: } 100$ with split $\{0.5, 0.5\}$, the following events are sent:
-\begin{lstlisting}[language=json, firstnumber=1]
-[
-  {
-    content: {
-  	from: <A>,
-  	to: <B>,
-  	group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
-  	tx_id: 'aa10b3ca-1ba5-4f44-92a4-3ea7e0f47c9a',
-  	amount: 50
-    },
-    type: 'com.matpay.create',
-    event_id: ...,
-    origin_server_ts: 60000,
-    room_id: ...,
-    sender: <A>
-  },
-  {
-    content: {
-	    from: <A>,
-	    to: <C>,
-	    group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
-	    tx_id: '5aeb3060-92fd-4f94-b2c2-47c59fe330a2',
-	    amount: 50
-    },
-    type: 'com.matpay.create',
-    event_id: ...,
-    origin_server_ts: 62000,
-    room_id: ...,
-    sender: <A>
-  }
-]
-\end{lstlisting}
-
-\subsubsection{Event: \texttt{com.matpay.describe}} \label{sec:event_describe}
-\paragraph{Event Type} Message Event
-
-Adds a description to the event. 
-
-The description is part of the original grouped transaction. Therefore, the \texttt{group\_id} is specified alongside the description text (instead of \texttt{tx\_id}). The user interface can provide some keywords or default texts for the \texttt{description} under certain contexts like settlement, but generally all valid UTF-8 texts can be used as a description. 
-
-A description can only be attached to an "existing" grouped transaction; that is, at least one \texttt{com.matpay.create} event must be sent with the same \texttt{group\_id} before a \texttt{com.matpay.describe} event. A \texttt{describe} event without a previous \texttt{create} event is invalid. In the case of describing a new transaction, this event does not modify transaction state.
-
-This event is used for both "creating" the description (attaching for the first time) and modifying the description. A \texttt{com.matpay.describe} event that was sent after an existing one modifies the transaction and triggers corresponding modification behaviours, that is, the transaction state is now "Defined".
-
-\paragraph{Content}
-Table \ref{table:event_describe} specifies all fields in the event \texttt{content} object.
-\begin{center}
-	\begin{table}[h]
-		\begin{tabular}{|c|c|p{11cm}|}
-			\hline
-			Name & Type & Description \\
-			\hline
-			\texttt{group\_id} & \texttt{string} & Group ID of the transaction to append description.\\
-			\hline
-			\texttt{description} & \texttt{string} & Description text\\
-			\hline
-		\end{tabular}
-		\caption{Event Content: \texttt{com.matpay.describe}}
-		\label{table:event_describe}
-	\end{table}
-\end{center}
-
-\paragraph{Event Validation}
-This event is syntactically valid if and only if:
-\begin{itemize}
-	\item \texttt{group\_id} field is valid UUID, and
-	\item \texttt{description} is valid UTF-8 text.
-\end{itemize}
-This event is semantically invalid if:
-\begin{itemize}
-	\item no \texttt{com.matpay.create} events with the same \texttt{group\_id} as this event was sent before this event, 
-	\item there exists a previous \texttt{com.matpay.freeze} event, in which the \texttt{group\_id} field is the same as this event.
-\end{itemize}
-In other cases this event is semantically valid. If no previous \texttt{com.matpay.describe} events exist, this event attaches a new description; if there is, this event modifies the existing description.
-
-
-\paragraph{Example}
-Following the example in \ref{sec:event_create}, A describes the transaction as 'paying for dinner'. A sends this event:
+To create a grouped transaction $A \rightarrow B, C, \mbox{ Amount: } 100$ with split $\{0.5, 0.5\}$, the following event is sent:
 \begin{lstlisting}[language=json, firstnumber=1]
 {
-	content: {
-		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
-		description: 'paying for dinner'
-	},
-	type: 'com.matpay.describe',
-	event_id: ...,
-	origin_server_ts: 64000,
-	room_id: ...,
-	sender: <A>
-}
+  content: {
+ 	from: <A>,
+ 	group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+ 	description: 'Pay dinner',
+ 	txs: [
+ 	{
+	  to: <B>,
+	  tx_id: 'aa10b3ca-1ba5-4f44-92a4-3ea7e0f47c9a',
+	  amount: 50
+ 	}, 
+	{
+   	to: <C>,
+   	tx_id: '5aeb3060-92fd-4f94-b2c2-47c59fe330a2',
+   	amount: 50
+	}
+  ],
+  type: 'com.matpay.create',
+  event_id: <E1>,
+  origin_server_ts: 60000,
+  room_id: ...,
+  sender: <A>
+},
 \end{lstlisting}
-Then, B rephrases this to be 'A paying for dinner B, C':
-\begin{lstlisting}[language=json, firstnumber=1]
-{
-	content: {
-		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
-		description: 'A paying for dinner B, C'
-	},
-	type: 'com.matpay.describe',
-	event_id: ...,
-	origin_server_ts: 66000,
-	room_id: ...,
-	sender: <B>
-}
-\end{lstlisting}
+
 \subsubsection{Event: \texttt{com.matpay.modify}} \label{sec:event_modify}
 \paragraph{Event Type} Message Event
 
 Modifies an existing transaction. 
 
-This event modifies a grouped transaction by "overwriting" information in a relevant simple transaction. That is, the simple transaction with the same \texttt{tx\_id} is modified with the new \texttt{amount} in this modification event.
+This event modifies a grouped transaction by "overwriting" information in the relevant grouped transaction. That is, the grouped transaction with the same \texttt{group\_id} is modified with the new \texttt{txs} in this modification event. The client needs to calculate delta changes itself to figure out what fields are actually modified. All fields that are not modified must be sent in its original content in the \texttt{modify} event.
 
-Note that this event is everything required to modify the "amount" and the "split configuration" in the grouped transaction. To modify the total amount of the grouped transaction, first reconstruct the split configuration and then resplit according to the new total amount. For each simple transaction a \texttt{com.matpay.modify} event is sent. To modify the split configuration, this event is sent for the affected split simple transactions with the new amount. See below for the split process.
+Note that this event is everything required to modify the "amount" and the "split configuration" in the grouped transaction. To modify the total amount of the grouped transaction, first reconstruct the split configuration and then resplit according to the new total amount. To modify the split configuration, this event is sent for the affected split simple transactions with the new amount. See below for the split process.
 
-Obviously modifying a nonexistent simple transaction is meaningless and invalid. Modifying a frozen transaction is also invalid. The new amount must also be non-negative. 
+Obviously modifying a nonexistent grouped transaction is meaningless and invalid. Modifying a frozen transaction is also invalid. The new amounts must also be non-negative. 
 
-The transaction state is set to "Defined" after modification. Note that this is not the only event that creates a "modification effect"; the \texttt{com.matpay.describe} event can also modify a transaction and reset transaction state to "Defined".
+The modification cannot "expand" the original grouped transaction, that is, the length of \texttt{txs} must be the same as the original \texttt{create} event and each simple transaction must corresponds (has the same \texttt{tx\_id}) to one simple transaction in \texttt{create} event.
+
+The transaction state is set to "Defined" after modification.
 \paragraph{Content}
-Table \ref{table:event_modify} specifies all fields in the event \texttt{content} object.
+Table \ref{table:event_modify} specifies all fields in the event \texttt{content} object. The definition of type \texttt{SimpleTransaction} is given in section \ref{sec:event_create}.
 \begin{center}
 	\begin{table}[h]
-		\begin{tabular}{|c|c|p{11cm}|}
+		\begin{tabular}{|c|c|p{9cm}|}
 			\hline
 			Name & Type & Description \\
 			\hline
-			\texttt{tx\_id} & \texttt{string} & Transaction ID of the simple transaction to modify.\\
+			\texttt{txs} & \texttt{SimpleTransaction} & All simple transactions.\\
 			\hline
-			\texttt{amount} & \texttt{integer} & Amount of the new transaction after modification.\\
+			\texttt{group\_id} & \texttt{string} & Group ID of the transaction.\\
+			\hline
+			\texttt{description} & \texttt{string} & Transaction description.\\
 			\hline
 		\end{tabular}
 		\caption{Event Content: \texttt{com.matpay.modify}}
@@ -447,77 +396,93 @@ Table \ref{table:event_modify} specifies all fields in the event \texttt{content
 \paragraph{Event Validation}
 This event is syntactically valid if and only if:
 \begin{itemize}
-	\item \texttt{tx\_id} field is a valid UUID, and
-	\item \texttt{amount} is a non-negative integer.
+	\item \texttt{to} fields are fully qualified Matrix user IDs, and
+	\item \texttt{group\_id} and \texttt{tx\_id} fields are UUIDs, and
+	\item \texttt{amount} is a non-negative integer, and
+	\item \texttt{description} is not empty and contains valid UTF-8 text.
 \end{itemize}
-This event only semantically valid if:
+This event is semantically valid only if:
 \begin{itemize}
-	\item The given \texttt{tx\_id} already exists, that is, a \texttt{com.matpay.create} event before this event was sent with the same \texttt{tx\_id}, and
-	\item The \texttt{group\_id} of the previous \texttt{com.matpay.create} event is not associated with a previous \texttt{com.matpay.freeze} event.
+	\item An existing \texttt{create} transaction exists with the same \texttt{group\_id}.
+	\item Each simple transaction in the \texttt{txs} field matches (has the same \texttt{tx\_id}) one simple transaction in the create event,
+	\item The \texttt{to} field of simple transactions are not modified,
+	\item The \texttt{sender} participates in this transaction,
+	\item The description or at least one simple transaction is modified,
+	% \item The \texttt{group\_id} of the event is not associated with a previous \texttt{freeze} event and does not come after a \texttt{settle} event indicated by a \texttt{freeze} event.
+	 \item The \texttt{group\_id} of the event is not frozen. See section \ref{sec:event_freeze}.
 \end{itemize}
-In this case the old simple transaction should be overridden with the new amount in the event. In all other cases the event is invalid and is discarded.
+In all other cases, the event is invalid and the modification is discarded.
 \paragraph{Example}
-Following the example in \ref{sec:event_describe}, A modifies his/her transaction with B and C to $A \rightarrow B, C, \mbox{ Amount: } 200$, increasing the total amount to 200. The following 2 events are sent:
-\begin{lstlisting}[language=json, firstnumber=1]
-[
-  {
-	content: {
-		tx_id: 'aa10b3ca-1ba5-4f44-92a4-3ea7e0f47c9a',
-		amount: 100
-	},
-	type: 'com.matpay.modify',
-	event_id: ...,
-	origin_server_ts: 68000,
-	room_id: ...,
-	sender: <A>
-  },
-  {
-	content: {
-		tx_id: '5aeb3060-92fd-4f94-b2c2-47c59fe330a2',
-		amount: 100
-	},
-	type: 'com.matpay.modify',
-	event_id: ...,
-	origin_server_ts: 70000,
-	room_id: ...,
-	sender: <A>
-  }
-]
-\end{lstlisting}
-The following event sent by C is invalid and is discarded by all clients, since it contains an invalid \texttt{tx\_id} (mistakenly using a \texttt{group\_id}):
+Following the example in \ref{sec:event_create}, A modifies his/her transaction with B and C to $A \rightarrow B, C, \mbox{ Amount: } 200$, increasing the total amount to 200. The following event is sent:
 \begin{lstlisting}[language=json, firstnumber=1]
 {
 	content: {
-		tx_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
-		amount: 150
-	},
-	type: 'com.matpay.modify',
-	event_id: ...,
-	origin_server_ts: 69000,
-	room_id: ...,
-	sender: <C>
+		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+		description: 'Pay dinner',
+		txs: [
+		{
+			to: <B>,
+			tx_id: 'aa10b3ca-1ba5-4f44-92a4-3ea7e0f47c9a',
+			amount: 100
+		}, 
+		{
+			to: <C>,
+			tx_id: '5aeb3060-92fd-4f94-b2c2-47c59fe330a2',
+			amount: 100
+		}
+		],
+		type: 'com.matpay.modify',
+		event_id: <E2>,
+		origin_server_ts: 62000,
+		room_id: ...,
+		sender: <A>
 }
 \end{lstlisting}
+The following event sent by C is invalid and is discarded by all clients, since it contains an invalid \texttt{tx\_id}:
+\begin{lstlisting}[language=json, firstnumber=1]
+{
+	content: {
+		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+		description: 'Pay dinner',
+		txs: [
+		{
+			to: <B>,
+			tx_id: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
+			amount: 100
+		}, 
+		{
+			to: <C>,
+			tx_id: '5aeb3060-92fd-4f94-b2c2-47c59fe330a2',
+			amount: 100
+		}
+		],
+		type: 'com.matpay.modify',
+		event_id: ...,
+		origin_server_ts: 64000,
+		room_id: ...,
+		sender: <C>
+}
+\end{lstlisting}
+
 \subsubsection{Event: \texttt{com.matpay.approve}} \label{sec:event_approve}
 \paragraph{Event Type} Message Event
 
 Approves the creation or modification of a grouped transaction. 
 
-A transaction, either creation or modification, does not come into effect (entering the "Approved" state) before all participants approve it. This includes the following events (these 3 events are called "data events" in this document):
+A transaction, either creation or modification, does not come into effect (entering the "Approved" state) before all participants approve it. This includes the following events (these 2 events are called "data events" in this document):
 \begin{itemize}
 	\item \texttt{com.matpay.create}
-	\item \texttt{com.matpay.describe}
 	\item \texttt{com.matpay.modify}
 \end{itemize}
 Sending this event indicates that the \texttt{sender} of this event is the person who is approving the corresponding transaction.
 
-Approval is granted on grouped transactions, not simple transactions. The \texttt{approve} event gives approval on the latest state and information of the grouped transaction, that is, sending \texttt{com.matpay.approval} signals that the sender has executed all data events before and agrees with the last pieces of information given by the 3 events. Events "overridden" (like a \texttt{modify} after \texttt{create}, a \texttt{describe} after \texttt{describe}) are effectively "ignored", since they are ineffective anyway. 
+Approval is granted on grouped transactions, not simple transactions. The \texttt{approve} event gives approval on a given data event, specified in the \texttt{event\_id} field. 
 
-After a data event is sent, the grouped transaction comes into effect if and only if everyone participating in the grouped transaction sends an \texttt{approved} event, including the \texttt{sender} him/herself of the above 3 events. Typically, the \texttt{sender} immediately sends an \texttt{approve} event after sending one of the above 3 events in a creating or modifying scenario. See below.
+After a data event is sent, the grouped transaction comes into effect if and only if everyone participating in the grouped transaction sends an \texttt{approved} event, including the \texttt{sender} him/herself of the data events. Typically, the \texttt{sender} immediately sends an \texttt{approve} event after sending one of the data events in a creating or modifying scenario. See below. Transaction enters the "Approved" state upon receiving the last required \texttt{approved} event.
 
-There is no opposing \texttt{reject} event. Rejection is done by resending an old \texttt{describe} or \texttt{modify} event. Rejecting a \texttt{create} event is done by modifying a corresponding amount to 0. See below. 
+Rejecting the creation or modification is done by using the \texttt{rejected} state event. See section \ref{sec:event_rejected}. 
 
-Only existing grouped transactions can be approved. For every data event, a user only needs to approve once. Dangling \texttt{approval} events (that does not match any data event or the transaction is already approved by the sender) are invalid and are discarded.
+Only existing grouped transactions can be approved. For every data event, a user only needs to approve once. Dangling \texttt{approval} events (that does not match any data event or the transaction is already approved by the sender) are invalid and discarded.
 \paragraph{Content}
 Table \ref{table:event_approve} specifies all fields in the event \texttt{content} object.
 \begin{center}
@@ -526,7 +491,7 @@ Table \ref{table:event_approve} specifies all fields in the event \texttt{conten
 			\hline
 			Name & Type & Description \\
 			\hline
-			\texttt{group\_id} & \texttt{string} & Group ID of the transaction to approve.\\
+			\texttt{event\_id} & \texttt{string} & The event ID of \texttt{create} or \texttt{modify} to approve.\\
 			\hline
 		\end{tabular}
 		\caption{Event Content: \texttt{com.matpay.approve}}
@@ -536,21 +501,23 @@ Table \ref{table:event_approve} specifies all fields in the event \texttt{conten
 \paragraph{Event Validation}
 This event is syntactically valid if and only if:
 \begin{itemize}
-	\item \texttt{group\_id} field is a valid UUID.
+	\item \texttt{event\_id} field is a valid Matrix Event ID.
 \end{itemize}
 This event is only semantically valid if:
 \begin{itemize}
-	\item there exists a data event before this event that has the same \texttt{group\_id}, and
-	\item between the data event and this event, an \texttt{approval} event with the same \texttt{group\_id} and the same \texttt{sender} does not exist.
+	\item there exists a data event before this event that has the same \texttt{event\_id}, and
+	\item the corresponding event is a \texttt{create} or \texttt{modify} event, and
+	\item between the data event and this event, an \texttt{approval} event with the same \texttt{event\_id} and the same \texttt{sender} does not exist, and
+	\item The event ID is not in the rejected event list of state event \texttt{rejected}. 
 \end{itemize}
 In all other cases, this event is invalid and should be discarded. 
 An \texttt{approval} event targeting a grouped transaction with a previous \texttt{freeze} event is always invalid, since a frozen transaction must already been approved by all participants.
 \paragraph{Example}
-After sending the \texttt{create} events in \ref{sec:event_create} and \ref{sec:event_describe}, A immediately sends this event for approving him/herself:
+After sending the \texttt{create} event in \ref{sec:event_create}, A immediately sends this event for approving him/herself:
 \begin{lstlisting}[language=json, firstnumber=1]
 {
 	content: {
-		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+		event_id: '<E1>',
 	},
 	type: 'com.matpay.approve',
 	event_id: ...,
@@ -564,7 +531,7 @@ Following the example in \ref{sec:event_modify}, A, B and C each sends an event 
 [
   {
 	content: {
-		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+		event_id: '<E2>',
 	},
 	type: 'com.matpay.approve',
 	event_id: ...,
@@ -574,7 +541,7 @@ Following the example in \ref{sec:event_modify}, A, B and C each sends an event 
   },
   {
 	content: {
-		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+		event_id: '<E2>',
 	},
 	type: 'com.matpay.approve',
 	event_id: ...,
@@ -584,7 +551,7 @@ Following the example in \ref{sec:event_modify}, A, B and C each sends an event 
   },
   {
 	content: {
-		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+		event_id: '<E2>',
 	},
 	type: 'com.matpay.approve',
 	event_id: ...,
@@ -599,7 +566,7 @@ The following event then sent by B is invalid:
 \begin{lstlisting}[language=json, firstnumber=1]
 {
 	content: {
-		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
+		event_id: '<E2>',
 	},
 	type: 'com.matpay.approve',
 	event_id: ...,
@@ -608,6 +575,80 @@ The following event then sent by B is invalid:
 	sender: <B>
 }
 \end{lstlisting}
+
+\subsubsection{Event: \texttt{com.matpay.rejected}} \label{sec:event_rejected}
+\paragraph{Event Type} State Event
+
+Maintains a list of rejected data events. 
+
+The 2 data events:
+\begin{itemize}
+	\item \texttt{com.matpay.create}
+	\item \texttt{com.matpay.modify}
+\end{itemize}
+can be rejected and invalidate their effects. 
+
+In order to perform rejection, a user adds the event ID of the corresponding event to the \texttt{events} array of the \texttt{rejected} state event of the room. This state event is created upon room creation in MatPay; if the room is created through other mechanisms, this state event should be created upon first use of this room in MatPay. The client should check if the change to this state event is successful on its own, retry when parallel modification is detected in order to prevent any race condition.
+
+Since anyone can reject a creation or modification, no special permission should be set on this state event. If the permission of this event in state event \texttt{m.room.power\_levels} is higher than 0, this room cannot be used for transactions and all MatPay events in this room are ignored. 
+
+If a \texttt{create} event is added to the \texttt{events} list, all events that have the same \texttt{group\_id} as the \texttt{create} are invalid, that is, rejecting transaction creation "wipes" the transaction in all possible client states. Client should maintain a list tracking such "dead" transactions. See section \ref{sec:storage_tx}.
+
+If a \texttt{modify} event is added to the \texttt{events} list, then this event is invalid , reversing the modification effect. Note that in this case only the referred modification is rejected; all other data events regarding the same transactions are kept intact. 
+
+\paragraph{Content}
+Table \ref{table:event_rejected} specifies all fields in the event \texttt{content} object. This state event has an empty \texttt{state\_key}.
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|p{11cm}|}
+			\hline
+			Name & Type & Description \\
+			\hline
+			\texttt{events} & \texttt{string[]} & The event IDs of all rejected events.\\
+			\hline
+		\end{tabular}
+		\caption{Event Content: \texttt{com.matpay.rejected}}
+		\label{table:event_rejected}
+	\end{table}
+\end{center}
+\paragraph{Event Validation}
+Instead of the entire event, the validity is decided on a per element bases of the \texttt{events} field. If an element is invalid, this single element is ignored. 
+Client may not have all message events when inspecting this event; in this case, the client should assume that all syntactically valid events do exist and check newly received message events against this list.
+The element is syntactically valid if and only if:
+\begin{itemize}
+	\item it is a valid Matrix Event ID.
+\end{itemize}
+The element is only semantically valid if:
+\begin{itemize}
+	\item The single event ID exists in the room, and
+	\item The event is a \texttt{create} or \texttt{modify} event.
+\end{itemize}
+
+\paragraph{Known Issues}
+\begin{itemize}
+	\item A malicious user can add the \texttt{create} events of some or all transactions in a room even if they are already approved, settled or frozen.
+	This can be guarded by ignoring \texttt{create} rejections if a transaction has been fully approved. However, this affects the initial state sync of a client.
+	\item Any user can reject a transaction, not just the participants. 
+\end{itemize}
+\paragraph{Example}
+The following state event indicates that someone has rejected the \texttt{modify} event in \ref{sec:event_modify}. 
+
+\begin{lstlisting}[language=json, firstnumber=1]
+{
+	content: {
+		events: [
+		<E2>,
+		]
+	},
+	type: 'com.matpay.rejected',
+	state_key: '',
+	event_id: ...,
+	origin_server_ts: 74000,
+	room_id: ...,
+	sender: <C>
+}
+\end{lstlisting}
+
 
 
 \subsubsection{Event: \texttt{com.matpay.settle}} \label{sec:event_settle}
@@ -685,7 +726,7 @@ The following event sent by C is invalid since C is on the debt-paying side:
 
 Prevents any further modification of a grouped transaction.
 
-A transaction is normally freely modifiable using 3 data events (see Section \ref{sec:event_approve} for the definition of data events). However, under certain circumstances, especially in the context of transaction settlement, a transaction should no longer be modifiable. This event "freezes" a grouped transaction, rendering all data events for the specified transaction after this event invalid. The transaction is now in "Frozen" state.
+A transaction is normally freely modifiable using the data events (see Section \ref{sec:event_approve} for the definition of data events). However, under certain circumstances, especially in the context of transaction settlement, a transaction should no longer be modifiable. This event "freezes" a grouped transaction, rendering all data events for the specified transaction after this event invalid. The transaction is now in "Frozen" state.
 
 The \texttt{group\_id} of the grouped transaction to be frozen is specified in this event. Only existing approved transactions can be frozen, that is, following the last data event of the given transaction, all participants have sent one \texttt{approve} event. Freezing a grouped transaction multiple times is also invalid and additional \texttt{freeze} events should be discarded.
 
@@ -773,7 +814,7 @@ Self storage is a special case of user storage that it stores information about 
 
 <TO BE DONE>
 
-\subsubsection{Transaction Storage}
+\subsubsection{Transaction Storage} \label{sec:storage_tx}
 
 Transactions are stored per room. The event specification in \ref{sec:event_create} requires that \texttt{tx\_id}s are globally unique, but no application logic issues can occur as long as \texttt{tx\_id} does not repeat within a room. Repeating \texttt{tx\_id} across different rooms is theoretically safe but not encouraged. The same statement also applies to \texttt{group\_id}.
 
@@ -803,30 +844,29 @@ A simple (not complex) storage for these basic informations (for every grouped t
   participants: string[]
 }
 \end{lstlisting}
-Only transactions that are approved at least once are stored inside this storage. Newly defined transactions, along with future modifications are stored in the approval status storage, pending for approval. See the next paragraph.
+Only transactions that are approved are stored inside this storage. Newly defined transactions, along with future modifications are stored in the approval status storage, pending for approval. See the next paragraph.
 \paragraph{Approval Status}
 This part is used to examine the current approval status of a transaction and temporarily store pending modifications. 
 
-The storage object contains a map from \texttt{group\_ids} to the corresponding transaction participants, each mapped to a boolean value indicating their approval. Upon receiving corresponding \texttt{approve} events, the boolean value is toggled.
+For every creation or modification, an object is required to store. The storage object contains a map from \texttt{event\_id} to the corresponding transaction participants, each mapped to a boolean value indicating their approval. Upon receiving corresponding \texttt{approve} events, the boolean value is toggled.
 
-The storage object also keeps a copy of the pending modifications, either a completely new transaction creation, a transaction modification or a description modification. Since the \texttt{approve} event always indicates the last data event, the pending object must store all cumulative differences between the current data events and the stored information in the basic information storage. 
+The storage object also keeps a copy of the pending modifications, either a completely new transaction creation or a transaction modification. Once all approvals are achieved, the creation or the modification is merged to the basic information storage. 
 
-Once all approvals are achieved, the creation or the modification is merged to the basic information storage. If the user wants to signal a rejection, since the basic information storage always contain the latest approved state, the program simply sends a \texttt{modify} event, recalling the basic information data. The user can also overwrite the modification. See below in application control flow.
+If the \texttt{event\_id} appeared on the \texttt{rejected} state event list, the approval status object is removed.
 
 A simple storage for approval status (for every grouped transaction) may have the following TypeScript data type:
 \begin{lstlisting}[language=json, firstnumber=1]
 {
+  event_id: string,
   group_id: string,
   approvals: Record<string, boolean>,
-  pending: {
-    pending_descrption: string | null,
-    pending_txs: Array<{
-    	tx_id: string,
-    	from: string,
-    	to: string,
-    	amount: number
-    }> | null
-  }
+  from: string,
+  txs: Array<{
+  	tx_id: string,
+  	to: string,
+  	amount: number
+  }>,
+  description: string,
 }
 \end{lstlisting}
 \subsubsection{Transaction Graph}
