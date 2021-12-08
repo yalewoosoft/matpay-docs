@@ -71,14 +71,17 @@ This section is divided into 2 subsections. The first subsection describes the h
 On the client side, MatPay is a web application that runs inside a browser. It does not use any operating system specific GUI libraries, does not use a specific client (other than a standard-conforming browser), nor does it use a desktop web wrapper like Electron.
 
 MatPay is designed as a Single-Page JavaScript Application (SPA) and uses a strict browser-server (B/S) architecture that separates the frontend logic and the backend logic. The browser fetches all resources from a web server, and then the application fetches data on its own from the backend. No server-side rendering is performed. 
+
 \begin{figure}[h]
 	\includegraphics[scale=0.5]{arch.png}
 	\centering
 	\caption{System Architecture}
+	\label{fig:arch}
 \end{figure}
+
 The backend of MatPay is Matrix, a federated network that was originally designed to transmit chat messages. As a result, no additional backend development is needed, since Matrix has the ability do store customized event data and provides an API for loading them. 
 
-Figure 1 is an overview of the 3 architectural endpoints of the system. 
+Figure \ref{fig:arch} is an overview of the 3 architectural endpoints of the system. 
 
 \paragraph{Client: Browser \& Frontend}
 The frontend part in the browser is the core of MatPay, and it is the sole part to be developed in this project. 
@@ -102,28 +105,67 @@ All transaction data are stored on Matrix using events (see below). The client d
 
 \paragraph{Web Server}
 All HTML, CSS, JavaScript files and application assets are served on a standalone web server using the nginx. The user starts the application by making a request on the browser to the web server and the browser downloads all necessary resources. After this step, the browser executes frontend code and the client no longer communicates with the web server.
-\subsection{System Components}
+\subsection{System Components} \label{sec:arch_component}
 
 This section describes tasks and functionalities of client components and the interactions between them. 
 
+\subsubsection{Overview} 
+
+MatPay uses the Vue Model-View-ViewModel (MVVM) architecture. Vue Single File Components (SFC) declare DOM elements to render (the View) and, together with corresponding Vuex stores, form the ViewModel to maintain and manipulate the client state. Models are stored typically in Vuex states and mutate on request of the ViewModel. 
+
+Models, including client states and Matrix event objects are defined in section \ref{sec:dm}. This section mainly describes the functionality and interactions of Vue Components that form the Views and ViewModels.
+
+Figure \ref{fig:class} is a UML Class Diagram\cite{uml}-like component diagram that gives an overview of all components. Notations of this graph are defined below:
+\begin{figure}[h]
+	\includegraphics[scale=0.05]{class_diagram.png}
+	\centering
+	\caption{Component Diagram}
+	\label{fig:class}
+\end{figure}
 
 
-\section{Data Model}
+\subsubsection{User Interface \& Components}
 
+This subsection describes the UI and components that are in charge of them. 
+
+The application consists of one single Vue App instance, which contains a navigation bar and a router view. All subcomponents are contained in this router view, depending on the current URL route.
+
+\paragraph{Navigation Bar \& Tabs}
+Every component that is accessed through the navigation bar is called a tab and it always involve a router change. 3 tabs are used: a rooms tab which displays a list of joined rooms; a login tab that provides the login form, and a home tab. The home tab is a stub; it performs redirection based on whether the user is logged in or not. If the user is not logged in, he/she is redirected to login; in the other case he/she is redirected to the rooms tab. 
+
+In the login tab, the username, password, and the homeserver is input by the user and passed to the user store to perform login. After that, the user is redirected to the rooms tab.
+
+The rooms tab presents a list (table) of all joined rooms. The component requests its data from the rooms store. Through 2 buttons, the user can then access 2 important views that implements the most functionalities of the program: The room detail view and the room transaction history view. The user is also able to create new rooms through a dialog, in which information about the new room is passed to the room store and then uploaded to Matrix.
+
+ Figure \ref{fig:ui_rooms} illustrates how the room table looks like.
+\begin{figure}[h]
+	\includegraphics[scale=0.7]{ui_1.png}
+	\centering
+	\caption{Rooms Tab}
+	\label{fig:ui_rooms}
+\end{figure}
+
+
+\subsubsection{Stores}
+
+
+\section{Data Model} \label{sec:dm}
 This section describes the data model, that is, all entities required for this application and relationships between them. 
 The first subsection describes the model using the classic entity-relationship (ER) diagram. The second subsection gives an overview on how entities are stored and processed on the client side. The third section describes how entities are actually persisted through Matrix events on the Matrix network.
 
 \subsection{Entities and Relationships} \label{sec:er}
-This section defines the entity-relationship data model. All MatPay functionalities are implemented within a Matrix room (that is, MatPay behaves as a standard Matrix client on room-independent features), therefore all following definitions assume that the user already joined a room.
+This section defines the entity-relationship data model. 
 
-Since no database storage is possible, this ER model cannot be directly transformed into an SQL relationship model. Entities given in this section are persisted on Matrix through custom state and message events (see subsection 3.3) and the event types does not necessarily match the ER entity types. Therefore, the ER model serves solely as an abstract description and implementation reference and does not in any sense represents the actual attributes and states defined on the backend storage.
+Since no database storage is possible, this ER model cannot be directly transformed into an SQL relationship model. As a result, these entities are solely used to maintain client states within the frontend and does not persist on its own. Entities given in this section are persisted on Matrix through custom state and message events (see subsection \ref{sec:event}) and the event types does not necessarily match the ER entity types. 
+
+The application needs to perform necessary data type translations in order to send, persist and receive such entities. Data passing between system components are described in \ref{sec:arch_component}, and the workflow of performing such action is described in \ref{sec:flow}.
 
 Note that all transaction structures introduced in this subsection does not contain necessary steps for transaction settlement; settlement is not performed by adding a "real" grouped transaction (see \ref{sec:er_grouped_tx}) but a special operation on its own; see below.
 
-Figure \ref{fig:er} is an ER diagram that visualizes all 3 entities. All cardinalities are given in Crow's foot notation\cite{card}. This notation is equivalent (one-to-one correspondence, bijective) to the ISO/IEC 19763\cite{iso} (min, max) notation.
+Figure \ref{fig:er} is an ER diagram that visualizes all 3 entities. All cardinalities are given in the ISO/IEC 19763\cite{iso} (min, max) notation. UML Class Diagram-like inheritance arrows are used, except which all other arrows represent entity relations.
 
 \begin{figure}[h]
-	\includegraphics[scale=0.5]{er.png}
+	\includegraphics[scale=0.1]{er.png}
 	\centering
 	\caption{Entity-Relationship Diagram}
 	\label{fig:er}
@@ -132,7 +174,7 @@ Figure \ref{fig:er} is an ER diagram that visualizes all 3 entities. All cardina
 \paragraph{Entity: User}
 Users are actual agents that operates MatPay. In MatPay, users are identified by the fully-qualified Matrix user ID (see section 4.4.6.1 of \cite{spec}). Users authenticate against Matrix using username-password authentication (section 4.4.4.1 of \cite{spec})  to prove their control over the account. Users also have a display name to be shown in a room. 
 
-Table \ref{table:er_user} is a list of all attributes. Relationships are defined on entity "Grouped Transaction" and "Simple Transaction". 
+Table \ref{table:er_user} is a list of all attributes.
 \begin{center}
 	\begin{table}[h]
 		\begin{tabular}{|c|c|c|c|}
@@ -149,21 +191,52 @@ Table \ref{table:er_user} is a list of all attributes. Relationships are defined
 	\end{table}
 \end{center}
 
+
+\paragraph{Entity: Room} 
+
+A room on Matrix is a place to send and receive events, as defined by \cite{spec}. From the user perspective, a room is a place to send chat messages and transactions. 
+
+A room has a unique room ID and a name to be displayed. it also contains a \texttt{chat\_log} which is a list of messages. This attribute is used to display both chat messages and transactions (see also \ref{sec:er_message}). 
+
+A room contains a limited number of users (in the ER diagram it is represented by the reverse relationship \texttt{joined\_rooms}) and some users as admins. Each room contains some transactions and a transaction graph.
+Table \ref{table:er_room} is a list of all attributes and relationships.
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|c|p{6cm}|}
+			\hline
+			Attribute/Relationship & Type & Key/Cardinality & Description \\
+			\hline
+			room\_id & string & Primary Key & Matrix room ID \\
+			\hline
+			name & string & & Name of the room shown \\
+			\hline
+		  chat\_log & Message & one-to-many & All messages displayed in chat interface \\
+			\hline
+			grouped\_txs & GroupedTransaction & one-to-many & All transactions in the room\\
+			\hline
+			users & User & many-to-many & List of joined users (in diagram: reverse relationship \texttt{joined\_rooms}) \\
+			\hline
+		\end{tabular}
+		\caption{Entity Attributes: Room}
+		\label{table:er_room}
+	\end{table}
+\end{center}
+
 \paragraph{Entity: Grouped Transaction} \label{sec:er_grouped_tx}
 A grouped transaction is a transaction that can be inputted, processed and displayed on the user side, that is, on the user interface. It matches the definition of a transaction before split in the planning document\cite{plan}. 
 
-A grouped transaction has one user as transaction source ("from") and one or more users as transaction target ("to"). One-to-one transactions and one-to-many transactions are not distinguished explicitly; they are identified through the length of the "to" association. 
+A grouped transaction has one user as transaction source ("from"). Transaction targets are specified in simple transactions. One-to-one transactions and one-to-many transactions are not distinguished explicitly; they are identified through the number of simple transactions. 
 
 A grouped transaction has a group ID that acts as the unique identifier within a room. Since a grouped transaction is always split into simple transactions (see entity "Simple Transaction" below), there must be an attribute that allows regrouping of individual simple transactions after split. Same group ID is assigned to simple transactions that are split with the same grouped transaction.
 
 Every grouped transaction also has a description and a state. It does not have an 'amount' attribute since it can be calculated from the amount of all related simple transactions. It also does not have an explicit split configuration (see Definition "Split Configuration" in \cite{spec}) since it can be calculated by summing all amounts of simple transactions and dividing each one against the sum. 
 
-Table \ref{table:er_grouped_tx_attr} is a list of all attributes. Table \ref{table:er_grouped_tx_rel} is a list of all relationships with other entities. The "splits" relationship is defined on the entity "Simple Transaction".
+Table \ref{table:er_grouped_tx} is a list of all attributes and relationships. 
 \begin{center}
 	\begin{table}[h]
 		\begin{tabular}{|c|c|c|c|}
 			\hline
-			Attribute & Type & Key & Description \\
+			Attribute/Relationship & Type & Key/Cardinality & Description \\
 			\hline
 			group\_id & string & Primary Key & Unique within a room \\
 			\hline
@@ -171,72 +244,129 @@ Table \ref{table:er_grouped_tx_attr} is a list of all attributes. Table \ref{tab
 			\hline
 			state & string & & See "Transaction States" in \cite{spec} \\
 			\hline
-		\end{tabular}
-		\caption{Entity Attributes: Grouped Transaction}
-		\label{table:er_grouped_tx_attr}
-	\end{table}
-	\begin{table}[h]
-		\begin{tabular}{|c|c|c|c|}
-			\hline
-			Relationship & Entity & Cardinality & Description \\
+			timestamp & Date & & Time of the transaction \\
 			\hline
 			from & User & one-to-one & Transaction source \\
 			\hline
-			to & User & one-to-many & Transaction target \\
+			txs & SimpleTransaction & one-to-many & Simple transactions after split \\
 			\hline
 		\end{tabular}
-		\caption{Entity Relationships: Grouped Transaction}
-		\label{table:er_grouped_tx_rel}
+		\caption{Entity Attributes: Grouped Transaction}
+		\label{table:er_grouped_tx}
 	\end{table}
 \end{center}
 
 \paragraph{Entity: Simple Transaction}
 A simple transaction represents a transaction after split. It is the "transaction data type" that the application actually processes and persists and should not be displayed to the user.
 
-A grouped transaction is split into simple transactions according to the split algorithm given in \cite{plan}. As a result, it contains only one user as transaction source ("from") and one user as transaction target ("to"). Note that a one-to-one grouped transaction is also "split" into exactly one simple transaction, keeping its original source and (single-user) target unchanged.
+A grouped transaction is split into simple transactions according to the split algorithm given in \cite{plan}. As a result, it contains only one user as transaction target ("to"). Note that a one-to-one grouped transaction is also "split" into exactly one simple transaction, keeping its original source and (single-user) target unchanged.
 
-Through the relationship "splits", all simple transactions also store the attribute "group ID". The group ID of every simple transaction is the same as the group ID of its originating grouped transaction (a foreign key). This allows the application to distinguish simple transactions from different grouped transactions and be able to reconstruct the original form at any time, since what the users would see is always the original grouped form. In addition, every simple transaction has a unique ID to identify itself. 
+Simple transactions from the same grouped transaction share the same group ID (through the \texttt{txs} relationship). This allows the application to distinguish simple transactions from different grouped transactions and be able to reconstruct the original form at any time, since what the users would see is always the original grouped form. In addition, every simple transaction has a unique ID to identify itself. 
 
 The amount of a simple transaction equals to the amount after running the split algorithm on the originating grouped transaction against a given split configuration. The integer represents the smallest currency unit, in this case the Euro cent.
 
-A "prev" relationship is defined to point to possibly another simple transaction in order to store the old transaction in a transaction modification. See section 3.3 for implementation details.
-
-Table \ref{table:er_simple_tx_attr} is a list of all attributes. Table \ref{table:er_simple_tx_rel} is a list of all relationships with other entities.
+Table \ref{table:er_simple_tx} is a list of all attributes and relationships.
 \begin{center}
 	\begin{table}[h]
 		\begin{tabular}{|c|c|c|c|}
 			\hline
-			Attribute & Type & Key & Description \\
+			Attribute/Relationship & Type & Key/Cardinality & Description \\
 			\hline
 			tx\_id & string & Primary Key & Globally unique \\
 			\hline
 			amount & integer & & Set by split algorithm, in Euro cents \\
 			\hline
+			to & User & many-to-one & Transaction target \\
+			\hline
 		\end{tabular}
 		\caption{Entity Attributes: Simple Transaction}
-		\label{table:er_simple_tx_attr}
-	\end{table}
-	\begin{table}[h]
-		\begin{tabular}{|c|c|c|c|}
-			\hline
-			Relationship & Entity & Cardinality & Description \\
-			\hline
-			from & User & one-to-one & Transaction source \\
-			\hline
-			to & User & one-to-one & Transaction target \\
-			\hline
-			splits & Grouped Transaction & one-to-many & Transaction before split \\
-			\hline
-			prev & Simple Transaction & one-to-one & Old transaction before modification \\
-			\hline
-		\end{tabular}
-		\caption{Entity Relationships: Simple Transaction}
-		\label{table:er_simple_tx_rel}
+		\label{table:er_simple_tx}
 	\end{table}
 \end{center}
 
+\paragraph{Entity: Transaction Graph}
+In order to calculate the settlement target and amount, a transaction graph must be stored. The reduction algorithm then runs on the graph. 
 
-\subsection{Matrix Events}
+A unique graph is maintained in every room to include all transactions in the room. The graph is represented by an adjacency list: the key represents the "from" users, that is, the transaction sources in the room. The value is a tuple; for every simple transaction, the target and the amount is stored on the graph. 
+
+Table \ref{table:er_tx_graph} is a list of all attributes and relationships.
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|c|c|}
+			\hline
+			Attribute/Relationship & Type & Key/Cardinality & Description \\
+			\hline
+			adjacencyList & Array &  & Adjacency list representation of the graph \\
+			\hline
+		\end{tabular}
+		\caption{Entity Attributes: Transaction Graph}
+		\label{table:er_tx_graph}
+	\end{table}
+\end{center}
+
+\paragraph{Entity: Message (Chat Message, TxPlaceHolder)} \label{sec:er_message}
+
+This entity is used to display messages inside the chat region. The chat log of every room consists of a list of such messages.
+
+Two types of messages exist. Chat messages are used to store and display text chats. They contain the sending user, a text string and a sending timestamp. 
+
+Transactions are also part of the chat log, but they are treated differently. Instead of the transaction itself (see \ref{sec:er_grouped_tx}), a placeholder is stored in the chat log that has a reference to the transaction object. This integrates transactions into ordinary chat messages.
+
+
+The Message entity type itself is abstract and has no attributes. Table \ref{table:er_msg_chat} is a list of all attributes and relationships of chat messages. Table \ref{table:er_msg_tx} is a list of all attributes and relationships of the placeholder.
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|c|c|}
+			\hline
+			Attribute/Relationship & Type & Key/Cardinality & Description \\
+			\hline
+			content & string &  & Text string of a chat message \\
+			\hline
+			timestamp & Date &  & Sending time of the message \\
+			\hline
+			sender & User & many-to-one & Sending user \\
+			\hline
+		\end{tabular}
+		\caption{Entity Attributes: Chat Message}
+		\label{table:er_msg_chat}
+	\end{table}
+\begin{table}[h]
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		Attribute/Relationship & Type & Key/Cardinality & Description \\
+		\hline
+		reference & GroupedTransaction & many-to-one & The actual transaction \\
+		\hline
+	\end{tabular}
+	\caption{Entity Attributes: Transaction Placeholder}
+	\label{table:er_msg_tx}
+\end{table}
+\end{center}
+
+
+\paragraph{Entity: Pending Approval}
+In order to store modifications of a transaction temporarily and merge them after approval, a set of pending modifications must be maintained for every grouped transaction. 
+
+A grouped transaction may have many pending approvals due to the possibility of parallel pending modifications. For every modification, the \texttt{changes} relationship stores the actual changes, that is, the copy of simple transactions after modification. It also contains a boolean table that stores which users have approved the modification. If every item in the table is true, this modification is completely approved and should be merged.
+
+Table \ref{table:er_approval} is a list of all attributes and relationships.
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|c|p{4cm}|}
+			\hline
+			Attribute/Relationship & Type & Key/Cardinality & Description \\
+			\hline
+			approvals & Record<User, boolean> &  & Table to store who has approved \\
+			\hline
+			changes & SimpleTransaction &  one-to-many & Actual changes to the transaction \\
+			\hline
+		\end{tabular}
+		\caption{Entity Attributes: Transaction Graph}
+		\label{table:er_approval}
+	\end{table}
+\end{center}
+
+\subsection{Matrix Events} \label{sec:event}
 
 This section defines all Matrix events used in MatPay. Through the following events, the client is able to transmit and persist transaction data on the Matrix network and manipulate them when necessary. 
 
@@ -920,10 +1050,22 @@ A graph storage may look like this:
 \end{lstlisting}
 All strings above represent user IDs.
 
-\section{Application Control \& Data Flow}
+\section{Application Control \& Data Flow} \label{sec:flow}
 
+This section describes detailed procedural workflows of the application. For every user procedure, an activity diagram is given, describing the interaction between the user, frontend and Matrix network. Detailed control flow and data passing between the application and Matrix are defined. Also, this section defines predictable exception conditions and defines how errors and exceptions are handled.
 
+The following 4 procedures are defined in this section:
+\begin{itemize}
+	\item Room Creation
+	\item Transaction Creation \& Approval
+	\item Transaction History \& Balance
+	\item Transaction Settlement
+\end{itemize}
 
+\subsection{Room Creation}
+\subsection{Transaction Creation \& Approval}
+\subsection{Transaction History \& Balance}
+\subsection{Transaction Settlement}
 \section{Time Estimation}
 
 
@@ -947,7 +1089,7 @@ All strings above represent user IDs.
 	Information technology — Metamodel framework for interoperability (MFI) — Part 12: Metamodel for information model registration
 	
 	\bibitem{uuid}
-	Recommendation ITU-T X.667 | ISO/IEC 9834-8 specifies procedures for the generation of universally unique identifiers (UUIDs) and for their use in the international object identifier tree under the joint UUID arc., https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=11746\&lang=en
+	Recommendation ITU-T X.667 | ISO/IEC 9834-8 specifies procedures for the generation of universally unique identifiers (UUIDs) and for their use in the international object ideOKntifier tree under the joint UUID arc., https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=11746\&lang=en
 	
 	
 \end{thebibliography}
