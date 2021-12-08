@@ -39,16 +39,15 @@
 \contentsline {paragraph}{\nonumberline Content}{22}{paragraph*.53}%
 \contentsline {paragraph}{\nonumberline Event Validation}{22}{paragraph*.55}%
 \contentsline {paragraph}{\nonumberline Example}{23}{paragraph*.57}%
+\contentsline {subsubsection}{\numberline {3.2.6}Other Events}{24}{subsubsection.3.2.6}%
 \contentsline {subsection}{\numberline {3.3}Client Storage \& State Maintenance}{24}{subsection.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.1}Room Storage}{24}{subsubsection.3.3.1}%
-\contentsline {subsubsection}{\numberline {3.3.2}User Storage}{24}{subsubsection.3.3.2}%
-\contentsline {subsubsection}{\numberline {3.3.3}Self Storage}{25}{subsubsection.3.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.4}Transaction Storage}{25}{subsubsection.3.3.4}%
-\contentsline {paragraph}{\nonumberline Basic Information}{25}{paragraph*.59}%
-\contentsline {paragraph}{\nonumberline Approval Status}{26}{paragraph*.61}%
-\contentsline {subsubsection}{\numberline {3.3.5}Transaction Graph}{27}{subsubsection.3.3.5}%
-\contentsline {subsubsection}{\numberline {3.3.6}Chat Storage}{28}{subsubsection.3.3.6}%
-\contentsline {section}{\numberline {4}Application Control \& Data Flow}{28}{section.4}%
-\contentsline {section}{\numberline {5}Optimization}{28}{section.5}%
-\contentsline {section}{\numberline {6}Time Estimation}{28}{section.6}%
+\contentsline {subsubsection}{\numberline {3.3.1}Room Storage}{25}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}User Storage}{25}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}Chat Storage}{26}{subsubsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.4}Transaction Storage}{27}{subsubsection.3.3.4}%
+\contentsline {paragraph}{\nonumberline Basic Information}{27}{paragraph*.59}%
+\contentsline {paragraph}{\nonumberline Approval Status}{28}{paragraph*.61}%
+\contentsline {subsubsection}{\numberline {3.3.5}Transaction Graph}{29}{subsubsection.3.3.5}%
+\contentsline {section}{\numberline {4}Application Control \& Data Flow}{30}{section.4}%
+\contentsline {section}{\numberline {5}Time Estimation}{30}{section.5}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
