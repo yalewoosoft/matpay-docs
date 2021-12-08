@@ -554,7 +554,7 @@ Following the example in \ref{sec:event_modify}, A, B and C each sends an event 
 		event_id: '<E2>',
 	},
 	type: 'com.matpay.approve',
-	event_id: ...,
+	event_id: <E3>,
 	origin_server_ts: 72000,
 	room_id: ...,
 	sender: <C>
@@ -579,7 +579,7 @@ The following event then sent by B is invalid:
 \subsubsection{Event: \texttt{com.matpay.rejected}} \label{sec:event_rejected}
 \paragraph{Event Type} State Event
 
-Maintains a list of rejected data events. 
+Maintains a list of rejected data events for every user.
 
 The 2 data events:
 \begin{itemize}
@@ -588,16 +588,21 @@ The 2 data events:
 \end{itemize}
 can be rejected and invalidate their effects. 
 
-In order to perform rejection, a user adds the event ID of the corresponding event to the \texttt{events} array of the \texttt{rejected} state event of the room. This state event is created upon room creation in MatPay; if the room is created through other mechanisms, this state event should be created upon first use of this room in MatPay. The client should check if the change to this state event is successful on its own, retry when parallel modification is detected in order to prevent any race condition.
+Every user has a \texttt{rejected} state event with the \texttt{user\_id} as the \texttt{state\_key}. In order to perform rejection, a user adds the event ID of the corresponding event to the \texttt{events} array of the \texttt{rejected} state event. These state events are created upon room creation in MatPay; if the room is created through other mechanisms, these state events should be created upon first use of this room in MatPay. 
 
-Since anyone can reject a creation or modification, no special permission should be set on this state event. If the permission of this event in state event \texttt{m.room.power\_levels} is higher than 0, this room cannot be used for transactions and all MatPay events in this room are ignored. 
+Since anyone can possibly reject a creation or modification, no special permission should be set on this state event. If the permission of this event in state event \texttt{m.room.power\_levels} is higher than 0, this room cannot be used for transactions and all MatPay events in this room are ignored. 
 
-If a \texttt{create} event is added to the \texttt{events} list, all events that have the same \texttt{group\_id} as the \texttt{create} are invalid, that is, rejecting transaction creation "wipes" the transaction in all possible client states. Client should maintain a list tracking such "dead" transactions. See section \ref{sec:storage_tx}.
+If a \texttt{create} event is added to one of the \texttt{events} lists, all events that have the same \texttt{group\_id} as the \texttt{create} are invalid, that is, rejecting transaction creation "wipes" the transaction in all possible client states. Client should maintain a list tracking such "dead" transactions. See section \ref{sec:storage_tx}.
 
-If a \texttt{modify} event is added to the \texttt{events} list, then this event is invalid , reversing the modification effect. Note that in this case only the referred modification is rejected; all other data events regarding the same transactions are kept intact. 
+If a \texttt{modify} event is added to one of the \texttt{events} lists, then this event is invalid , reversing the modification effect. Note that in this case only the referred modification is rejected; all other data events regarding the same transactions are kept intact. 
+
+Only the participating users of a transaction can reject the creation and modification. For every element (the \texttt{event\_id} of a creation/modification) in the event, if the rejecting user (\texttt{state\_key}) does not participate in the transaction, this element is ignored.
 
 \paragraph{Content}
-Table \ref{table:event_rejected} specifies all fields in the event \texttt{content} object. This state event has an empty \texttt{state\_key}.
+\texttt{state\_key}: A Matrix user ID. The event represents the rejected event list of this user.
+
+
+Table \ref{table:event_rejected} specifies all fields in the event \texttt{content} object. 
 \begin{center}
 	\begin{table}[h]
 		\begin{tabular}{|c|c|p{11cm}|}
@@ -613,7 +618,8 @@ Table \ref{table:event_rejected} specifies all fields in the event \texttt{conte
 \end{center}
 \paragraph{Event Validation}
 Instead of the entire event, the validity is decided on a per element bases of the \texttt{events} field. If an element is invalid, this single element is ignored. 
-Client may not have all message events when inspecting this event; in this case, the client should assume that all syntactically valid events do exist and check newly received message events against this list.
+Client may not have all message events when inspecting this event; in this case, the client should assume that all syntactically valid events do exist and check newly received message events against the combination of all \texttt{rejected} events.
+
 The element is syntactically valid if and only if:
 \begin{itemize}
 	\item it is a valid Matrix Event ID.
@@ -621,17 +627,17 @@ The element is syntactically valid if and only if:
 The element is only semantically valid if:
 \begin{itemize}
 	\item The single event ID exists in the room, and
-	\item The event is a \texttt{create} or \texttt{modify} event.
+	\item The event is a \texttt{create} or \texttt{modify} event, and
+	\item The \texttt{state\_key} is in the \texttt{from} field or at least in one \texttt{to} field of the corresponding transaction.
 \end{itemize}
 
 \paragraph{Known Issues}
 \begin{itemize}
 	\item A malicious user can add the \texttt{create} events of some or all transactions in a room even if they are already approved, settled or frozen.
-	This can be guarded by ignoring \texttt{create} rejections if a transaction has been fully approved. However, this affects the initial state sync of a client.
-	\item Any user can reject a transaction, not just the participants. 
+	This can be guarded by ignoring \texttt{create} rejections if a transaction has been fully approved. However, this workaround would affect the initial state sync of a client.
 \end{itemize}
 \paragraph{Example}
-The following state event indicates that someone has rejected the \texttt{modify} event in \ref{sec:event_modify}. 
+The following state event indicates that C has rejected the \texttt{modify} event in \ref{sec:event_modify}. 
 
 \begin{lstlisting}[language=json, firstnumber=1]
 {
@@ -641,7 +647,7 @@ The following state event indicates that someone has rejected the \texttt{modify
 		]
 	},
 	type: 'com.matpay.rejected',
-	state_key: '',
+	state_key: '<C>',
 	event_id: ...,
 	origin_server_ts: 74000,
 	room_id: ...,
@@ -654,15 +660,22 @@ The following state event indicates that someone has rejected the \texttt{modify
 \subsubsection{Event: \texttt{com.matpay.settle}} \label{sec:event_settle}
 \paragraph{Event Type} Message Event
 
-Settles with a given user, zeroing out the relative balance between the sender and the target.
+Settles with a given user, zeroing out the relative balance between the sender and the target. Existing transactions are no longer modifiable.
 
-This event signals that the sending user has received the corresponding payment from the specified user (\texttt{user\_id} in the \texttt{content} field) and the specified user "does not owe anything" to the sending user any more. The user-side logic of transaction settlement is defined in \cite{plan}
+This event signals that the sending user has received the corresponding payment from the specified user (\texttt{user\_id} in the \texttt{content} field) with the given \texttt{amount} and the specified user "does not owe anything" to the sending user any more. The user-side logic of transaction settlement is defined in \cite{plan}
 
-To settle with a user, send this event with the target's fully-qualified user ID. Sending this event creates a "virtual settlement transaction" that is not defined by data events and does not exist in the Matrix event history. The amount of this transaction is determined by the settlement and optimization algorithm (see below) and takes effect as if the debt was paid using a standard transaction. The user interface displays this process as a normal transaction (see above). This "virtual transaction" is not modifiable and has no \texttt{group\_id}.
+To settle with a user, send this event with the target's fully-qualified user ID and the amount to settle. Sending this event creates a "virtual settlement transaction" that is not defined by data events and takes effect as if the debt was paid using a standard transaction. The user interface displays this process as a normal transaction (see above). This "virtual transaction" is not modifiable and has no \texttt{group\_id}.
 
 The sender must be on the receiving side in order to settle; a \texttt{settle} event with a \texttt{sender} on the owning side is invalid and must be discarded or explicitly hinted. Sending this event when there is nothing to settle is also invalid. The client must maintain relevant data structures (see below) to verify if this event is valid. Only fully approved grouped transactions count in the settlement process.
 
-After this event, the sender should also send corresponding \texttt{freeze} events (see below) to freeze existing transactions.
+The \texttt{amount} field specifies the amount to settle. The user interface does not allow a manual input; this field should always be the full open balance between the 2 users. The data structure allows a "partial settlement" however, which means that not settling the full debt is still semantically valid.
+
+A transaction is normally freely modifiable using the data events (see Section \ref{sec:event_approve} for the definition of data events). However, in the context of transaction settlement, all previous transactions should no longer be modifiable. This event creates an expected side effect that all existing transactions are "frozen", rendering all data events for the specified transaction after settlement invalid. 
+
+The freezing does not start with this event. The starting point of the frozen effect is specified in the field \texttt{event\_id}. This event should be chosen as close to this event as possible, typically the direct parent of this event in the event DAG. 
+Settlement transactions are designed to be a special event due to it not following the standard transaction states. 
+
+Note that there could be data events between the given starting point event and this \texttt{settle} event. If these events cause a modification to previous events (that are now invalid due to settlement), corresponding change should be rolled back or an error should be raised. 
 
 Settlement transactions are designed to be a special event due to it not following the standard transaction states.
 \paragraph{Content}
@@ -675,6 +688,10 @@ Table \ref{table:event_settle} specifies all fields in the event \texttt{content
 			\hline
 			\texttt{user\_id} & \texttt{string} & User ID of the user to settle with.\\
 			\hline
+			\texttt{amount} & \texttt{integer} & The amount to settle.\\
+			\hline
+			\texttt{event\_id} & \texttt{string} & The starting point where all previous transactions are frozen.\\
+			\hline
 		\end{tabular}
 		\caption{Event Content: \texttt{com.matpay.settle}}
 		\label{table:event_settle}
@@ -684,12 +701,16 @@ Table \ref{table:event_settle} specifies all fields in the event \texttt{content
 This event is syntactically valid if and only if:
 \begin{itemize}
 	\item \texttt{user\_id} field is a fully qualified Matrix user ID, and
-	\item user with the given \texttt{user\_id} is in the room.
+	\item user with the given \texttt{user\_id} is in the room, and
+	\item \texttt{event\_id} is a valid Matrix event ID, and
+	\item \texttt{amount} is a positive integer.
 \end{itemize}
 This event is only semantically valid if:
 \begin{itemize}
 	\item after running the settlement and optimization algorithm, there exists open balance between the sender and the user with specified \texttt{user\_id}, and
-	\item the sending user is on the receiving side.
+	\item the sending user is on the receiving side, and
+	\item the \texttt{amount} field is smaller or the same as this open balance, and
+	\item the \texttt{event\_id} matches a previous event.
 \end{itemize}
 After sending this event, a "virtual transaction" is created as if the debt of the specified user is paid to the sending user with this transaction. 
 \paragraph{Example}
@@ -698,6 +719,8 @@ Following the example in \ref{sec:event_approve}, B now has an open debt to A wi
 {
 	content: {
 		user_id: <B>,
+		event_id: <E3>,
+		amount: 100
 	},
 	type: 'com.matpay.settle',
 	event_id: ...,
@@ -711,6 +734,8 @@ The following event sent by C is invalid since C is on the debt-paying side:
 {
 	content: {
 		user_id: <A>,
+		event_id: <E3>,
+		amount: 100
 	},
 	type: 'com.matpay.settle',
 	event_id: ...,
@@ -719,72 +744,13 @@ The following event sent by C is invalid since C is on the debt-paying side:
 	sender: <C>
 }
 \end{lstlisting}
-
-
-\subsubsection{Event: \texttt{com.matpay.freeze}} \label{sec:event_freeze}
-\paragraph{Event Type} Message Event
-
-Prevents any further modification of a grouped transaction.
-
-A transaction is normally freely modifiable using the data events (see Section \ref{sec:event_approve} for the definition of data events). However, under certain circumstances, especially in the context of transaction settlement, a transaction should no longer be modifiable. This event "freezes" a grouped transaction, rendering all data events for the specified transaction after this event invalid. The transaction is now in "Frozen" state.
-
-The \texttt{group\_id} of the grouped transaction to be frozen is specified in this event. Only existing approved transactions can be frozen, that is, following the last data event of the given transaction, all participants have sent one \texttt{approve} event. Freezing a grouped transaction multiple times is also invalid and additional \texttt{freeze} events should be discarded.
-
-This event itself does not restrict its usage context, that is, this event remains valid even if it is not sent after some \texttt{settle} event. This allows the client to possibly implement other behaviours in the future when freezing a transaction makes sense in other scenarios. Currently, this event is only required to be sent after settlement. 
-
-\paragraph{Content}
-Table \ref{table:event_freeze} specifies all fields in the event \texttt{content} object.
-\begin{center}
-	\begin{table}[h]
-		\begin{tabular}{|c|c|p{11cm}|}
-			\hline
-			Name & Type & Description \\
-			\hline
-			\texttt{group\_id} & \texttt{string} & Group ID of the transaction to freeze.\\
-			\hline
-		\end{tabular}
-		\caption{Event Content: \texttt{com.matpay.freeze}}
-		\label{table:event_freeze}
-	\end{table}
-\end{center}
-\paragraph{Event Validation}
-This event is syntactically valid if and only if:
-\begin{itemize}
-	\item \texttt{group\_id} field is a valid UUID.
-\end{itemize}
-This event is only semantically valid if:
-\begin{itemize}
-	\item there exists a data event before this event that has the same \texttt{group\_id}, and
-	\item after the last data event, all participants of this transaction have sent one \texttt{approved} event (the grouped transaction is in state "Approved"), and
-	\item the transaction is not associated with a previous \texttt{freeze} event.
-\end{itemize}
-After sending this event, the transaction enters state "Frozen" and is no longer modifiable. All 3 data events:
-\begin{itemize}
-	\item \texttt{com.matpay.create}
-	\item \texttt{com.matpay.describe}
-	\item \texttt{com.matpay.modify}
-\end{itemize}
-after this event are invalid.
-\paragraph{Example}
-Following the example in \ref{sec:event_settle}, A completes the "settlement process" by freezing all previous transactions that exists in this room, in this case only one:
+The following event is also invalid since it tries to modify a frozen transaction:
 \begin{lstlisting}[language=json, firstnumber=1]
 {
 	content: {
 		group_id: 'c5ccc80c-4e0c-4313-ac0a-596f44de7f2b',
-	},
-	type: 'com.matpay.freeze',
-	event_id: ...,
-	origin_server_ts: 76000,
-	room_id: ...,
-	sender: <A>
-}
-\end{lstlisting}
-The following event is then invalid since it tries to modify the frozen transaction:
-\begin{lstlisting}[language=json, firstnumber=1]
-{
-	content: {
-		tx_id: '5aeb3060-92fd-4f94-b2c2-47c59fe330a2',
-		amount: 150
+		description: 'Pay dinner',
+		txs: [...]
 	},
 	type: 'com.matpay.modify',
 	event_id: ...,
@@ -793,6 +759,8 @@ The following event is then invalid since it tries to modify the frozen transact
 	sender: <C>
 }
 \end{lstlisting}
+
+
 \subsection{Client Storage \& State Maintenance}
 This subsection defines necessary client object storage and state maintenance structures in order to store and react with the Matrix events defined above. 
 
