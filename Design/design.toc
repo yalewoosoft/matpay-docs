@@ -1,60 +1,65 @@
 \babel@toc {english}{}
 \contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
 \contentsline {section}{\numberline {2}System Architecture}{2}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Architecture Overview}{2}{subsection.2.1}%
-\contentsline {paragraph}{\nonumberline Overview}{2}{paragraph*.3}%
+\contentsline {subsection}{\numberline {2.1}Architecture Overview}{3}{subsection.2.1}%
+\contentsline {paragraph}{\nonumberline Overview}{3}{paragraph*.3}%
 \contentsline {paragraph}{\nonumberline Client: Browser \& Frontend}{3}{paragraph*.5}%
 \contentsline {paragraph}{\nonumberline Backend}{4}{paragraph*.7}%
 \contentsline {paragraph}{\nonumberline Web Server}{4}{paragraph*.9}%
 \contentsline {subsection}{\numberline {2.2}System Components}{4}{subsection.2.2}%
-\contentsline {subsubsection}{\numberline {2.2.1}Overview}{4}{subsubsection.2.2.1}%
-\contentsline {subsubsection}{\numberline {2.2.2}User Interface \& Components}{6}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Overview}{5}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}User Interface \& Components}{5}{subsubsection.2.2.2}%
+\contentsline {paragraph}{\nonumberline Navigation Bar \& Tabs}{6}{paragraph*.11}%
 \contentsline {subsubsection}{\numberline {2.2.3}Stores}{6}{subsubsection.2.2.3}%
 \contentsline {section}{\numberline {3}Data Model}{6}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Entities and Relationships}{6}{subsection.3.1}%
-\contentsline {paragraph}{\nonumberline Entity: User}{7}{paragraph*.11}%
-\contentsline {paragraph}{\nonumberline Entity: Room}{8}{paragraph*.13}%
-\contentsline {paragraph}{\nonumberline Entity: Grouped Transaction}{8}{paragraph*.15}%
-\contentsline {paragraph}{\nonumberline Entity: Simple Transaction}{9}{paragraph*.17}%
-\contentsline {paragraph}{\nonumberline Entity: Transaction Graph}{10}{paragraph*.19}%
-\contentsline {paragraph}{\nonumberline Entity: Message (Chat Message, TxPlaceHolder)}{10}{paragraph*.21}%
-\contentsline {paragraph}{\nonumberline Entity: Pending Approval}{11}{paragraph*.23}%
-\contentsline {subsection}{\numberline {3.2}Matrix Events}{12}{subsection.3.2}%
-\contentsline {subsubsection}{\numberline {3.2.1}Event: \texttt {com.matpay.create}}{12}{subsubsection.3.2.1}%
-\contentsline {paragraph}{\nonumberline Event Type}{12}{paragraph*.25}%
-\contentsline {paragraph}{\nonumberline Content}{13}{paragraph*.27}%
-\contentsline {paragraph}{\nonumberline Event Validation}{14}{paragraph*.29}%
-\contentsline {paragraph}{\nonumberline Example}{15}{paragraph*.31}%
-\contentsline {subsubsection}{\numberline {3.2.2}Event: \texttt {com.matpay.modify}}{15}{subsubsection.3.2.2}%
-\contentsline {paragraph}{\nonumberline Event Type}{15}{paragraph*.33}%
-\contentsline {paragraph}{\nonumberline Content}{16}{paragraph*.35}%
-\contentsline {paragraph}{\nonumberline Event Validation}{16}{paragraph*.37}%
-\contentsline {paragraph}{\nonumberline Example}{17}{paragraph*.39}%
-\contentsline {subsubsection}{\numberline {3.2.3}Event: \texttt {com.matpay.approve}}{18}{subsubsection.3.2.3}%
-\contentsline {paragraph}{\nonumberline Event Type}{19}{paragraph*.41}%
-\contentsline {paragraph}{\nonumberline Content}{19}{paragraph*.43}%
-\contentsline {paragraph}{\nonumberline Event Validation}{20}{paragraph*.45}%
-\contentsline {paragraph}{\nonumberline Example}{20}{paragraph*.47}%
-\contentsline {subsubsection}{\numberline {3.2.4}Event: \texttt {com.matpay.rejected}}{22}{subsubsection.3.2.4}%
-\contentsline {paragraph}{\nonumberline Event Type}{22}{paragraph*.49}%
-\contentsline {paragraph}{\nonumberline Content}{23}{paragraph*.51}%
-\contentsline {paragraph}{\nonumberline Event Validation}{23}{paragraph*.53}%
-\contentsline {paragraph}{\nonumberline Known Issues}{23}{paragraph*.55}%
-\contentsline {paragraph}{\nonumberline Example}{24}{paragraph*.57}%
-\contentsline {subsubsection}{\numberline {3.2.5}Event: \texttt {com.matpay.settle}}{24}{subsubsection.3.2.5}%
-\contentsline {paragraph}{\nonumberline Event Type}{24}{paragraph*.59}%
-\contentsline {paragraph}{\nonumberline Content}{25}{paragraph*.61}%
-\contentsline {paragraph}{\nonumberline Event Validation}{25}{paragraph*.63}%
-\contentsline {paragraph}{\nonumberline Example}{26}{paragraph*.65}%
-\contentsline {subsubsection}{\numberline {3.2.6}Other Events}{27}{subsubsection.3.2.6}%
-\contentsline {subsection}{\numberline {3.3}Client Storage \& State Maintenance}{28}{subsection.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.1}Room Storage}{28}{subsubsection.3.3.1}%
-\contentsline {subsubsection}{\numberline {3.3.2}User Storage}{29}{subsubsection.3.3.2}%
-\contentsline {subsubsection}{\numberline {3.3.3}Chat Storage}{29}{subsubsection.3.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.4}Transaction Storage}{30}{subsubsection.3.3.4}%
-\contentsline {paragraph}{\nonumberline Basic Information}{30}{paragraph*.67}%
-\contentsline {paragraph}{\nonumberline Approval Status}{31}{paragraph*.69}%
-\contentsline {subsubsection}{\numberline {3.3.5}Transaction Graph}{32}{subsubsection.3.3.5}%
-\contentsline {section}{\numberline {4}Application Control \& Data Flow}{33}{section.4}%
-\contentsline {section}{\numberline {5}Time Estimation}{33}{section.5}%
+\contentsline {subsection}{\numberline {3.1}Entities and Relationships}{7}{subsection.3.1}%
+\contentsline {paragraph}{\nonumberline Entity: User}{8}{paragraph*.13}%
+\contentsline {paragraph}{\nonumberline Entity: Room}{9}{paragraph*.15}%
+\contentsline {paragraph}{\nonumberline Entity: Grouped Transaction}{9}{paragraph*.17}%
+\contentsline {paragraph}{\nonumberline Entity: Simple Transaction}{10}{paragraph*.19}%
+\contentsline {paragraph}{\nonumberline Entity: Transaction Graph}{11}{paragraph*.21}%
+\contentsline {paragraph}{\nonumberline Entity: Message (Chat Message, TxPlaceHolder)}{12}{paragraph*.23}%
+\contentsline {paragraph}{\nonumberline Entity: Pending Approval}{12}{paragraph*.25}%
+\contentsline {subsection}{\numberline {3.2}Matrix Events}{13}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Event: \texttt {com.matpay.create}}{13}{subsubsection.3.2.1}%
+\contentsline {paragraph}{\nonumberline Event Type}{13}{paragraph*.27}%
+\contentsline {paragraph}{\nonumberline Content}{14}{paragraph*.29}%
+\contentsline {paragraph}{\nonumberline Event Validation}{15}{paragraph*.31}%
+\contentsline {paragraph}{\nonumberline Example}{16}{paragraph*.33}%
+\contentsline {subsubsection}{\numberline {3.2.2}Event: \texttt {com.matpay.modify}}{17}{subsubsection.3.2.2}%
+\contentsline {paragraph}{\nonumberline Event Type}{17}{paragraph*.35}%
+\contentsline {paragraph}{\nonumberline Content}{17}{paragraph*.37}%
+\contentsline {paragraph}{\nonumberline Event Validation}{18}{paragraph*.39}%
+\contentsline {paragraph}{\nonumberline Example}{18}{paragraph*.41}%
+\contentsline {subsubsection}{\numberline {3.2.3}Event: \texttt {com.matpay.approve}}{20}{subsubsection.3.2.3}%
+\contentsline {paragraph}{\nonumberline Event Type}{20}{paragraph*.43}%
+\contentsline {paragraph}{\nonumberline Content}{20}{paragraph*.45}%
+\contentsline {paragraph}{\nonumberline Event Validation}{21}{paragraph*.47}%
+\contentsline {paragraph}{\nonumberline Example}{21}{paragraph*.49}%
+\contentsline {subsubsection}{\numberline {3.2.4}Event: \texttt {com.matpay.rejected}}{23}{subsubsection.3.2.4}%
+\contentsline {paragraph}{\nonumberline Event Type}{23}{paragraph*.51}%
+\contentsline {paragraph}{\nonumberline Content}{24}{paragraph*.53}%
+\contentsline {paragraph}{\nonumberline Event Validation}{24}{paragraph*.55}%
+\contentsline {paragraph}{\nonumberline Known Issues}{24}{paragraph*.57}%
+\contentsline {paragraph}{\nonumberline Example}{25}{paragraph*.59}%
+\contentsline {subsubsection}{\numberline {3.2.5}Event: \texttt {com.matpay.settle}}{25}{subsubsection.3.2.5}%
+\contentsline {paragraph}{\nonumberline Event Type}{25}{paragraph*.61}%
+\contentsline {paragraph}{\nonumberline Content}{26}{paragraph*.63}%
+\contentsline {paragraph}{\nonumberline Event Validation}{27}{paragraph*.65}%
+\contentsline {paragraph}{\nonumberline Example}{27}{paragraph*.67}%
+\contentsline {subsubsection}{\numberline {3.2.6}Other Events}{28}{subsubsection.3.2.6}%
+\contentsline {subsection}{\numberline {3.3}Client Storage \& State Maintenance}{29}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Room Storage}{29}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}User Storage}{30}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}Chat Storage}{30}{subsubsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.4}Transaction Storage}{31}{subsubsection.3.3.4}%
+\contentsline {paragraph}{\nonumberline Basic Information}{31}{paragraph*.69}%
+\contentsline {paragraph}{\nonumberline Approval Status}{32}{paragraph*.71}%
+\contentsline {subsubsection}{\numberline {3.3.5}Transaction Graph}{33}{subsubsection.3.3.5}%
+\contentsline {section}{\numberline {4}Application Control \& Data Flow}{34}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Room Creation}{35}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Transaction Creation \& Approval}{35}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Transaction History \& Balance}{35}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Transaction Settlement}{35}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Time Estimation}{35}{section.5}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

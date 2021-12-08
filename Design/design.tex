@@ -117,7 +117,7 @@ Models, including client states and Matrix event objects are defined in section 
 
 Figure \ref{fig:class} is a UML Class Diagram\cite{uml}-like component diagram that gives an overview of all components. Notations of this graph are defined below:
 \begin{figure}[h]
-	\includegraphics[scale=0.1]{er.png}
+	\includegraphics[scale=0.05]{class_diagram.png}
 	\centering
 	\caption{Component Diagram}
 	\label{fig:class}
@@ -127,6 +127,24 @@ Figure \ref{fig:class} is a UML Class Diagram\cite{uml}-like component diagram t
 \subsubsection{User Interface \& Components}
 
 This subsection describes the UI and components that are in charge of them. 
+
+The application consists of one single Vue App instance, which contains a navigation bar and a router view. All subcomponents are contained in this router view, depending on the current URL route.
+
+\paragraph{Navigation Bar \& Tabs}
+Every component that is accessed through the navigation bar is called a tab and it always involve a router change. 3 tabs are used: a rooms tab which displays a list of joined rooms; a login tab that provides the login form, and a home tab. The home tab is a stub; it performs redirection based on whether the user is logged in or not. If the user is not logged in, he/she is redirected to login; in the other case he/she is redirected to the rooms tab. 
+
+In the login tab, the username, password, and the homeserver is input by the user and passed to the user store to perform login. After that, the user is redirected to the rooms tab.
+
+The rooms tab presents a list (table) of all joined rooms. The component requests its data from the rooms store. Through 2 buttons, the user can then access 2 important views that implements the most functionalities of the program: The room detail view and the room transaction history view. The user is also able to create new rooms through a dialog, in which information about the new room is passed to the room store and then uploaded to Matrix.
+
+ Figure \ref{fig:ui_rooms} illustrates how the room table looks like.
+\begin{figure}[h]
+	\includegraphics[scale=0.7]{ui_1.png}
+	\centering
+	\caption{Rooms Tab}
+	\label{fig:ui_rooms}
+\end{figure}
+
 
 \subsubsection{Stores}
 
@@ -1034,8 +1052,20 @@ All strings above represent user IDs.
 
 \section{Application Control \& Data Flow} \label{sec:flow}
 
+This section describes detailed procedural workflows of the application. For every user procedure, an activity diagram is given, describing the interaction between the user, frontend and Matrix network. Detailed control flow and data passing between the application and Matrix are defined. Also, this section defines predictable exception conditions and defines how errors and exceptions are handled.
 
+The following 4 procedures are defined in this section:
+\begin{itemize}
+	\item Room Creation
+	\item Transaction Creation \& Approval
+	\item Transaction History \& Balance
+	\item Transaction Settlement
+\end{itemize}
 
+\subsection{Room Creation}
+\subsection{Transaction Creation \& Approval}
+\subsection{Transaction History \& Balance}
+\subsection{Transaction Settlement}
 \section{Time Estimation}
 
 
@@ -1059,7 +1089,7 @@ All strings above represent user IDs.
 	Information technology — Metamodel framework for interoperability (MFI) — Part 12: Metamodel for information model registration
 	
 	\bibitem{uuid}
-	Recommendation ITU-T X.667 | ISO/IEC 9834-8 specifies procedures for the generation of universally unique identifiers (UUIDs) and for their use in the international object identifier tree under the joint UUID arc., https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=11746\&lang=en
+	Recommendation ITU-T X.667 | ISO/IEC 9834-8 specifies procedures for the generation of universally unique identifiers (UUIDs) and for their use in the international object ideOKntifier tree under the joint UUID arc., https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=11746\&lang=en
 	
 	
 \end{thebibliography}
