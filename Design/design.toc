@@ -31,29 +31,23 @@
 \contentsline {subsubsection}{\numberline {3.2.4}Event: \texttt {com.matpay.rejected}}{18}{subsubsection.3.2.4}%
 \contentsline {paragraph}{\nonumberline Event Type}{18}{paragraph*.41}%
 \contentsline {paragraph}{\nonumberline Content}{19}{paragraph*.43}%
-\contentsline {paragraph}{\nonumberline Event Validation}{19}{paragraph*.45}%
+\contentsline {paragraph}{\nonumberline Event Validation}{20}{paragraph*.45}%
 \contentsline {paragraph}{\nonumberline Known Issues}{20}{paragraph*.47}%
 \contentsline {paragraph}{\nonumberline Example}{20}{paragraph*.49}%
-\contentsline {subsubsection}{\numberline {3.2.5}Event: \texttt {com.matpay.settle}}{20}{subsubsection.3.2.5}%
-\contentsline {paragraph}{\nonumberline Event Type}{20}{paragraph*.51}%
-\contentsline {paragraph}{\nonumberline Content}{21}{paragraph*.53}%
-\contentsline {paragraph}{\nonumberline Event Validation}{21}{paragraph*.55}%
-\contentsline {paragraph}{\nonumberline Example}{22}{paragraph*.57}%
-\contentsline {subsubsection}{\numberline {3.2.6}Event: \texttt {com.matpay.freeze}}{23}{subsubsection.3.2.6}%
-\contentsline {paragraph}{\nonumberline Event Type}{23}{paragraph*.59}%
-\contentsline {paragraph}{\nonumberline Content}{23}{paragraph*.61}%
-\contentsline {paragraph}{\nonumberline Event Validation}{23}{paragraph*.63}%
-\contentsline {paragraph}{\nonumberline Example}{24}{paragraph*.65}%
-\contentsline {subsection}{\numberline {3.3}Client Storage \& State Maintenance}{25}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.2.5}Event: \texttt {com.matpay.settle}}{21}{subsubsection.3.2.5}%
+\contentsline {paragraph}{\nonumberline Event Type}{21}{paragraph*.51}%
+\contentsline {paragraph}{\nonumberline Content}{22}{paragraph*.53}%
+\contentsline {paragraph}{\nonumberline Event Validation}{22}{paragraph*.55}%
+\contentsline {paragraph}{\nonumberline Example}{23}{paragraph*.57}%
+\contentsline {subsubsection}{\numberline {3.2.6}Other Events}{24}{subsubsection.3.2.6}%
+\contentsline {subsection}{\numberline {3.3}Client Storage \& State Maintenance}{24}{subsection.3.3}%
 \contentsline {subsubsection}{\numberline {3.3.1}Room Storage}{25}{subsubsection.3.3.1}%
 \contentsline {subsubsection}{\numberline {3.3.2}User Storage}{25}{subsubsection.3.3.2}%
-\contentsline {subsubsection}{\numberline {3.3.3}Self Storage}{25}{subsubsection.3.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.4}Transaction Storage}{26}{subsubsection.3.3.4}%
-\contentsline {paragraph}{\nonumberline Basic Information}{26}{paragraph*.67}%
-\contentsline {paragraph}{\nonumberline Approval Status}{27}{paragraph*.69}%
-\contentsline {subsubsection}{\numberline {3.3.5}Transaction Graph}{28}{subsubsection.3.3.5}%
-\contentsline {subsubsection}{\numberline {3.3.6}Chat Storage}{29}{subsubsection.3.3.6}%
-\contentsline {section}{\numberline {4}Application Control \& Data Flow}{29}{section.4}%
-\contentsline {section}{\numberline {5}Optimization}{29}{section.5}%
-\contentsline {section}{\numberline {6}Time Estimation}{29}{section.6}%
+\contentsline {subsubsection}{\numberline {3.3.3}Chat Storage}{26}{subsubsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.4}Transaction Storage}{27}{subsubsection.3.3.4}%
+\contentsline {paragraph}{\nonumberline Basic Information}{27}{paragraph*.59}%
+\contentsline {paragraph}{\nonumberline Approval Status}{28}{paragraph*.61}%
+\contentsline {subsubsection}{\numberline {3.3.5}Transaction Graph}{29}{subsubsection.3.3.5}%
+\contentsline {section}{\numberline {4}Application Control \& Data Flow}{30}{section.4}%
+\contentsline {section}{\numberline {5}Time Estimation}{30}{section.5}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
