@@ -123,7 +123,7 @@ Figure \ref{fig:class} is a UML Class Diagram\cite{uml}-like component diagram t
 	\label{fig:class}
 \end{figure}
 
-
+(TBD)
 \subsubsection{User Interface \& Components}
 
 This subsection describes the UI and components that are in charge of them. 
@@ -137,14 +137,58 @@ In the login tab, the username, password, and the homeserver is input by the use
 
 The rooms tab presents a list (table) of all joined rooms. The component requests its data from the rooms store. Through 2 buttons, the user can then access 2 important views that implements the most functionalities of the program: The room detail view and the room transaction history view. The user is also able to create new rooms through a dialog, in which information about the new room is passed to the room store and then uploaded to Matrix.
 
- Figure \ref{fig:ui_rooms} illustrates how the room table looks like.
+Figure \ref{fig:ui_rooms} illustrates how the room table looks like.
 \begin{figure}[h]
-	\includegraphics[scale=0.7]{ui_1.png}
+	\includegraphics[scale=0.5]{ui_1.png}
 	\centering
 	\caption{Rooms Tab}
 	\label{fig:ui_rooms}
 \end{figure}
 
+\paragraph{Room Detail View}
+After selecting the corresponding "Detail" button, the RoomsTab component performs a URL route redirection to the RoomDetail component and passes the room ID in the route parameter. The RoomDetail component can then fetch information on this single room through the rooms store. It also fetches a user list for the current room and passes it down to the MemberList component.
+
+2 major subcomponents reside in this view. On the left hand side, the MemberList component displays a user card for every joined user. The MemberList also deals with user invitation, presenting a dialog for such actions. Instead of communicating with the user store itself, it relies on its parent component (RoomDetail) to get detailed user information. User management operations are handled by this component directly and the parent component gets notified for such changes.
+
+UserCard components don't communicate with the stores themselves and rely on their parent component (MemberList) to get user objects and render them. If the user is an admin, context menus can be accessed on user cards to manage the users. The corresponding actions are again triggered on the MemberList. Settlement operations are also triggered on the UserCard. See below.
+
+On the right hand side is the chat component. It displays a set of messages that may be chat texts or transactions (see \ref{sec:er_message}). The component fetches chat messages from the chat store; when a transaction is encountered (see placeholders in \ref{sec:er_message}), it needs to consult the transaction store for such information. This job is delegated to the TxMessageBox child component, as described below.
+
+The component also has the task of presenting the transaction creation dialog, accepting transaction inputs and passing them to the transaction store for actual creation. The transaction creation dialog raises another special dialog for inputting split configuration. Text messages are also created in this component through a simple text field.
+
+Messages are rendered in MessageBox components. Matching the 2 types of messages, the MessageBox also has 2 subtypes, one for chat text and another for transactions. Chat boxes are mostly static. Through the transaction message box, the user can read a short description of the transaction, perform approval actions (if the transaction is currently pending) and also read detailed information by clicking on it. This would redirect the user to the transaction history view (\ref{sec:arch_txhistory}). 
+
+Transaction box component communicates with the transactions store directly. Its parent component, the chat component, passes down a transaction reference and the message box fetches and renders it on itself. It also handles approval actions from the approval dialog. If the user requests transaction details, a redirection is performed and later operations are no longer handled by this component. 
+
+Figure \ref{fig:ui_room_detail} illustrates how the room detail view looks like.
+\begin{figure}[h]
+	\includegraphics[scale=0.5]{ui_2.png}
+	\centering
+	\caption{Room Detail View}
+	\label{fig:ui_room_detail}
+\end{figure}
+
+\paragraph{Room Transaction \& History View} \label{sec:arch_txhistory}
+There are at least 2 ways to be redirected to this view:
+\begin{itemize}
+	\item Through the history button in the RoomsTab. In this way, a dialog is presented to let the user input a timestamp (a Date object) or not. This allows the user to filter transactions until a given moment. This timestamp is then passed to the history view and the component only renders filtered transactions. If no such timestamp is given, then the view shows all transactions.
+	\item Through clicking on a transaction in the chat boxes. This would make the detail subcomponent render this specific transaction. The view should render all transactions in the list subcomponent. 
+\end{itemize}
+This view contains 2 major subcomponents: a transaction list on the left hand side (TxList), and a transaction detail component on the right hand side (TxDetail). 
+
+For every transaction in the room, an item in the transaction list is created. The total open balance is displayed at the top of the list. If a transaction in the list is selected, the list component notifies the parent component and changes the transaction displayed in the detail component. If the history view is reached through chat message boxes, then the corresponding transaction is automatically selected. 
+
+The details component on the right side shows complete information about a transaction. Modification is done in this component: after clicking on the button, a modification dialog appears and lets user change transaction details. After this, the modification is sent to the parent component which communicates with the store. 
+
+Neither the list component nor the details component communicates with the transaction store; all interactions with the transaction store is handled by the parent component RoomTxHistory. The list and details components only receive data from RoomTxHistory, renders them and notifies the parent when actions are taken.
+
+Figure \ref{fig:ui_tx_detail} illustrates how the room detail view looks like.
+\begin{figure}[h]
+	\includegraphics[scale=0.5]{ui_2.png}
+	\centering
+	\caption{Transaction History View}
+	\label{fig:ui_tx_detail}
+\end{figure}
 
 \subsubsection{Stores}
 
@@ -539,7 +583,7 @@ This event is semantically valid only if:
 	\item The \texttt{sender} participates in this transaction,
 	\item The description or at least one simple transaction is modified,
 	% \item The \texttt{group\_id} of the event is not associated with a previous \texttt{freeze} event and does not come after a \texttt{settle} event indicated by a \texttt{freeze} event.
-	 \item The \texttt{group\_id} of the event is not frozen. See section \ref{sec:event_freeze}.
+	 \item The \texttt{group\_id} of the event is not frozen. See section \ref{sec:event_settle}.
 \end{itemize}
 In all other cases, the event is invalid and the modification is discarded.
 \paragraph{Example}
@@ -718,7 +762,7 @@ The 2 data events:
 \end{itemize}
 can be rejected and invalidate their effects. 
 
-Every user has a \texttt{rejected} state event with the \texttt{user\_id} as the \texttt{state\_key}. In order to perform rejection, a user adds the event ID of the corresponding event to the \texttt{events} array of the \texttt{rejected} state event. These state events are created upon room creation in MatPay; if the room is created through other mechanisms, these state events should be created upon first use of this room in MatPay. 
+Every user has a \texttt{rejected} state event with the \texttt{user\_id} as the \texttt{state\_key}. In order to perform rejection, a user adds the event ID of the corresponding event to the \texttt{events} array of the \texttt{rejected} state event. These state events should be created upon room creation in MatPay; if the room is created through other mechanisms, these state events should be created upon first use of this room in MatPay. The nonexistence of such state event does not disrupt the application; it is treated as if the \texttt{events} array is empty.
 
 Since anyone can possibly reject a creation or modification, no special permission should be set on this state event. If the permission of this event in state event \texttt{m.room.power\_levels} is higher than 0, this room cannot be used for transactions and all MatPay events in this room are ignored. 
 
