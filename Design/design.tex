@@ -228,7 +228,7 @@ In item 2 and 3 above, the transaction may perform the optimization that it dire
 
 To fetch the newest transactions, the transaction store fetches all \texttt{com.matpay} events and calculate the transactions states based on such events. A detailed application flow of this process is defined in section \ref{sec:flow_tx_history}. 
 
-The transaction store handles all transaction changes including creation, modification, approval and settlement. For every such procedure, the transaction store accepts input from the user interface, verifies them (and reports error if necessary) and sends relevant Matrix events. A detailed list of such events is defined in section \ref{sec:event}. After such actions, the transaction store "notifies itself" and syncs the latest states with Matrix.
+The transaction store handles all transaction changes including creation, modification, approval and settlement. For every such procedure, the transaction store accepts input from the user interface, verifies them (and reports error if necessary) and sends relevant Matrix events. A detailed list of such events is defined in section \ref{sec:event}. After such actions, the transaction store "notifies itself" and syncs the latest states with Matrix. If necessary, the transaction store notifies other stores to fetch the latest transactions from itself.
 
 \section{Data Model} \label{sec:dm}
 This section describes the data model, that is, all entities required for this application and relationships between them. 
@@ -1105,7 +1105,7 @@ A simple storage for approval status (for every grouped transaction) may have th
   description: string,
 }
 \end{lstlisting}
-\subsubsection{Transaction Graph}
+\subsubsection{Transaction Graph} \label{sec:storage_tx_graph}
 A transaction graph must be stored in order to perform settlement or check the validity of other \texttt{settle} events. 
 
 The transaction graph is a vertex-edge directed weighted graph $(V,E)$ that contains all simple transactions plus settlement operations within a room. Only approved transactions, that is, transactions in the basic information storage, are added to the graph. 
@@ -1141,12 +1141,58 @@ The following 4 procedures are defined in this section:
 	\item Transaction Creation \& Approval
 	\item Transaction History \& Balance
 	\item Transaction Settlement
+
 \end{itemize}
 
 \subsection{Room Creation} \label{sec:flow_room_create}
+\begin{figure}[h]
+	\includegraphics[scale=0.1]{er.png}
+	\centering
+	\caption{Activity Diagram: Room Creation}
+	\label{fig:flow_room_create}
+\end{figure}
 \subsection{Transaction Creation \& Approval} \label{sec:flow_tx_create}
+Figure \ref{fig:flow_tx_create}
+\begin{figure}[h]
+	\includegraphics[scale=0.1]{er.png}
+	\centering
+	\caption{Activity Diagram: Transaction Creation \& Approval}
+	\label{fig:flow_tx_create}
+\end{figure}
 \subsection{Transaction History \& Balance} \label{sec:flow_tx_history}
+\begin{figure}[h]
+	\includegraphics[scale=0.1]{er.png}
+	\centering
+	\caption{Activity Diagram: History \& Balance}
+	\label{fig:flow_tx_history}
+\end{figure}
 \subsection{Transaction Settlement} \label{sec:flow_settle}
+Figure \ref{fig:flow_settle} is the activity diagram for transaction settlement.
+\begin{figure}[h]
+	\includegraphics[scale=0.1]{er.png}
+	\centering
+	\caption{Activity Diagram: Transaction Settlement}
+	\label{fig:flow_settle}
+\end{figure}
+
+In activity "Click button to settle", the user is able to click on the room member who owes money to the user. This starts the settlement procedure.
+
+The client will then check whether the settlement is possible. A settlement is possible only when the member is at the owing side. If the settlement is not possible, an error will be reported and whole process will end. See section \ref{sec:event_settle} on possible invalid settlements. 
+
+If the settlement is possible, the client will start to create the graph from the transactions. In activity "Create Graph", the client will build a graph according to all approved transactions in the room. Every room has only one graph. The client may pre-create the graph when receiving transactions and cache the in the graph storage. See section \ref{sec:storage_tx_graph} for the graph data structure.
+
+In activity "Optimize Graph", the graph that has been built will be optimized according to the graph reduction algorithm that removes all symmetric debts. The settlement amount will be calculated through the optimized graph (by reversing the edge between the 2 users) and then the application displays the amount to the user.
+
+The user is able to confirm the settlement by clicking on the "Settle" button. After confirmation, the client will construct the \texttt{com.matpay.settle} event object. This includes a string of the user ID who will be settled with, an integer of the settlement amount and a string of event ID that will be the starting point where all previous transaction are frozen. See section \ref{sec:event_settle} for the event structure.
+
+Theoretically, the starting point of the freezing effect (older transactions are no longer modifiable) is the settlement event itself. However, it is impossible to perform a "self-reference" since the application does not receive the event ID for the settlement before sending it, until which the \texttt{event\_id} is already sent. 
+Therefore, the application picks one previous event that happens closest to the settlement moment (the latest existing event before settlement) and uses it as the starting point (the \texttt{event\_id} field).
+
+In the activity "Post com.matpay.settle", a HTTP POST request is sent to the Matrix homeserver which includes the event object. After Matrix received the event that has been posted, it will create a corresponding event at its side, then it will send back a response in type \texttt{MatrixEventResponse} which includes the event ID.
+
+In the activity "Add virtual transaction to history", a specialized "transaction" will be stored. The "From" side is the room member that the user wants to be settled with, and the user is at the "To" side. The description of this transaction will be displayed as string "Settlement between" the display names of two participant. The amount is the previously calculated settlement amount.  Note that this "transaction" does not require the approval of two participants, and it will be automatically "approved and frozen". The user is also able to see this transaction in the chat log and history as if it were a normal transaction. 
+
+After the virtual transaction is stored, the client will prompt success to the user. The transaction store then notifies the chat storage to update the messages. The settlement process then ends.
 \section{Time Estimation}
 
 
