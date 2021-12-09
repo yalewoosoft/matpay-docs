@@ -184,7 +184,7 @@ Neither the list component nor the details component communicates with the trans
 
 Figure \ref{fig:ui_tx_detail} illustrates how the room detail view looks like.
 \begin{figure}[h]
-	\includegraphics[scale=0.5]{ui_2.png}
+	\includegraphics[scale=0.5]{ui_3.png}
 	\centering
 	\caption{Transaction History View}
 	\label{fig:ui_tx_detail}
@@ -192,6 +192,43 @@ Figure \ref{fig:ui_tx_detail} illustrates how the room detail view looks like.
 
 \subsubsection{Stores}
 
+This section defines Vuex stores, their functionalities as the ViewModel, the data types they store and their interactions with Vue components and Matrix. 
+
+\paragraph{Rooms Store}
+Since all users, chat messages, and transactions happen in a room, the rooms store is the "master store" of all other stores. Every room store contains one user store, one chat store and one transaction store, and all other 3 stores exist under a given room. 
+
+The room store contains a list of all rooms plus their corresponding state events. The message events are not stored here; since they are either chat messages or transactions, they are handled in their corresponding stores. The users are stored in the user store, whose information is derived from the member events here. 
+
+The room store communicates with Matrix (using Vuex actions) on room-related operations, including room creation and room list fetching. On room creation, it calls corresponding APIs from Matrix and sends the name of the new room; upon entering a room (either in RoomDetail view or in RoomTxHistory) view, it fetches all room state events and parse them to obtain room data including members and permissions. Some room data are then delegated to other stores like member information.
+
+The rooms store also makes sure that the room is "suitable" for usages within MatPay. Matrix gives the users a lot of freedom on how room states are defined, and a heavy deviation from general room conventions may cause MatPay to produce undefined behaviours. When the room store detects anomalies on default room settings, the room store should generate an error and does not allow further MatPay data structures to be maintained. A typical case is described in \ref{sec:event_rejected}. 
+\paragraph{User Store}
+The user store contains user information. Upon entering a room, the user store gets member events from the room store and transform them into appropriate data structures. Definitions of user data types are given in section \ref{sec:er}. The user store may call additional Matrix APIs to get additional user profile information like the avatar.
+
+As mentioned, the user store does not communicate with Matrix for user lists. However, it handles user management actions including invite, kick and ban. When the user accesses such dialogs in the user interface, the request is obtained by the user store and then sent to Matrix endpoints. After this process, the rooms store is notified and refetches the newest state from Matrix. 
+\paragraph{Chat Store}
+The chat store stores messages, including chat messages and transaction messages. 
+
+This store is only used by the chat component to get an integrated view of chats and transactions. Chats are stored directly and transactions are placed as placeholders, referencing the corresponding transaction in the transaction store. See section \ref{sec:er_message} for the data structure. 
+
+The chat store communicates with Matrix to fetch chat messages. After downloading chat events, it fetches transactions from the transaction store to combine both into a single messages list. If necessary, it also calls the transaction store to get the newest transactions. It is also responsible for sending new chat messages and accepts input from the chat message text field.
+\paragraph{Transaction Store}
+The transaction store controls all transaction data and their behaviours. It lies at the core of MatPay. 
+
+The transaction store stores all grouped transactions and simple transactions with their pending modification. It also maintains a graph for reduction and settlement. See also section \ref{sec:er_grouped_tx} for data structures that the transaction store manages. 
+
+The latest transaction information is fetched from Matrix in the following scenarios: 
+\begin{enumerate}
+	\item The user enters the RoomDetail view or the RoomTxHistory view;
+	\item A transaction is created, modified, approved or rejected;
+	\item A settlement is performed;
+	\item Some stores, including itself, notify the transaction store that an update has happened.
+\end{enumerate}
+In item 2 and 3 above, the transaction may perform the optimization that it directly performs the state mutation on the current transactions instead of fetching everything from Matrix again. 
+
+To fetch the newest transactions, the transaction store fetches all \texttt{com.matpay} events and calculate the transactions states based on such events. A detailed application flow of this process is defined in section \ref{sec:flow_tx_history}. 
+
+The transaction store handles all transaction changes including creation, modification, approval and settlement. For every such procedure, the transaction store accepts input from the user interface, verifies them (and reports error if necessary) and sends relevant Matrix events. A detailed list of such events is defined in section \ref{sec:event}. After such actions, the transaction store "notifies itself" and syncs the latest states with Matrix.
 
 \section{Data Model} \label{sec:dm}
 This section describes the data model, that is, all entities required for this application and relationships between them. 
@@ -1106,10 +1143,10 @@ The following 4 procedures are defined in this section:
 	\item Transaction Settlement
 \end{itemize}
 
-\subsection{Room Creation}
-\subsection{Transaction Creation \& Approval}
-\subsection{Transaction History \& Balance}
-\subsection{Transaction Settlement}
+\subsection{Room Creation} \label{sec:flow_room_create}
+\subsection{Transaction Creation \& Approval} \label{sec:flow_tx_create}
+\subsection{Transaction History \& Balance} \label{sec:flow_tx_history}
+\subsection{Transaction Settlement} \label{sec:flow_settle}
 \section{Time Estimation}
 
 
