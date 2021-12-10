@@ -65,9 +65,9 @@
 \contentsline {section}{\numberline {4}Application Control \& Data Flow}{40}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Room Creation}{40}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Transaction Creation \& Approval}{40}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Transaction History \& Balance}{40}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Transaction Settlement}{40}{subsection.4.4}%
-\contentsline {section}{\numberline {5}Time Estimation}{45}{section.5}%
-\contentsline {paragraph}{\nonumberline Development Schedule}{45}{paragraph*.85}%
-\contentsline {paragraph}{\nonumberline Story Points}{45}{paragraph*.87}%
+\contentsline {subsection}{\numberline {4.3}Transaction History \& Balance}{42}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Transaction Settlement}{42}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Time Estimation}{44}{section.5}%
+\contentsline {paragraph}{\nonumberline Development Schedule}{44}{paragraph*.85}%
+\contentsline {paragraph}{\nonumberline Story Points}{44}{paragraph*.87}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

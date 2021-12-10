@@ -1152,14 +1152,38 @@ The following 4 procedures are defined in this section:
 	\label{fig:flow_room_create}
 \end{figure}
 \subsection{Transaction Creation \& Approval} \label{sec:flow_tx_create}
-Figure \ref{fig:flow_tx_create}
+Figure \ref{fig:flow_tx_create} illustrates the general workflow of transaction creation. This workflow assumes that 3 users participate in the transaction, and User 1 is the operating user. User 2 and 3 are assumed to approve the transaction. The diagram observes the system from the point of view of user 1; the process of user 2 and 3 are therefore only partially described, especially their activities are not separated into partitions.
 \begin{figure}[h]
-	\includegraphics[scale=0.1]{er.png}
+	\includegraphics[scale=0.08,angle=270]{flow_create.png}
 	\centering
 	\caption{Activity Diagram: Transaction Creation \& Approval}
 	\label{fig:flow_tx_create}
 \end{figure}
-\subsection{Transaction History \& Balance} \label{sec:flow_tx_history}
+
+User 1 starts creation by pressing a button. Then a dialog appears that prompts the user to input transaction information. The amount and description are inputted directly; after that, a separate dialog prompts the user to split the transaction among other users. 
+
+After confirming creation, the form data (which are encapsulated into the \texttt{TxCreateInfo} object) are passed to the client. The client first validates if the input data is correct. Specifically, the transaction creation input is only correct if:
+\begin{itemize}
+	\item the amount is greater than 0, both before and after split (for every target), and
+	\item every target has already joined the room.
+\end{itemize}
+If an input error is detected, an error is given and the user is requested to reinput a valid creation. 
+
+After validating the input, the application generates a unique group ID, splits the transaction and generates a unique ID for every simple transaction after split. The client must ensure UUID uniqueness on its own:
+\begin{itemize}
+	\item it must check against existing transactions, and
+	\item it must not only rely on a specific timestamp to perform random UUID generation.
+\end{itemize}
+The application may use a cryptographically secure pseudo random number generator (CSPRNG) if possible, or rely on high entropy random sources. Note that reusing a group ID by accident does not break other parts of the application; this specific transaction would "disappear" since the \texttt{create} event is now invalid. See \ref{sec:event_create}. 
+
+After constructing the event, it is posted to Matrix. Matrix stores this event and duplicates it to all other users, here user 2 and 3. Every user (including user 1, after receiving the event ID) then stores it into the approval status storage(\ref{sec:storage_tx_approval}) since it is not yet approved.
+
+User 1 then immediately approves himself/herself (the creation is always an implicit approval for the user, see \cite{plan}). User 1 constructs the \texttt{approve} event, adding the event ID of the \texttt{create} event to the approval. This event is then posted to Matrix. After this step, the "creation" on the interface of user 1 is completed, and this transaction appears on the chat component as pending.
+
+Asymmetrically, User 2 and 3 also approves this creation. For every such approval, Matrix stores them and duplicates the event to every other user. As a result, User 1 would then receive approvals from user 2 and 3. After marking both as approved, user 1 examines that every participant has approved this transaction. The transaction is moved to the "basic" transaction storage (see \ref{sec:storage_tx_basic}) and shown on the interface as approved. The process of user 1 is now complete. 
+
+Exact such behaviours are also performed by user 2 and 3, and as a result, every participating user now reaches a consistent transaction state. This transaction is uniquely and consistently created. 
+ \subsection{Transaction History \& Balance} \label{sec:flow_tx_history}
 \begin{figure}[h]
 	\includegraphics[scale=0.1]{er.png}
 	\centering
