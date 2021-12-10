@@ -123,7 +123,28 @@ Figure \ref{fig:class} is a UML Class Diagram\cite{uml}-like component diagram t
 	\label{fig:class}
 \end{figure}
 
-(TBD)
+\paragraph{Class Boxes}
+The basic semantic of a class box matches standard UML Class Diagram definitions\cite{uml}, which contain class attributes and methods. Some special semantics are used:
+\begin{itemize}
+	\item The \texttt{<<component>>} classifier annotates Vue Single-File Components. They are implemented within one \texttt{.vue} file.
+	\item The \texttt{<<store>>} classifier annotates one Vuex store module. They are implemented in one namespace of a Vuex store. A more detailed definition is given in section \ref{sec:storage_tx} and later.
+	\item The \texttt{<<data>>} classifier annotates one data model. Their attributes are not given in this diagram; they are defined in section \ref{sec:er}. 
+	\item "Classes" that end with "Dialog" are dialogs that appear as a "pop up" frame inside a component. They are implemented in their corresponding parent components. 
+	\item Some associations are declared as member variables in order not to draw complicated arrows. 
+	\item If a method starts with the prefix "action", it is a Vuex Store action.
+\end{itemize}
+
+\paragraph{Arrows}
+Only UML standard arrows are used, but sometimes they have deviating semantics. They are defined below: 
+\begin{itemize}
+	\item Solid link with a standard (non-solid) arrow without a classifier " $\rightarrow$" represents association, that is, a class owns or controls a reference to an object of another class. Some cardinalities are emphasized.
+	\item Solid link with a standard arrow with classifier \texttt{<modal>} represents a modal pop-up of a dialog, that is, the content of the dialog always shows above the underlying component without replacing it. The dialog then passes its data to its parent component.
+	\item Solid link with a standard arrow with classifier \texttt{<<use>>} represents a Vuex store call, that is, the component calls the mutations, actions or getters of the pointing Vuex store.
+	\item Solid link without an arrow represents two-way association.
+	\item Solid link with a solid arrow represents inheritance. Its \texttt{<<realize>>} classifier also has UML standard semantic.
+	\item Solid link with a square arrow "--<>" represents aggregation. Between Vue components, it represents parent-child component relationship; between stores it means that a store is a substore of another. 
+	\item Dashed link "$-->$" represents redirection, that is, the interface of the target component completely replaces the interface of the source component. If this redirection is done by URL routing redirection, the corresponding route changes are annotated on the link. Route guards are also annotated.
+\end{itemize}
 \subsubsection{User Interface \& Components}
 
 This subsection describes the UI and components that are in charge of them. 
@@ -980,7 +1001,7 @@ Some other events are used in the application for Matrix builtin functionalities
 	\item \texttt{m.room.message} for chat messages.
 \end{itemize}
 
-\subsection{Client Storage \& State Maintenance}
+\subsection{Client Storage \& State Maintenance} \label{sec:storage}
 This subsection defines necessary client object storage and state maintenance structures in order to store and react with the Matrix events defined above. Storages are defined in TypeScript types using JavaScript objects instead of constructing interfaces or classes. Most of the subtypes are defined in section \ref{sec:er} and clients should construct interfaces to implement data structures in this section according to the data types in \ref{sec:er}.
 
 This subsection focuses on data storage; the entire application workflow and event loop process is defined in Section 4.
@@ -1141,9 +1162,15 @@ The following 4 procedures are defined in this section:
 	\item Transaction Creation \& Approval
 	\item Transaction History \& Balance
 	\item Transaction Settlement
-
 \end{itemize}
 
+Diagrams below are mostly conform to the UML Activity Diagram specification\cite{uml}, except for the following:
+\begin{itemize}
+	\item Object flows are marked with a round arrow plus a blue activity box. Dashed object flows means such object are duplicated. 
+	\item No special "parallel" constructs are used. If two activities happen simultaneously after an activity, they are drawn directly after the starting activity with an arrow. 
+	\item Dashed arrows represent asymmetric execution.
+\end{itemize}
+Data types are specified below if required. For object types of storages and events, see section \ref{sec:event} and \ref{sec:storage}.
 \subsection{Room Creation} \label{sec:flow_room_create}
 \begin{figure}[h]
 	\includegraphics[scale=0.1]{er.png}
@@ -1185,7 +1212,7 @@ Asymmetrically, User 2 and 3 also approves this creation. For every such approva
 Exact such behaviours are also performed by user 2 and 3, and as a result, every participating user now reaches a consistent transaction state. This transaction is uniquely and consistently created. 
  \subsection{Transaction History \& Balance} \label{sec:flow_tx_history}
 \begin{figure}[h]
-	\includegraphics[scale=0.1]{er.png}
+	\includegraphics[scale=0.05,angle=270]{flow_balance.png}
 	\centering
 	\caption{Activity Diagram: History \& Balance}
 	\label{fig:flow_tx_history}
@@ -1316,6 +1343,11 @@ Table \ref{table:story_points} lists the story point estimations.
 \end{center}
 
 A total of 77.5 story points are assigned, which equals to about 310 hours of total development time. Every developer therefore spends about 77.5 hours on development.
+
+\section{Summary}
+
+This document defines system components and behaviours of MatPay in great detail. An architecture overview is given and MVVM components and interactions are defined with corresponding diagrams. Data model is defined by first describing an abstract ER model, then describe the events stored on the Matrix network and the data objects stored in state storages. 4 typical application workflows are described. In the end, an estimated development plan is given. 
+
 \begin{thebibliography}{9}
 	
 	\bibitem{uml}
