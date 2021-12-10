@@ -1059,7 +1059,7 @@ This part stores the participants and the amount of a transaction. It is used to
 
 A grouped transaction, identified by its \texttt{group\_id} is mapped to a list of simple transactions, each identified by its \texttt{tx\_id}. Every simple transaction contains one source, one target and an amount. The grouped transaction also stores a string description and a string as the transaction state. 
 
-For settlement operations (upon receiving \texttt{settle} event), a virtual transaction is inserted to this structure with the special state 'settlement'. (TO BE DONE).
+For settlement operations (upon receiving \texttt{settle} event), a virtual transaction is inserted to this structure with the special state 'settlement'. This transaction has the event sender as the transaction source, the \texttt{amount} given in the event as the amount and the settle target as the single target, that is, this transaction is always one-to-one. This transaction does not require approval and it is always non-modifiable ("frozen").
 
 The application may store a "transaction participant" list that simply consists of the set union of all sources and targets of simple transactions. This can be used to speed up querying participants and validating events. The application may also cache the amount sum and the split configuration (not given in the following example):
 
