@@ -1195,8 +1195,103 @@ In the activity "Add virtual transaction to history", a specialized "transaction
 After the virtual transaction is stored, the client will prompt success to the user. The transaction store then notifies the chat storage to update the messages. The settlement process then ends.
 \section{Time Estimation}
 
+In this section a brief time estimation and development schedule for the development phase is described. 
 
+\paragraph{Development Schedule}
 
+This section describes an overall development schedule.  Figure \ref{fig:gantt} is a Gantt diagram showing the schedule. 
+\begin{figure}[h]
+	\includegraphics[scale=0.1]{gantt.png}
+	\centering
+	\caption{Gantt Diagram: Development Schedule}
+	\label{fig:gantt}
+\end{figure}
+
+The development is planned in the unit of User Stories as described in \cite{plan}. The development is separated in 5 sprints and they are ordered by the relative importance of the corresponding functional requirements, from "must be implemented" to "optional features". 
+
+Sprint 1 covers basic room managements and transaction input. Sprint 2 focuses on splitting and transaction graphs. Sprint 3 implements the settlement process. Sprint 4 covers transaction history \& permission management. The last Sprint implements transaction approval. 
+
+The total development time is projected to be 2.5 months. 
+
+\paragraph{Story Points}
+To estimate the relative difficulties and cost of different development entities, a relative story point is given for every User Story. All story points are calculated against User Story 1 of Epic 01 (Login Procedure, see \cite{plan} for all Epics), which took about 4 hours to develop in the prototype. 
+
+Table \ref{table:story_points} lists the story point estimations.
+\begin{center}
+	\begin{table}[h]
+		\begin{tabular}{|c|c|c|}
+			\hline
+			Epic Name & User Story & Story Points \\
+			\hline
+			Login Procedure & 01 & 1 \\
+			\hline
+			Login Procedure & 02 & 0.5 \\
+			\hline
+			Load User State & 01 & 2 \\
+			\hline
+			Load User State & 02 & 2 \\
+			\hline
+			Load User State & 03 & 2 \\
+			\hline
+			Create Payment Group & 01 & 3 \\
+			\hline
+			Invite Others to Payment Group & 01 & 5 \\
+			\hline
+			Join/Leave Payment Group & 01 & 1 \\
+			\hline
+			Join/Leave Payment Group & 02 & 1\\
+			\hline
+			Join/Leave Payment Group & 03 & 6 \\
+			\hline
+			Permission Management & 01 & 1\\
+			\hline
+			Permission Management & 02 & 1 \\
+			\hline
+			Permission Management & 03 & 1\\
+			\hline
+			Get Chat Log for Every Room & 01 & 3 \\
+			\hline
+			Send Chat Messages & 01 & 2 \\
+			\hline
+			Input Transaction Information & 01 & 2 \\
+			\hline
+			Input Transaction Information & 02 & 4 \\
+			\hline
+			Define Payment Split Configuration & 01 & 1 \\
+			\hline
+			Store Transaction Information & 01 & 4 \\
+			\hline
+			Transaction Approval & 01 & 4 \\
+			\hline
+			Transaction Approval & 02 & 4 \\
+			\hline
+			Transaction Approval & 03 & 4 \\
+			\hline
+			Transaction Approval & 04 & 4 \\
+			\hline
+			Recall Transaction History & 01 & 3 \\
+			\hline
+			Display Transaction in Chat & 01 & 2 \\
+			\hline
+			Modify Transaction Before Settlement & 01 & 3 \\
+			\hline
+			Calculate Balance from History & 01 & 3 \\
+			\hline
+			Prepare \& Provide Settlement Information & 01 & 1 \\
+			\hline
+			Prepare \& Provide Settlement Information & 02 & 2 \\
+			\hline
+			Transaction Optimization & 01 & 3\\
+			\hline
+			Transaction Settlement, Freezing & 01 & 5 \\
+			\hline
+		\end{tabular}
+		\caption{Event Content: \texttt{com.matpay.create}}
+		\label{table:story_points}
+	\end{table}
+\end{center}
+
+A total of 77.5 story points are assigned, which equals to about 310 hours of total development time. Every developer therefore spends about 77.5 hours on development.
 \begin{thebibliography}{9}
 	
 	\bibitem{uml}
