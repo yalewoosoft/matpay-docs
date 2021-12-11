@@ -304,7 +304,7 @@ A room contains a limited number of users (in the ER diagram it is represented b
 Table \ref{table:er_room} is a list of all attributes and relationships.
 \begin{center}
 	\begin{table}[h]
-		\begin{tabular}{|c|c|c|p{6cm}|}
+		\begin{tabular}{|c|c|c|p{3cm}|}
 			\hline
 			Attribute/Relationship & Type & Key/Cardinality & Description \\
 			\hline
@@ -336,7 +336,7 @@ Every grouped transaction also has a description and a state. It does not have a
 Table \ref{table:er_grouped_tx} is a list of all attributes and relationships. 
 \begin{center}
 	\begin{table}[h]
-		\begin{tabular}{|c|c|c|c|}
+		\begin{tabular}{|c|c|c|p{4cm}|}
 			\hline
 			Attribute/Relationship & Type & Key/Cardinality & Description \\
 			\hline
@@ -506,7 +506,7 @@ Table \ref{table:event_create} specifies all fields in the event \texttt{content
 
 \begin{center}
 	\begin{table}[h]
-		\begin{tabular}{|c|c|p{9cm}|}
+		\begin{tabular}{|c|c|p{7cm}|}
 			\hline
 			Name & Type & Description \\
 			\hline
@@ -610,7 +610,7 @@ The transaction state is set to "Defined" after modification.
 Table \ref{table:event_modify} specifies all fields in the event \texttt{content} object. The definition of type \texttt{SimpleTransaction} is given in section \ref{sec:event_create}.
 \begin{center}
 	\begin{table}[h]
-		\begin{tabular}{|c|c|p{9cm}|}
+		\begin{tabular}{|c|c|c|}
 			\hline
 			Name & Type & Description \\
 			\hline
@@ -719,7 +719,7 @@ Only existing grouped transactions can be approved. For every data event, a user
 Table \ref{table:event_approve} specifies all fields in the event \texttt{content} object.
 \begin{center}
 	\begin{table}[h]
-		\begin{tabular}{|c|c|p{11cm}|}
+		\begin{tabular}{|c|c|c|}
 			\hline
 			Name & Type & Description \\
 			\hline
@@ -837,7 +837,7 @@ Only the participating users of a transaction can reject the creation and modifi
 Table \ref{table:event_rejected} specifies all fields in the event \texttt{content} object. 
 \begin{center}
 	\begin{table}[h]
-		\begin{tabular}{|c|c|p{11cm}|}
+		\begin{tabular}{|c|c|c|}
 			\hline
 			Name & Type & Description \\
 			\hline
@@ -1310,9 +1310,9 @@ The total development time is projected to be 2.5 months.
 \paragraph{Story Points}
 To estimate the relative difficulties and cost of different development entities, a relative story point is given for every User Story. All story points are calculated against User Story 1 of Epic 01 (Login Procedure, see \cite{plan} for all Epics), which took about 4 hours to develop in the prototype. 
 
-Table \ref{table:story_points} lists the story point estimations.
+Table \ref{table:story_points} lists the story point estimations. A total of 77.5 story points are assigned, which equals to about 310 hours of total development time. Every developer therefore spends about 77.5 hours on development.
 \begin{center}
-	\begin{table}[h]
+	\begin{table}[p]
 		\begin{tabular}{|c|c|c|}
 			\hline
 			Epic Name & User Story & Story Points \\
@@ -1384,8 +1384,6 @@ Table \ref{table:story_points} lists the story point estimations.
 		\label{table:story_points}
 	\end{table}
 \end{center}
-
-A total of 77.5 story points are assigned, which equals to about 310 hours of total development time. Every developer therefore spends about 77.5 hours on development.
 
 \section{Summary}
 

@@ -28,12 +28,12 @@
 \contentsline {paragraph}{\nonumberline Entity: Transaction Graph}{18}{paragraph*.37}%
 \contentsline {paragraph}{\nonumberline Entity: Message (Chat Message, TxPlaceHolder)}{18}{paragraph*.39}%
 \contentsline {paragraph}{\nonumberline Entity: Pending Approval}{19}{paragraph*.41}%
-\contentsline {subsection}{\numberline {3.2}Matrix Events}{19}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.2}Matrix Events}{20}{subsection.3.2}%
 \contentsline {subsubsection}{\numberline {3.2.1}Event: \texttt {com.matpay.create}}{20}{subsubsection.3.2.1}%
 \contentsline {paragraph}{\nonumberline Event Type}{20}{paragraph*.43}%
 \contentsline {paragraph}{\nonumberline Content}{21}{paragraph*.45}%
 \contentsline {paragraph}{\nonumberline Event Validation}{22}{paragraph*.47}%
-\contentsline {paragraph}{\nonumberline Example}{22}{paragraph*.49}%
+\contentsline {paragraph}{\nonumberline Example}{23}{paragraph*.49}%
 \contentsline {subsubsection}{\numberline {3.2.2}Event: \texttt {com.matpay.modify}}{23}{subsubsection.3.2.2}%
 \contentsline {paragraph}{\nonumberline Event Type}{23}{paragraph*.51}%
 \contentsline {paragraph}{\nonumberline Content}{24}{paragraph*.53}%
@@ -44,21 +44,21 @@
 \contentsline {paragraph}{\nonumberline Content}{27}{paragraph*.61}%
 \contentsline {paragraph}{\nonumberline Event Validation}{27}{paragraph*.63}%
 \contentsline {paragraph}{\nonumberline Example}{28}{paragraph*.65}%
-\contentsline {subsubsection}{\numberline {3.2.4}Event: \texttt {com.matpay.rejected}}{29}{subsubsection.3.2.4}%
-\contentsline {paragraph}{\nonumberline Event Type}{29}{paragraph*.67}%
-\contentsline {paragraph}{\nonumberline Content}{30}{paragraph*.69}%
+\contentsline {subsubsection}{\numberline {3.2.4}Event: \texttt {com.matpay.rejected}}{30}{subsubsection.3.2.4}%
+\contentsline {paragraph}{\nonumberline Event Type}{30}{paragraph*.67}%
+\contentsline {paragraph}{\nonumberline Content}{31}{paragraph*.69}%
 \contentsline {paragraph}{\nonumberline Event Validation}{31}{paragraph*.71}%
 \contentsline {paragraph}{\nonumberline Known Issues}{31}{paragraph*.73}%
-\contentsline {paragraph}{\nonumberline Example}{31}{paragraph*.75}%
+\contentsline {paragraph}{\nonumberline Example}{32}{paragraph*.75}%
 \contentsline {subsubsection}{\numberline {3.2.5}Event: \texttt {com.matpay.settle}}{32}{subsubsection.3.2.5}%
 \contentsline {paragraph}{\nonumberline Event Type}{32}{paragraph*.77}%
 \contentsline {paragraph}{\nonumberline Content}{33}{paragraph*.79}%
 \contentsline {paragraph}{\nonumberline Event Validation}{33}{paragraph*.81}%
 \contentsline {paragraph}{\nonumberline Example}{34}{paragraph*.83}%
 \contentsline {subsubsection}{\numberline {3.2.6}Other Events}{35}{subsubsection.3.2.6}%
-\contentsline {subsection}{\numberline {3.3}Client Storage \& State Maintenance}{35}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.3}Client Storage \& State Maintenance}{36}{subsection.3.3}%
 \contentsline {subsubsection}{\numberline {3.3.1}Room Storage}{36}{subsubsection.3.3.1}%
-\contentsline {subsubsection}{\numberline {3.3.2}User Storage}{36}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.2}User Storage}{37}{subsubsection.3.3.2}%
 \contentsline {subsubsection}{\numberline {3.3.3}Chat Storage}{37}{subsubsection.3.3.3}%
 \contentsline {subsubsection}{\numberline {3.3.4}Transaction Storage}{38}{subsubsection.3.3.4}%
 \contentsline {paragraph}{\nonumberline Basic Information}{38}{paragraph*.85}%
@@ -66,11 +66,11 @@
 \contentsline {subsubsection}{\numberline {3.3.5}Transaction Graph}{40}{subsubsection.3.3.5}%
 \contentsline {section}{\numberline {4}Application Control \& Data Flow}{41}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Room Creation}{42}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Transaction Creation \& Approval}{43}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.2}Transaction Creation \& Approval}{44}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}Transaction History \& Balance}{45}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Transaction Settlement}{47}{subsection.4.4}%
-\contentsline {section}{\numberline {5}Time Estimation}{48}{section.5}%
-\contentsline {paragraph}{\nonumberline Development Schedule}{48}{paragraph*.89}%
+\contentsline {section}{\numberline {5}Time Estimation}{49}{section.5}%
+\contentsline {paragraph}{\nonumberline Development Schedule}{49}{paragraph*.89}%
 \contentsline {paragraph}{\nonumberline Story Points}{49}{paragraph*.91}%
 \contentsline {section}{\numberline {6}Summary}{49}{section.6}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
