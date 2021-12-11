@@ -67,10 +67,10 @@
 \contentsline {section}{\numberline {4}Application Control \& Data Flow}{41}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Room Creation}{42}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Transaction Creation \& Approval}{43}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Transaction History \& Balance}{44}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Transaction Settlement}{44}{subsection.4.4}%
-\contentsline {section}{\numberline {5}Time Estimation}{46}{section.5}%
-\contentsline {paragraph}{\nonumberline Development Schedule}{46}{paragraph*.89}%
-\contentsline {paragraph}{\nonumberline Story Points}{46}{paragraph*.91}%
-\contentsline {section}{\numberline {6}Summary}{47}{section.6}%
+\contentsline {subsection}{\numberline {4.3}Transaction History \& Balance}{45}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Transaction Settlement}{47}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Time Estimation}{48}{section.5}%
+\contentsline {paragraph}{\nonumberline Development Schedule}{48}{paragraph*.89}%
+\contentsline {paragraph}{\nonumberline Story Points}{49}{paragraph*.91}%
+\contentsline {section}{\numberline {6}Summary}{49}{section.6}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

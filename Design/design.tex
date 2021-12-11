@@ -1172,12 +1172,26 @@ Diagrams below are mostly conform to the UML Activity Diagram specification\cite
 \end{itemize}
 Data types are specified below if required. For object types of storages and events, see section \ref{sec:event} and \ref{sec:storage}.
 \subsection{Room Creation} \label{sec:flow_room_create}
+Figure \ref{fig:flow_room_create} is an activity diagram for room creation.
 \begin{figure}[h]
 	\includegraphics[scale=0.1]{er.png}
 	\centering
 	\caption{Activity Diagram: Room Creation}
 	\label{fig:flow_room_create}
 \end{figure}
+
+The user is able to click on the "Create Room" button at the room page to start this process. A dialogue with an input box will show up. The input box requires a string to enter the room name. After the user inputs his/her preferred room name, he/she clicks on the "Submit" button to confirm room creation. 
+
+The client then receives the form input object and validates the given data. The input is valid when the room name is not empty and only contains valid UTF-8 string data. If the input is invalid, an error will be reported and the user is prompted to provide a different name.
+
+Once the room name is valid, it is sent to Matrix through the corresponding endpoint defined in \cite{spec}. Note that no \texttt{m.room.create} event is explicitly creation; Matrix does it on its own and uses special APIs to accept creation requests instead of raw events. Matrix then creates the room and returns the new room ID. 
+
+After receiving the response, the room ID is stored and the client enters the room (by redirecting to the RoomDetail view , see \ref{sec:arch_component}) as if the room already exists before (not newly created). The client fetches at least 2 types of state events of the room: \texttt{m.room.member} events to get the joined users, and the \texttt{m.room.power\_level} event to perform room management. The client cannot perform optimization here to skip these 2 events, since new rooms and old rooms are not distinguished. 
+
+After getting such events, the client constructs necessary store data structures. This mainly includes user lists, chat messages and transaction lists. These storages are defined in section \ref{sec:storage}. If they don't yet exist, the client creates them one by one. In case of an old room (not illustrated in the diagram), the client needs to pull transaction datas from Matrix. This process is defined in section \ref{sec:flow_tx_history}. 
+
+After the stores are initialized, the room is displayed. The process is now finished.
+
 \subsection{Transaction Creation \& Approval} \label{sec:flow_tx_create}
 Figure \ref{fig:flow_tx_create} illustrates the general workflow of transaction creation. This workflow assumes that 3 users participate in the transaction, and User 1 is the operating user. User 2 and 3 are assumed to approve the transaction. The diagram observes the system from the point of view of user 1; the process of user 2 and 3 are therefore only partially described, especially their activities are not separated into partitions.
 \begin{figure}[h]
@@ -1211,12 +1225,41 @@ Asymmetrically, User 2 and 3 also approves this creation. For every such approva
 
 Exact such behaviours are also performed by user 2 and 3, and as a result, every participating user now reaches a consistent transaction state. This transaction is uniquely and consistently created. 
  \subsection{Transaction History \& Balance} \label{sec:flow_tx_history}
+Figure \ref{fig:flow_tx_history} is the activity diagram for displaying transaction history and balance.
 \begin{figure}[h]
 	\includegraphics[scale=0.05,angle=270]{flow_balance.png}
 	\centering
 	\caption{Activity Diagram: History \& Balance}
 	\label{fig:flow_tx_history}
 \end{figure}
+
+The user can start the process to view transaction history by clicking the "History" button. The user will then be guided to the activity "Select history dialogue" by the client. A pop-up dialog will be shown where the user can choose between two options. The user can choose between displaying all transactions (everything until now), or specify a time range. The user has to confirm his choice by pressing "Submit".
+
+After the dialog, the client begins to fetch room and transaction data. In activity "Request RoomStateEvents", an HTTP POST request is sent to the Matrix homeserver which includes the room ID of the current room of the user. Matrix then returns all state events in the room. 
+
+The client needs the \texttt{rejected} state event in order to check if a creation or modification has been rejected. Such events should be ignored. All events with the type \texttt{com.matpay.rejected} will be picked out and will be combined into a rejected event list. See \ref{sec:event_rejected} on how this event works.
+
+The client now fetches actual transaction data. In activity "Request transaction message events", the client requests all message events from Matrix. In this procedure, only transaction events are related, that is, the client only filters out \texttt{com.matpay} events after receiving all message events. If the client already has partial data, that is, it contains transaction data that may not be up to date, it may request a delta update to optimize transmission. This can be done through Matrix Sync API; see \cite{spec}.
+
+After the client received all transaction events it will check if the array is empty. If it is empty an empty overview and a balance of 0 will be displayed. The workflow ends here. 
+
+If the transaction events are not empty, the client then needs to iterate every single event to calculate the transaction information and states. A transaction event is taken from the list. The client first checks if it's in the rejected event list. If it is , this event is ignored and the client jumps directly to the next event. 
+
+If not, the client will then check the type of the transaction message event. Different types of events have different validation rules and semantics. See section \ref{sec:event} for the four possible types of transaction message events.
+
+Each event needs to be validated. Section \ref{sec:event} defines the validity requirements for every type of event. If an event is invalid, it is ignored and the client jumps to the next event. If the event is valid, the client starts parsing it according to its given semantics. The semantics are again given in detail in section \ref{sec:event}. A brief overview is described here:
+\begin{itemize}
+	\item If it is a create event, the client will create the transaction structure according to the event. Since it is not yet approved, it will be added to the approval storage. See \ref{sec:storage_tx_approval}.
+	\item If it is a modify event, the client will create the modification according to the event and also add it to the approval storage. The client may create a delta diff between the modification and the current copy.
+	\item If it is an approve event, the client searches for the corresponding creation/modification event and marks the sender of this event as approved. Then it checks whether all participants have approved. If not, the client continues to the next event, otherwise the client will merge the approved creation/modification and store it into the transaction storage. See \ref{sec:storage_tx_basic}. 
+	\item If it is a settle event, the client will create a virtual transaction and add it to the transaction storage. This virtual transaction is defined in \ref{sec:event_settle} and \ref{sec:storage_tx_basic}. 
+\end{itemize}
+
+Once all events have been parsed, all transactions in the transaction storage will be called for display and balance. If the transaction storage is empty, an empty overview and a balance of 0 will be shown. The process ends here.
+
+If not, the client will iterate over all transactions and inspects each of them. For every transaction, the client checks if the user participates in the transaction. If not, this transaction is ignored. Otherwise, for every simple transaction the user participates, the balance is incremented by the given amount if the user is the transaction source, and decremented by the given amount if the user is the transaction target. The balance calculation continues until every transaction is processed.
+
+After the balance is calculated, the client renders the user interface with all transactions in the room and the balance. This process is now complete.
 \subsection{Transaction Settlement} \label{sec:flow_settle}
 Figure \ref{fig:flow_settle} is the activity diagram for transaction settlement.
 \begin{figure}[h]
@@ -1337,7 +1380,7 @@ Table \ref{table:story_points} lists the story point estimations.
 			Transaction Settlement, Freezing & 01 & 5 \\
 			\hline
 		\end{tabular}
-		\caption{Event Content: \texttt{com.matpay.create}}
+		\caption{Story Point Estimation}
 		\label{table:story_points}
 	\end{table}
 \end{center}
