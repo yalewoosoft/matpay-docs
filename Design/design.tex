@@ -45,7 +45,7 @@ bookmarks=true,%
 
 
 \title{MatPay: System Architecture \& Design}
-\author{André Ackermann, Xuyang Hou, Zhi Wang, Yanxiu Wuwang}
+\author{André Ackermann, Xuyang Hou, Zhi Wang, Yanxiu Wuwang\footnote{Names in alphabetical order.}}
 
 
 \begin{document}
@@ -59,7 +59,7 @@ bookmarks=true,%
 
 This document defines the system architecture and design decisions of the MatPay application. The purpose of this document is to define system components with necessary level of details, so that the application can be developed solely by implementing each component defined here. The document is structured as follows:
 
-The document consists of 6 sections. Section 1 describes the purpose and overview of the document. Section 2 describes the general system architecture of the application and provides abstract relationships between classes and components that are to be implemented. Section 3 describes how data are modelled, stored and transferred between the client (the application itself) and the Matrix server. Section 4 describes the control flow, providing an overview of the business logic and operations. Section 5 defines necessary algorithms that are required to perform optimizations. Section 6 performs a time schedule estimation of the development phase and drafts a development plan. 
+The document consists of 6 sections. Section 1 describes the purpose and overview of the document. Section 2 describes the general system architecture of the application and provides abstract relationships between classes and components that are to be implemented. Section 3 describes how data are modelled, stored and transferred between the client (the application itself) and the Matrix server. Section 4 describes the control flow, providing an overview of the business logic and operations. Section 5 performs a time schedule estimation of the development phase and drafts a development plan. A summary is given in Section 6.
 
 \section{System Architecture}
 This sections defines the application architecture from a macroscopic view. It describes the fundamental structure of the application and how agents (clients and servers) interact with each other.
@@ -79,7 +79,7 @@ MatPay is designed as a Single-Page JavaScript Application (SPA) and uses a stri
 	\label{fig:arch}
 \end{figure}
 
-The backend of MatPay is Matrix, a federated network that was originally designed to transmit chat messages. As a result, no additional backend development is needed, since Matrix has the ability do store customized event data and provides an API for loading them. 
+The backend of MatPay is Matrix, a federated network that was originally designed to transmit chat messages. As a result, no additional backend development is needed, since Matrix has the ability to store customized event data and provides an API for loading them. 
 
 Figure \ref{fig:arch} is an overview of the 3 architectural endpoints of the system. 
 
@@ -97,21 +97,21 @@ Bootstrap 5 is used as the CSS framework as it provides out-of-the-box user cont
 \paragraph{Backend}
 The Matrix network acts as the backend of MatPay. 
 
-Since Matrix is a federated decentralized network, it is the user that specifies which homeserver he/she would like to communicate with. The client communicates with every homeserver using the same standard Matrix Client-Server API. 
+Since Matrix is a federated decentralized network, it is the user that specifies which homeserver he/she would like to communicate with. The client communicates with every homeserver using the same standard Matrix Client-Server API\cite{spec}. 
 
-To fetch user and transaction information from Matrix, the client sends AJAX requests to the specified homeserver and then processes the response. AJAX requests are performed by the Axios HTTP library. Data are exchanges using the JSON format. 
+To fetch user and transaction information from Matrix, the client sends HTTP requests to the specified homeserver and then processes the response. Such requests are performed by the Axios HTTP library. Data are exchanged using the JSON format. 
 
-All transaction data are stored on Matrix using events (see below). The client does not persist any data except necessary credential caches.
+All transaction data are stored on Matrix using events (see section \ref{sec:event} below). The client does not persist any data except necessary credential caches.
 
 \paragraph{Web Server}
-All HTML, CSS, JavaScript files and application assets are served on a standalone web server using the nginx. The user starts the application by making a request on the browser to the web server and the browser downloads all necessary resources. After this step, the browser executes frontend code and the client no longer communicates with the web server.
+All HTML, CSS, JavaScript files and application assets are served on a standalone web server using nginx. The user starts the application by making a request on the browser to the web server and the browser downloads all necessary resources. After this step, the browser executes frontend code and the client no longer communicates with the web server.
 \subsection{System Components} \label{sec:arch_component}
 
 This section describes tasks and functionalities of client components and the interactions between them. 
 
 \subsubsection{Overview} 
 
-MatPay uses the Vue Model-View-ViewModel (MVVM) architecture. Vue Single File Components (SFC) declare DOM elements to render (the View) and, together with corresponding Vuex stores, form the ViewModel to maintain and manipulate the client state. Models are stored typically in Vuex states and mutate on request of the ViewModel. 
+MatPay uses the Vue Model-View-ViewModel (MVVM) architecture. Vue Single-File Components (SFC) declare DOM elements to render (the View) and, together with corresponding Vuex stores, form the ViewModel to maintain and manipulate the client state. Models are stored typically in Vuex states and mutate on request of the ViewModel. 
 
 Models, including client states and Matrix event objects are defined in section \ref{sec:dm}. This section mainly describes the functionality and interactions of Vue Components that form the Views and ViewModels.
 
@@ -124,7 +124,7 @@ Figure \ref{fig:class} is a UML Class Diagram\cite{uml}-like component diagram t
 \end{figure}
 
 \paragraph{Class Boxes}
-The basic semantic of a class box matches standard UML Class Diagram definitions\cite{uml}, which contain class attributes and methods. Some special semantics are used:
+The basic semantic of a class box matches standard UML Class Diagram definitions\cite{uml}, which contains class attributes and methods. Some special semantics are used:
 \begin{itemize}
 	\item The \texttt{<<component>>} classifier annotates Vue Single-File Components. They are implemented within one \texttt{.vue} file.
 	\item The \texttt{<<store>>} classifier annotates one Vuex store module. They are implemented in one namespace of a Vuex store. A more detailed definition is given in section \ref{sec:storage_tx} and later.
@@ -143,7 +143,7 @@ Only UML standard arrows are used, but sometimes they have deviating semantics. 
 	\item Solid link without an arrow represents two-way association.
 	\item Solid link with a solid arrow represents inheritance. Its \texttt{<<realize>>} classifier also has UML standard semantic.
 	\item Solid link with a square arrow "--<>" represents aggregation. Between Vue components, it represents parent-child component relationship; between stores it means that a store is a substore of another. 
-	\item Dashed link "$-->$" represents redirection, that is, the interface of the target component completely replaces the interface of the source component. If this redirection is done by URL routing redirection, the corresponding route changes are annotated on the link. Route guards are also annotated.
+	\item Dashed link "-->" represents redirection, that is, the interface of the target component completely replaces the interface of the source component. If this redirection is done by URL routing redirection, the corresponding route changes are annotated on the link. Route guards are also annotated.
 \end{itemize}
 \subsubsection{User Interface \& Components}
 
@@ -152,7 +152,7 @@ This subsection describes the UI and components that are in charge of them.
 The application consists of one single Vue App instance, which contains a navigation bar and a router view. All subcomponents are contained in this router view, depending on the current URL route.
 
 \paragraph{Navigation Bar \& Tabs}
-Every component that is accessed through the navigation bar is called a tab and it always involve a router change. 3 tabs are used: a rooms tab which displays a list of joined rooms; a login tab that provides the login form, and a home tab. The home tab is a stub; it performs redirection based on whether the user is logged in or not. If the user is not logged in, he/she is redirected to login; in the other case he/she is redirected to the rooms tab. 
+Every component that is accessed through the navigation bar is called a tab and it always involves a router change. 3 tabs are used: a rooms tab which displays a list of joined rooms; a login tab that provides the login form, and a home tab. The home tab is a stub; it performs redirection based on whether the user is logged in or not. If the user is not logged in, he/she is redirected to login; in the other case he/she is redirected to the rooms tab. 
 
 In the login tab, the username, password, and the homeserver is input by the user and passed to the user store to perform login. After that, the user is redirected to the rooms tab.
 
@@ -171,7 +171,7 @@ After selecting the corresponding "Detail" button, the RoomsTab component perfor
 
 2 major subcomponents reside in this view. On the left hand side, the MemberList component displays a user card for every joined user. The MemberList also deals with user invitation, presenting a dialog for such actions. Instead of communicating with the user store itself, it relies on its parent component (RoomDetail) to get detailed user information. User management operations are handled by this component directly and the parent component gets notified for such changes.
 
-UserCard components don't communicate with the stores themselves and rely on their parent component (MemberList) to get user objects and render them. If the user is an admin, context menus can be accessed on user cards to manage the users. The corresponding actions are again triggered on the MemberList. Settlement operations are also triggered on the UserCard. See below.
+UserCard components don't communicate with the stores themselves and rely on their parent component (MemberList) to get user objects and render them. If the user is an admin, context menus can be accessed on user cards to manage the users. The corresponding actions are again triggered on the MemberList. Settlement operations are also triggered on the UserCard. See section \ref{sec:flow_settle} for the settlement workflow.
 
 On the right hand side is the chat component. It displays a set of messages that may be chat texts or transactions (see \ref{sec:er_message}). The component fetches chat messages from the chat store; when a transaction is encountered (see placeholders in \ref{sec:er_message}), it needs to consult the transaction store for such information. This job is delegated to the TxMessageBox child component, as described below.
 
@@ -245,7 +245,7 @@ The latest transaction information is fetched from Matrix in the following scena
 	\item A settlement is performed;
 	\item Some stores, including itself, notify the transaction store that an update has happened.
 \end{enumerate}
-In item 2 and 3 above, the transaction may perform the optimization that it directly performs the state mutation on the current transactions instead of fetching everything from Matrix again. 
+In item 2 and 3 above, the application may perform the optimization that it directly performs state mutations on current transactions instead of fetching everything from Matrix again. 
 
 To fetch the newest transactions, the transaction store fetches all \texttt{com.matpay} events and calculate the transactions states based on such events. A detailed application flow of this process is defined in section \ref{sec:flow_tx_history}. 
 
@@ -273,7 +273,7 @@ Figure \ref{fig:er} is an ER diagram that visualizes all 3 entities. All cardina
 	\label{fig:er}
 \end{figure}
 
-\paragraph{Entity: User}
+\subsubsection{Entity: User}
 Users are actual agents that operates MatPay. In MatPay, users are identified by the fully-qualified Matrix user ID (see section 4.4.6.1 of \cite{spec}). Users authenticate against Matrix using username-password authentication (section 4.4.4.1 of \cite{spec})  to prove their control over the account. Users also have a display name to be shown in a room. 
 
 Table \ref{table:er_user} is a list of all attributes.
@@ -294,7 +294,7 @@ Table \ref{table:er_user} is a list of all attributes.
 \end{center}
 
 
-\paragraph{Entity: Room} 
+\subsubsection{Entity: Room} 
 
 A room on Matrix is a place to send and receive events, as defined by \cite{spec}. From the user perspective, a room is a place to send chat messages and transactions. 
 
@@ -324,7 +324,7 @@ Table \ref{table:er_room} is a list of all attributes and relationships.
 	\end{table}
 \end{center}
 
-\paragraph{Entity: Grouped Transaction} \label{sec:er_grouped_tx}
+\subsubsection{Entity: Grouped Transaction} \label{sec:er_grouped_tx}
 A grouped transaction is a transaction that can be inputted, processed and displayed on the user side, that is, on the user interface. It matches the definition of a transaction before split in the planning document\cite{plan}. 
 
 A grouped transaction has one user as transaction source ("from"). Transaction targets are specified in simple transactions. One-to-one transactions and one-to-many transactions are not distinguished explicitly; they are identified through the number of simple transactions. 
@@ -358,7 +358,7 @@ Table \ref{table:er_grouped_tx} is a list of all attributes and relationships.
 	\end{table}
 \end{center}
 
-\paragraph{Entity: Simple Transaction}
+\subsubsection{Entity: Simple Transaction}
 A simple transaction represents a transaction after split. It is the "transaction data type" that the application actually processes and persists and should not be displayed to the user.
 
 A grouped transaction is split into simple transactions according to the split algorithm given in \cite{plan}. As a result, it contains only one user as transaction target ("to"). Note that a one-to-one grouped transaction is also "split" into exactly one simple transaction, keeping its original source and (single-user) target unchanged.
@@ -386,7 +386,7 @@ Table \ref{table:er_simple_tx} is a list of all attributes and relationships.
 	\end{table}
 \end{center}
 
-\paragraph{Entity: Transaction Graph}
+\subsubsection{Entity: Transaction Graph}
 In order to calculate the settlement target and amount, a transaction graph must be stored. The reduction algorithm then runs on the graph. 
 
 A unique graph is maintained in every room to include all transactions in the room. The graph is represented by an adjacency list: the key represents the "from" users, that is, the transaction sources in the room. The value is a tuple; for every simple transaction, the target and the amount is stored on the graph. 
@@ -406,7 +406,7 @@ Table \ref{table:er_tx_graph} is a list of all attributes and relationships.
 	\end{table}
 \end{center}
 
-\paragraph{Entity: Message (Chat Message, TxPlaceHolder)} \label{sec:er_message}
+\subsubsection{Entity: Message (Chat Message, TxPlaceHolder)} \label{sec:er_message}
 
 This entity is used to display messages inside the chat region. The chat log of every room consists of a list of such messages.
 
@@ -446,7 +446,7 @@ The Message entity type itself is abstract and has no attributes. Table \ref{tab
 \end{center}
 
 
-\paragraph{Entity: Pending Approval}
+\subsubsection{Entity: Pending Approval}
 In order to store modifications of a transaction temporarily and merge them after approval, a set of pending modifications must be maintained for every grouped transaction. 
 
 A grouped transaction may have many pending approvals due to the possibility of parallel pending modifications. For every modification, the \texttt{changes} relationship stores the actual changes, that is, the copy of simple transactions after modification. It also contains a boolean table that stores which users have approved the modification. If every item in the table is true, this modification is completely approved and should be merged.
@@ -487,7 +487,7 @@ Sending this event signals a creation of a new transaction. Since a grouped tran
 
 A grouped transaction contains multiple simple transactions. The transaction source is specified in the grouped transaction in the \texttt{from} field. Also the transaction description is specified. 
 
-To create a simple transaction, specify the target in the \texttt{to} subfield field for every simple transaction in the \texttt{txs} field. The \texttt{amount} is calculated by running the split algorithm on the grouped transaction.
+To create a simple transaction, specify the target in the \texttt{to} subfields for every simple transaction in the \texttt{txs} field. The \texttt{amount} is calculated by running the split algorithm on the grouped transaction.
 
 \texttt{group\_id} and \texttt{tx\_id} are both Universally Unique Identifiers (UUID), Version 4\cite{uuid}. For simple transactions coming from the same grouped transaction, one random \texttt{group\_id} is generated and used in order to perform reconstruction later. For each individual simple transaction, a random \texttt{tx\_id} is generated. 
 
@@ -512,7 +512,7 @@ Table \ref{table:event_create} specifies all fields in the event \texttt{content
 			\hline
 			\texttt{from} & \texttt{string} & Fully qualified Matrix ID of the transaction source. \\
 			\hline
-			\texttt{txs} & \texttt{SimpleTransaction} & All simple transactions.\\
+			\texttt{txs} & \texttt{SimpleTransaction[]} & All simple transactions.\\
 			\hline
 			\texttt{group\_id} & \texttt{string} & Group ID of the transaction. \\
 			\hline
@@ -551,19 +551,19 @@ This event is syntactically valid if and only if:
 	\item \texttt{amount} is a non-negative integer, and
 	\item \texttt{description} is not empty and contains valid UTF-8 text.
 \end{itemize}
-This event is semantically invalid if:
+This event is semantically \textbf{invalid} if:
 \begin{itemize}
 	\item An existing \texttt{create} transaction exists with the same \texttt{group\_id}.
 	\item \texttt{from} and \texttt{to} fields contain users that does not belong to this room;
 	\item \texttt{from} and \texttt{to} fields combined (set union) does not contain the sending user;
 	\item \texttt{to} fields combined (set union) contains repeating user;
 	% \item The \texttt{group\_id} of the event is associated with a previous \texttt{freeze} event and comes after a \texttt{settle} event indicated by a \texttt{freeze} event.
-  \item The \texttt{group\_id} of the event is not frozen. See section \ref{sec:event_freeze}.
+  \item The \texttt{group\_id} of the event is not frozen. See section \ref{sec:event_settle}.
 \end{itemize}
 In all other cases, the event is valid and the client must perform relevant operations to create such transaction.
 
 \paragraph{Example}
-In the following example \texttt{<A>}, \texttt{<B>}, \texttt{<C>} represents 3 different Matrix user IDs.
+In all following examples \texttt{<A>}, \texttt{<B>}, \texttt{<C>} represents 3 different Matrix user IDs.
 
 To create a grouped transaction $A \rightarrow B, C, \mbox{ Amount: } 100$ with split $\{0.5, 0.5\}$, the following event is sent:
 \begin{lstlisting}[language=json, firstnumber=1]
@@ -583,7 +583,7 @@ To create a grouped transaction $A \rightarrow B, C, \mbox{ Amount: } 100$ with 
    	tx_id: '5aeb3060-92fd-4f94-b2c2-47c59fe330a2',
    	amount: 50
 	}
-  ],
+  ]},
   type: 'com.matpay.create',
   event_id: <E1>,
   origin_server_ts: 60000,
@@ -603,7 +603,7 @@ Note that this event is everything required to modify the "amount" and the "spli
 
 Obviously modifying a nonexistent grouped transaction is meaningless and invalid. Modifying a frozen transaction is also invalid. The new amounts must also be non-negative. 
 
-The modification cannot "expand" the original grouped transaction, that is, the length of \texttt{txs} must be the same as the original \texttt{create} event and each simple transaction must corresponds (has the same \texttt{tx\_id}) to one simple transaction in \texttt{create} event.
+The modification cannot "expand" the original grouped transaction, that is, the length of \texttt{txs} must be the same as the original \texttt{create} event and each simple transaction must correspond (has the same \texttt{tx\_id}) to one simple transaction in \texttt{create} event.
 
 The transaction state is set to "Defined" after modification.
 \paragraph{Content}
@@ -633,7 +633,7 @@ This event is syntactically valid if and only if:
 	\item \texttt{amount} is a non-negative integer, and
 	\item \texttt{description} is not empty and contains valid UTF-8 text.
 \end{itemize}
-This event is semantically valid only if:
+This event is semantically \textbf{valid} if and only if:
 \begin{itemize}
 	\item An existing \texttt{create} transaction exists with the same \texttt{group\_id}.
 	\item Each simple transaction in the \texttt{txs} field matches (has the same \texttt{tx\_id}) one simple transaction in the create event,
@@ -641,7 +641,7 @@ This event is semantically valid only if:
 	\item The \texttt{sender} participates in this transaction,
 	\item The description or at least one simple transaction is modified,
 	% \item The \texttt{group\_id} of the event is not associated with a previous \texttt{freeze} event and does not come after a \texttt{settle} event indicated by a \texttt{freeze} event.
-	 \item The \texttt{group\_id} of the event is not frozen. See section \ref{sec:event_settle}.
+	 \item The \texttt{group\_id} of the event is not frozen, that is, its \texttt{create} event does not come after an event that is specified in a previous \texttt{settle} event. See section \ref{sec:event_settle}.
 \end{itemize}
 In all other cases, the event is invalid and the modification is discarded.
 \paragraph{Example}
@@ -662,7 +662,7 @@ Following the example in \ref{sec:event_create}, A modifies his/her transaction 
 			tx_id: '5aeb3060-92fd-4f94-b2c2-47c59fe330a2',
 			amount: 100
 		}
-		],
+		]},
 		type: 'com.matpay.modify',
 		event_id: <E2>,
 		origin_server_ts: 62000,
@@ -687,7 +687,7 @@ The following event sent by C is invalid and is discarded by all clients, since 
 			tx_id: '5aeb3060-92fd-4f94-b2c2-47c59fe330a2',
 			amount: 100
 		}
-		],
+		]},
 		type: 'com.matpay.modify',
 		event_id: ...,
 		origin_server_ts: 64000,
@@ -710,7 +710,7 @@ Sending this event indicates that the \texttt{sender} of this event is the perso
 
 Approval is granted on grouped transactions, not simple transactions. The \texttt{approve} event gives approval on a given data event, specified in the \texttt{event\_id} field. 
 
-After a data event is sent, the grouped transaction comes into effect if and only if everyone participating in the grouped transaction sends an \texttt{approved} event, including the \texttt{sender} him/herself of the data events. Typically, the \texttt{sender} immediately sends an \texttt{approve} event after sending one of the data events in a creating or modifying scenario. See below. Transaction enters the "Approved" state upon receiving the last required \texttt{approved} event.
+After a data event is sent, the grouped transaction comes into effect if and only if everyone participating in the grouped transaction sends an \texttt{approved} event, including the \texttt{sender} him/herself of the data events. Typically, the \texttt{sender} immediately sends an \texttt{approve} event after sending one of the data events in a creating or modifying scenario. See section \ref{sec:flow_tx_create} for a typical workflow. Transaction enters the "Approved" state upon receiving the last required \texttt{approved} event.
 
 Rejecting the creation or modification is done by using the \texttt{rejected} state event. See section \ref{sec:event_rejected}. 
 
@@ -735,7 +735,7 @@ This event is syntactically valid if and only if:
 \begin{itemize}
 	\item \texttt{event\_id} field is a valid Matrix Event ID.
 \end{itemize}
-This event is only semantically valid if:
+This event is only semantically \textbf{valid} if:
 \begin{itemize}
 	\item there exists a data event before this event that has the same \texttt{event\_id}, and
 	\item the corresponding event is a \texttt{create} or \texttt{modify} event, and
@@ -743,7 +743,7 @@ This event is only semantically valid if:
 	\item The event ID is not in the rejected event list of state event \texttt{rejected}. 
 \end{itemize}
 In all other cases, this event is invalid and should be discarded. 
-An \texttt{approval} event targeting a grouped transaction with a previous \texttt{freeze} event is always invalid, since a frozen transaction must already been approved by all participants.
+An \texttt{approval} event targeting a grouped transaction with a previous \texttt{settle} event is always invalid, since a frozen transaction must already been approved by all participants.
 \paragraph{Example}
 After sending the \texttt{create} event in \ref{sec:event_create}, A immediately sends this event for approving him/herself:
 \begin{lstlisting}[language=json, firstnumber=1]
@@ -811,16 +811,16 @@ The following event then sent by B is invalid:
 \subsubsection{Event: \texttt{com.matpay.rejected}} \label{sec:event_rejected}
 \paragraph{Event Type} State Event
 
-Maintains a list of rejected data events for every user.
+Maintains a list of rejected data events for every user. The \texttt{state\_key} of this state event contains an user ID.
 
 The 2 data events:
 \begin{itemize}
 	\item \texttt{com.matpay.create}
 	\item \texttt{com.matpay.modify}
 \end{itemize}
-can be rejected and invalidate their effects. 
+can be rejected and the rejection invalidates their effects. 
 
-Every user has a \texttt{rejected} state event with the \texttt{user\_id} as the \texttt{state\_key}. In order to perform rejection, a user adds the event ID of the corresponding event to the \texttt{events} array of the \texttt{rejected} state event. These state events should be created upon room creation in MatPay; if the room is created through other mechanisms, these state events should be created upon first use of this room in MatPay. The nonexistence of such state event does not disrupt the application; it is treated as if the \texttt{events} array is empty.
+Every user has a \texttt{rejected} state event with the \texttt{user\_id} as the \texttt{state\_key}. In order to perform rejection, a user adds the event ID of the corresponding event to the \texttt{events} array of the \texttt{rejected} state event. These state events should be created upon room creation in MatPay; if the room is created through other mechanisms, these state events may be created upon first use of this room in MatPay. The nonexistence of such state event does not disrupt the application; it is treated as if the \texttt{events} array is empty.
 
 Since anyone can possibly reject a creation or modification, no special permission should be set on this state event. If the permission of this event in state event \texttt{m.room.power\_levels} is higher than 0, this room cannot be used for transactions and all MatPay events in this room are ignored. 
 
@@ -856,7 +856,7 @@ The element is syntactically valid if and only if:
 \begin{itemize}
 	\item it is a valid Matrix Event ID.
 \end{itemize}
-The element is only semantically valid if:
+The element is only semantically \textbf{valid} if:
 \begin{itemize}
 	\item The single event ID exists in the room, and
 	\item The event is a \texttt{create} or \texttt{modify} event, and
@@ -896,16 +896,15 @@ Settles with a given user, zeroing out the relative balance between the sender a
 
 This event signals that the sending user has received the corresponding payment from the specified user (\texttt{user\_id} in the \texttt{content} field) with the given \texttt{amount} and the specified user "does not owe anything" to the sending user any more. The user-side logic of transaction settlement is defined in \cite{plan}
 
-To settle with a user, send this event with the target's fully-qualified user ID and the amount to settle. Sending this event creates a "virtual settlement transaction" that is not defined by data events and takes effect as if the debt was paid using a standard transaction. The user interface displays this process as a normal transaction (see above). This "virtual transaction" is not modifiable and has no \texttt{group\_id}.
+To settle with a user, send this event with the target's fully-qualified user ID and the amount to settle. Sending this event creates a "virtual settlement transaction" that is not defined by data events and takes effect as if the debt was paid using a standard transaction. The user interface displays this process as a normal transaction (see section \ref{sec:arch_component} above). This "virtual transaction" is not modifiable and has no \texttt{group\_id}.
 
-The sender must be on the receiving side in order to settle; a \texttt{settle} event with a \texttt{sender} on the owning side is invalid and must be discarded or explicitly hinted. Sending this event when there is nothing to settle is also invalid. The client must maintain relevant data structures (see below) to verify if this event is valid. Only fully approved grouped transactions count in the settlement process.
+The sender must be on the receiving side in order to settle; a \texttt{settle} event with a \texttt{sender} on the owning side is invalid and must be discarded or explicitly hinted. Sending this event when there is nothing to settle is also invalid. The client must maintain relevant data structures (see section \ref{sec:storage_tx} below) to verify if this event is valid. Only fully approved grouped transactions count in the settlement process.
 
 The \texttt{amount} field specifies the amount to settle. The user interface does not allow a manual input; this field should always be the full open balance between the 2 users. The data structure allows a "partial settlement" however, which means that not settling the full debt is still semantically valid.
 
 A transaction is normally freely modifiable using the data events (see Section \ref{sec:event_approve} for the definition of data events). However, in the context of transaction settlement, all previous transactions should no longer be modifiable. This event creates an expected side effect that all existing transactions are "frozen", rendering all data events for the specified transaction after settlement invalid. 
 
 The freezing does not start with this event. The starting point of the frozen effect is specified in the field \texttt{event\_id}. This event should be chosen as close to this event as possible, typically the direct parent of this event in the event DAG. 
-Settlement transactions are designed to be a special event due to it not following the standard transaction states. 
 
 Note that there could be data events between the given starting point event and this \texttt{settle} event. If these events cause a modification to previous events (that are now invalid due to settlement), corresponding change should be rolled back or an error should be raised. 
 
@@ -937,7 +936,7 @@ This event is syntactically valid if and only if:
 	\item \texttt{event\_id} is a valid Matrix event ID, and
 	\item \texttt{amount} is a positive integer.
 \end{itemize}
-This event is only semantically valid if:
+This event is only semantically \textbf{valid} if:
 \begin{itemize}
 	\item after running the settlement and optimization algorithm, there exists open balance between the sender and the user with specified \texttt{user\_id}, and
 	\item the sending user is on the receiving side, and
@@ -1018,7 +1017,6 @@ A room storage may look like this:
 	joined_rooms: Array<{
 		room_id: string,
 		room_name: string, 
-		user_state: 'invite' | 'join' | 'leave' | 'ban' | 'knock',
 		state_events: Array<MatrixRoomStateEvent>
 	}>
 }
