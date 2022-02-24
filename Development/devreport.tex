@@ -1,0 +1,75 @@
+% !TeX document-id = {7180efff-6dc5-417b-ba31-e285db08146c}
+% !TeX spellcheck = en_GB
+% !TeX TXS-program:compile = txs:///pdflatex/[--shell-escape]
+\documentclass[parskip=full,english]{scrartcl}
+\usepackage[utf8]{inputenc} % use utf8 file encoding for TeX sources
+\usepackage[T1]{fontenc}    % avoid garbled Unicode text in pdf
+\usepackage[english]{babel}  
+\usepackage{hyperref}       % detailed hyperlink/pdf configuration
+\hypersetup{                % ‘texdoc hyperref‘ for options
+pdftitle={},%
+bookmarks=true,%
+}
+\usepackage{graphicx}       % provides commands for including figures
+\usepackage{csquotes}       % provides \enquote{} macro for "quotes"
+\usepackage[nonumberlist]{glossaries}     % provides glossary commands
+\usepackage{enumitem}
+\usepackage{pdfpages}
+\usepackage{tasks}
+\usepackage{listings}
+\usepackage{textcomp}
+\usepackage{mathtools}
+\usepackage{xcolor}
+\usepackage{bera}
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+\colorlet{punct}{red!60!black}
+\definecolor{background}{HTML}{EEEEEE}
+\definecolor{delim}{RGB}{20,105,176}
+\colorlet{numb}{magenta!60!black}
+
+\lstdefinelanguage{json}{
+	basicstyle=\normalfont\ttfamily,
+	numbers=left,
+	numberstyle=\scriptsize,
+	stepnumber=1,
+	numbersep=8pt,
+	showstringspaces=false,
+	breaklines=true,
+	frame=lines,
+	backgroundcolor=\color{background},
+}
+
+
+
+\title{MatPay: Development Report}
+\author{André Ackermann, Xuyang Hou, Zhi Wang, Yanxiu Wuwang\footnote{Names in alphabetical order.}}
+
+
+\begin{document}
+\lstset{upquote=true}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction} \label{sec:introduction}
+This document serves as the final report of the development phase of the software "MatPay". The main purpose of this document is to compare the actual development progress and result with the planning and system design of the previous 2 phases, emphasizing all major deviations and perform a retrospection on the entire development phase. Section \ref{sec:introduction} introduces the purpose of the document. Section \ref{sec:epics} lists all the Epic changes (compared with the planning document) and their state of completeness. Section \ref{sec:design_changes} lists all the system design changes (compared with the design document) and states the corresponding factors. Section \ref{sec:coverage} provides code coverage statistics. Section \ref{sec:dev_process} reviews the development process and time scheduling. 
+\section{Epics Implementation Overview}  \label{sec:epics}
+
+\section{Major Design Changes}  \label{sec:design_changes}
+
+\subsubsection{Feature Removal: Filter Transaction up to Certain Date}
+
+\subsubsection{Settlement Redesign: Removal of Frozen State}
+\subsubsection{Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph}
+\subsubsection{Room Leaving Redesign}
+\subsubsection{Transaction Rejection Redesign}
+
+\section{Coverage Statistics}  \label{sec:coverage}
+
+\section{Development Process Review}  \label{sec:dev_process}
+
+
+\end{document}
