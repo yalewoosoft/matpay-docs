@@ -58,6 +58,22 @@ bookmarks=true,%
 This document serves as the final report of the development phase of the software "MatPay". The main purpose of this document is to compare the actual development progress and result with the planning and system design of the previous 2 phases, emphasizing all major deviations and perform a retrospection on the entire development phase. Section \ref{sec:introduction} introduces the purpose of the document. Section \ref{sec:epics} lists all the Epic changes (compared with the planning document) and their state of completeness. Section \ref{sec:design_changes} lists all the system design changes (compared with the design document) and states the corresponding factors. Section \ref{sec:coverage} provides code coverage statistics. Section \ref{sec:dev_process} reviews the development process and time scheduling. 
 \section{Epics Implementation Overview}  \label{sec:epics}
 
+\subsection{Epic: Create Payment Group}
+\paragraph{User Story 1}
+Changes:
+\begin{itemize}
+	\item The user MAY be able to see the list of other members to choose from. 
+	This requirement is dropped.
+\end{itemize}
+
+\subsection{Epic:Join/Leave Payment Group 3 }
+\paragraph{User Story 3 (Room Leaving)}
+Changes:
+\begin{itemize}
+	\item If the user left the room with open balance, the balance MUST remain visible to other users after leaving. 
+	This requirement is added. This enables the user to check for the balance against a left user and provides clearer information. 
+\end{itemize}
+
 \section{Major Design Changes}  \label{sec:design_changes}
 
 \subsubsection{Feature Removal: Filter Transaction up to Certain Date}
