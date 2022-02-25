@@ -10,7 +10,7 @@
 \contentsline {subsubsection}{\numberline {3.0.2}Settlement Redesign: Removal of Frozen State}{3}{subsubsection.3.0.2}%
 \contentsline {subsubsection}{\numberline {3.0.3}Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph}{4}{subsubsection.3.0.3}%
 \contentsline {subsubsection}{\numberline {3.0.4}Room Leaving Redesign}{5}{subsubsection.3.0.4}%
-\contentsline {subsubsection}{\numberline {3.0.5}Transaction Rejection Redesign}{5}{subsubsection.3.0.5}%
-\contentsline {section}{\numberline {4}Coverage Statistics}{5}{section.4}%
-\contentsline {section}{\numberline {5}Development Process Review}{5}{section.5}%
+\contentsline {subsubsection}{\numberline {3.0.5}Transaction Rejection Redesign}{6}{subsubsection.3.0.5}%
+\contentsline {section}{\numberline {4}Coverage Statistics}{7}{section.4}%
+\contentsline {section}{\numberline {5}Development Process Review}{7}{section.5}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
