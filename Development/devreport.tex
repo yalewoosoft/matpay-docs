@@ -76,10 +76,38 @@ Changes:
 
 \section{Major Design Changes}  \label{sec:design_changes}
 
-\subsubsection{Feature Removal: Filter Transaction up to Certain Date}
+This section describes 5 major deviations of the final product from the original system design. Note that deviations other than the ones mentioned here exist but such minor changes are not documented. 
+\subsubsection{Feature Removal: Filter Transaction up to a Certain Date}
+The feature to provide a filter interface for users to display transaction history up to a certain time in the past was an optional requirement in the original product description. It was intended to mimic functionality of a banking system: the user could generate a transaction log between any two moment, allowing the user to quickly review the cash flow within a specified interval. 
 
+The feature was later dropped due to time constraints and design difficulties. In the application model transactions are generated through execution of a series of events, from top to bottom. Rolling back the transaction state could not simply be done by filtering existing transactions against time; instead, the application must rewind all events up to the specified point due to our application allowing modification of existing transactions. The application must also further guarantee consistency, that is, the user should not be able to operate in an "old transaction view" while sending events affecting the present transaction state. In general such feature adds significant complexity to the application design and we decided to drop such feature. 
+
+As an alternative, the application supports keyword-based filtering and only-participant filtering, which could easily be implemented by selectively displaying transactions on the UI-level. 
 \subsubsection{Settlement Redesign: Removal of Frozen State}
+This feature was originally a direct consequence of the optional requirement to allow modifications of existing transactions. If some transactions are already settled, they should not be modified in the future. 
+
+In our application model we discarded the "transaction settlement" concept. Settlement happens between 2 users and is independent on transactions. Since any previous transaction could create an effect on the current open balance between the 2 users, the original design requires that the application marks all previous transactions as "frozen" when 2 users attempt to settle with each other. 
+
+Implementing such state transition is already tricky on Matrix, since Matrix makes no guarantee on the timestamp ordering of the events. Instead, the original system design requires the settlement event itself to refer to a previous event as an anchor point for transaction freezing; all transaction states that are older than the anchored event could not be changed. This makes freezing reliable due to Matrix enforcing a partial ordering on events, but creates additional problems. If additional events were sent between the anchored event and the settlement event that modifies transactions before the anchored event, such modifications should be considered as invalid. Since the application could only read events top to bottom, it could not realize that such events are invalid before reading the settlement event; therefore, the application must implement a (recursive) rollback procedure to rewind all invalid events after reading the settlement event. Such procedure significantly increases code complexity and we believe it would be difficult to perform correctly. 
+
+Therefore, we have decided not to enforce the requirement that transactions could not be modified after settlement, removing the necessity for a frozen state. As a result, the validity conditions for the settlement itself was also relaxed: the settlement amount no longer has to be smaller or equal to the current open balance in order to prevent a latter modification from invalidating a previous settlement. Due to the design decision that settlement be implemented as a special event, the requirement that transaction settlement could not be modified remains. 
 \subsubsection{Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph}
+The original specification requires that the transaction graph must be reduced to its "optimality", that is, the graph contains the least amount of transactions (edges) while keeping the open balance equality invariant (the sum of open balance of all users equals 0). 
+
+Such idea is not realistic due to 2 reasons: first, the problem of debt cancellation (transaction graph reduction) is in general NP-hard; the decision problem is strongly NP-complete, which indicates there is no pseudopolynomial or fast approximation algorithm. We would need to implement a brute-force exponential algorithm that tries all possible transformations on the graph and locate the minimum. Since the application recalculates the graph every time a new transaction is added (to display the newest open balance), we assume such algorithm is overly time-consuming. 
+
+The second problem is that a graph with minimum number of edges may not match users' expectation on the "best" transaction state for settlement. A user does not care about if the global settlement count remains minimal; we assume that such expectations could be summarized in 2 parts:
+\begin{itemize}
+	\item No cyclic transactions should appear. If A pays B 10 and B pays A 10, neither owes anything to the other.
+	\item The number of paying users should be as small as possible. If A pays B 10 and B pays C 10, then A should perform a "direct" payment to C without going through B.
+\end{itemize}
+
+Therefore, we decided to give up the optimality requirement and only implement the following 2 (polynomial) transformations, each satisfying one expectation:
+\begin{itemize}
+	\item Eliminate all cycles. This is done by running a DFS on the graph. 
+	\item Perform a path transformation to eliminate transient transactions. Since the graph is now a DAG after the first step, we performed a topological sort. Vertices with a higher order (lower depth, vertices that are visited earlier in the sorting) are the users who would be on the receiving side (negative open balance). To satisfy the second expectation, we cut all transient paths in the reverse topological order. This would attempt to let vertices with higher order be "more" on the receiving side. 
+\end{itemize}
+In total, the application pays $O(V^2)$ time to reduce a potential multigraph to a simple graph, $O(V^3)$ for cycle elimination, $O(V^2)$ for topological sorting and $O(V^3)$ for eliminating transient paths. We do not notice significant slowdowns of the application and we consider it feasible.
 \subsubsection{Room Leaving Redesign}
 \subsubsection{Transaction Rejection Redesign}
 
