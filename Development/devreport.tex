@@ -63,26 +63,30 @@ This document serves as the final report of the development phase of the softwar
 Changes:
 \begin{itemize}
 	\item The user MUST also be able to manually input a homeserver.
-	Dropped "The application MAY use homeserver auto-discovery" from the requirement. We 	  recommend tchncs on the registration page.
+	
+	Dropped "The application MAY use homeserver auto-discovery" from the requirement. We recommend tchncs on the registration page.
 \end{itemize}
 
 \subsection{Epic: Load User State}
-\paragraph{User Story 1 & User Story 2}
+\paragraph{User Story 1 \& User Story 2}
+
 Changes:
 \begin{itemize}
 	\item If the latest state is not reachable, an error report SHOULD be given.  
+	
 	Dropped "The client MAY continue displaying the old state" from the requirement.
-	\item (This change for User Story 3 also) The user MUST be presented with the latest state 		and information of the Matrix server immediately after finishing the login procedure, 		including but not limited to:
+	\item The user MUST be presented with the latest state 		and information of the Matrix server immediately after finishing the login procedure, 		including but not limited to:
 	\begin{itemize}
 		\item Room information (room membership)
 		\item Chat information (chat log)
 		\item Transaction Information
 	\end{itemize}
-	Dropped "Account information (personal profile, avatar)" from the requirement. We didn't add 	account information in our application. 
+	Dropped "Account information (personal profile, avatar)" from the requirement. We didn't add account information in our application. Such requirement is also dropped for User Story 3 of this Epic (not written here).
 \end{itemize}
 
 \subsection{Epic: Create Payment Group}
 \paragraph{User Story 1}
+
 Changes:
 \begin{itemize}
 	\item The user MAY be able to see the list of other members to choose from. 

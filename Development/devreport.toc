@@ -1,16 +1,22 @@
 \babel@toc {english}{}
-\contentsline {section}{\numberline {1}Introduction}{1}{section.1}%
+\contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
 \contentsline {section}{\numberline {2}Epics Implementation Overview}{2}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Epic: Create Payment Group}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.1}Epic: Login Procedure}{2}{subsection.2.1}%
 \contentsline {paragraph}{\nonumberline User Story 1}{2}{paragraph*.3}%
-\contentsline {subsection}{\numberline {2.2}Epic:Join/Leave Payment Group 3}{2}{subsection.2.2}%
-\contentsline {paragraph}{\nonumberline User Story 3 (Room Leaving)}{2}{paragraph*.5}%
-\contentsline {section}{\numberline {3}Major Design Changes}{2}{section.3}%
-\contentsline {subsubsection}{\numberline {3.0.1}Feature Removal: Filter Transaction up to a Certain Date}{3}{subsubsection.3.0.1}%
-\contentsline {subsubsection}{\numberline {3.0.2}Settlement Redesign: Removal of Frozen State}{3}{subsubsection.3.0.2}%
-\contentsline {subsubsection}{\numberline {3.0.3}Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph}{4}{subsubsection.3.0.3}%
-\contentsline {subsubsection}{\numberline {3.0.4}Room Leaving Redesign}{5}{subsubsection.3.0.4}%
-\contentsline {subsubsection}{\numberline {3.0.5}Transaction Rejection Redesign}{6}{subsubsection.3.0.5}%
-\contentsline {section}{\numberline {4}Coverage Statistics}{7}{section.4}%
-\contentsline {section}{\numberline {5}Development Process Review}{7}{section.5}%
+\contentsline {subsection}{\numberline {2.2}Epic: Load User State}{2}{subsection.2.2}%
+\contentsline {paragraph}{\nonumberline User Story 1 \& User Story 2}{2}{paragraph*.5}%
+\contentsline {subsection}{\numberline {2.3}Epic: Create Payment Group}{3}{subsection.2.3}%
+\contentsline {paragraph}{\nonumberline User Story 1}{3}{paragraph*.7}%
+\contentsline {subsection}{\numberline {2.4}Epic: Invite others to Payment Group}{3}{subsection.2.4}%
+\contentsline {paragraph}{\nonumberline User Story 1}{3}{paragraph*.9}%
+\contentsline {subsection}{\numberline {2.5}Epic:Join/Leave Payment Group 3}{4}{subsection.2.5}%
+\contentsline {paragraph}{\nonumberline User Story 3 (Room Leaving)}{4}{paragraph*.11}%
+\contentsline {section}{\numberline {3}Major Design Changes}{4}{section.3}%
+\contentsline {subsubsection}{\numberline {3.0.1}Feature Removal: Filter Transaction up to a Certain Date}{4}{subsubsection.3.0.1}%
+\contentsline {subsubsection}{\numberline {3.0.2}Settlement Redesign: Removal of Frozen State}{5}{subsubsection.3.0.2}%
+\contentsline {subsubsection}{\numberline {3.0.3}Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph}{5}{subsubsection.3.0.3}%
+\contentsline {subsubsection}{\numberline {3.0.4}Room Leaving Redesign}{7}{subsubsection.3.0.4}%
+\contentsline {subsubsection}{\numberline {3.0.5}Transaction Rejection Redesign}{7}{subsubsection.3.0.5}%
+\contentsline {section}{\numberline {4}Coverage Statistics}{9}{section.4}%
+\contentsline {section}{\numberline {5}Development Process Review}{9}{section.5}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
