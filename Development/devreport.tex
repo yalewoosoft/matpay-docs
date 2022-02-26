@@ -58,12 +58,50 @@ bookmarks=true,%
 This document serves as the final report of the development phase of the software "MatPay". The main purpose of this document is to compare the actual development progress and result with the planning and system design of the previous 2 phases, emphasizing all major deviations and perform a retrospection on the entire development phase. Section \ref{sec:introduction} introduces the purpose of the document. Section \ref{sec:epics} lists all the Epic changes (compared with the planning document) and their state of completeness. Section \ref{sec:design_changes} lists all the system design changes (compared with the design document) and states the corresponding factors. Section \ref{sec:coverage} provides code coverage statistics. Section \ref{sec:dev_process} reviews the development process and time scheduling. 
 \section{Epics Implementation Overview}  \label{sec:epics}
 
+\subsection{Epic: Login Procedure}
+\paragraph{User Story 1}
+Changes:
+\begin{itemize}
+	\item The user MUST also be able to manually input a homeserver.
+	Dropped "The application MAY use homeserver auto-discovery" from the requirement. We 	  recommend tchncs on the registration page.
+\end{itemize}
+
+\subsection{Epic: Load User State}
+\paragraph{User Story 1 & User Story 2}
+Changes:
+\begin{itemize}
+	\item If the latest state is not reachable, an error report SHOULD be given.  
+	Dropped "The client MAY continue displaying the old state" from the requirement.
+	\item (This change for User Story 3 also) The user MUST be presented with the latest state 		and information of the Matrix server immediately after finishing the login procedure, 		including but not limited to:
+	\begin{itemize}
+		\item Room information (room membership)
+		\item Chat information (chat log)
+		\item Transaction Information
+	\end{itemize}
+	Dropped "Account information (personal profile, avatar)" from the requirement. We didn't add 	account information in our application. 
+\end{itemize}
+
 \subsection{Epic: Create Payment Group}
 \paragraph{User Story 1}
 Changes:
 \begin{itemize}
 	\item The user MAY be able to see the list of other members to choose from. 
 	This requirement is dropped.
+	\item The user MUST be able to add other users to the group by an user control and he/she 		MUST input the user id of the member that he/she want to add to the group.
+	This requirement is dropped. You can not invite others while creating a group.
+\end{itemize}
+
+\subsection{Epic: Invite others to Payment Group}
+\paragraph{User Story 1}
+Changes:
+\begin{itemize}
+	\item An input MUST be given to submit one user to be invited. 
+	Replaced "all users" with "one user" and dropped "The input should
+	accept multiple users" from the requirement. Only one user can be invited at a time.
+	\item If the user being invited does not exist, an error report MAY be given.
+	This requirement is dropped.
+	\item The user MUST be able to join the group through a control.
+	Dropped "If an user is being invited, a notification SHOULD be given" from the requirement.
 \end{itemize}
 
 \subsection{Epic:Join/Leave Payment Group 3 }
