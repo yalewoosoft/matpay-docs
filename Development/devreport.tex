@@ -219,7 +219,7 @@ Changes:
 \end{itemize}
 
 \subsection{Epic: Transaction Approval}
-\paragraph{User Story 1 (Rejection)\newline}\mbox{}\\
+\paragraph{User Story 1 \& User Story 3 (Rejection)\newline}\mbox{}\\
 Changes:
 \begin{itemize}
     \item All participants MUST have an overview over what was changed.
@@ -245,13 +245,102 @@ Changes:
     No old and discarded changes should be displayed in the chat.  
 \end{itemize}
 
+\paragraph{User Story 2 \& User Story 4 (Approval)\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item If the pending approval is a modification, the user MUST have an user control to compare against the original transaction.
+    
+    This requirement was added. Pending message boxes now contain a button that enable the user to jump to the corresponding message box of the creation.
+    \item If all users approved the modification, the old transaction before modification
+    MUST enter state "Rejected".
+    
+    This requirement was dropped. See below for more information.
+    \item If one or more user reject the transaction, it MUST NOT be able to enter "Ap-
+    proved" state any more.
+    
+    This requirement was dropped. See below for more information.
+\end{itemize}
+
+\subsection{Epic: Modify Transaction Before Settlement}
+\paragraph{User Story 1\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item If the modification is rejected, then the transaction MUST be reset to its original
+    state and information before modification.
+    
+    This requirement was dropped. See below for more information.
+    \item If the modification is rejected, then the modification MUST be hidden for the rejecting user. The other users, that did not reject it, MAY still see the modification (unapproved).
+    
+    This requirement was added. This keeps the chat clean of irrelevant messages, and provides the user with only necessary information.
+\end{itemize}
+
+\subsection{Epic: Calculate Balance from History}
+\paragraph{User Story 1\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item The user MUST be able to specify a moment to calculate the balance until that
+    point through a user control.
+    
+    This requirement was dropped. See below for more information.
+    \item The user MUST be able to filter transactions based on description keywords.
+    
+    This requirement was added. This gives the user the option to quickly review old transactions. 
+    \item The balance MUST only contain approved transactions.
+    
+    Dropped "and frozen" from the requirement. See below for more information.
+\end{itemize}
+
+\subsection{Epic: Prepare And Provide Settlement Information}
+\paragraph{User Story 1 (Graph)\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item This User Story was dropped entirely. We decided against a graphical overview of the transaction graph.
+\end{itemize}
+
+\paragraph{User Story 2 (Settlement instruction)\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item The information SHOULD be obtained from the graphical overview.
+    
+    This requirement was dropped. See paragraph above.
+\end{itemize}
+
+\subsection{Epic: Transaction Optimization}
+\paragraph{User Story 1\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item The optimized transaction MUST contain maximum N −1 equivalent transactions,
+    where N equals the number of users in the room.
+    
+    This requirement was dropped. See "Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph" below in "Major Design Changes".
+    \item The optimized transaction graph MUST NOT contain any cycles.
+    
+    This requirement was added. For further information refer to "Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph" below in "Major Design Changes".
+    \item The optimized transaction graph SHOULD NOT contain transient transactions.
+    
+    This requirement was added. For further information refer to "Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph" below in "Major Design Changes".
+\end{itemize}
+
+\subsection{Epic: Transaction Settlement, Freezing}
+\paragraph{User Story 1\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item After settlement the transaction MUST enter "Frozen" state, and this cannot be
+    modified any more.
+    \item If a transaction is settled, all previous open transactions MUST be marked as
+    frozen.
+    \item The settlement transaction MUST be marked as frozen.
+    
+    This requirements were dropped. See "Settlement Redesign: Removal of Frozen State" below in "Major Design Changes".
+\end{itemize}
+
 \section{Major Design Changes}  \label{sec:design_changes}
 
 This section describes 5 major deviations of the final product from the original system design. Note that deviations other than the ones mentioned here exist but such minor changes are not documented. 
 \subsubsection{Feature Removal: Filter Transaction up to a Certain Date}
-The feature to provide a filter interface for users to display transaction history up to a certain time in the past was an optional requirement in the original product description. It was intended to mimic functionality of a banking system: the user could generate a transaction log between any two moment, allowing the user to quickly review the cash flow within a specified interval. 
+The feature to provide a filter interface for users to display transaction history up to a certain time in the past was an optional requirement in the original product description. It was intended to mimic functionality of a banking system: the user could generate a transaction log between any two moments, allowing the user to quickly review the cash flow within a specified interval. 
 
-The feature was later dropped due to time constraints and design difficulties. In the application model transactions are generated through execution of a series of events, from top to bottom. Rolling back the transaction state could not simply be done by filtering existing transactions against time; instead, the application must rewind all events up to the specified point due to our application allowing modification of existing transactions. The application must also further guarantee consistency, that is, the user should not be able to operate in an "old transaction view" while sending events affecting the present transaction state. In general such feature adds significant complexity to the application design and we decided to drop such feature. 
+The feature was later dropped due to time constraints and design difficulties. In the application model, transactions are generated through execution of a series of events, from top to bottom. Rolling back the transaction state could not simply be done by filtering existing transactions against time; instead, the application must rewind all events up to the specified point due to our application allowing modification of existing transactions. The application must also further guarantee consistency, that is, the user should not be able to operate in an "old transaction view" while sending events affecting the present transaction state. In general such feature adds significant complexity to the application design and we decided to drop such feature. 
 
 As an alternative, MatPay supports keyword-based filtering and only-participant filtering, which could easily be implemented by selectively displaying transactions on the UI-level. 
 \subsubsection{Settlement Redesign: Removal of Frozen State}
