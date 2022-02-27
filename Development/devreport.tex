@@ -156,7 +156,7 @@ Matrix has no functionality on preventing users from leaving a room. We consider
 Such design was only realistic in one situation: the user is on the receiving side and he/she leaves actively through MatPay. If the user is not on the receiving side (owing to others), settlement cannot be performed due to the application demanding all settlement be started from the receiving user. If the user was left "passively" by getting kicked out, the user could not send any events since he/she has already lost such permissions. If the user left through other mechanisms, the user would not be able to start early leave settlement on himself/herself (also no permission); the other users also could not start a settlement for the leaving user. 
 
 Therefore, we decided to only perform early leave settlement in the one applicable case. In all other cases the application does nothing. Since the application recognizes events sent by a left user, this would not invalidate existing transaction states. A helper functionality is added to keep left users "transparent": if a user was left and he/she still kept open balance with other users, the left user along with the remaining balance is kept displayed in the room member list.
-\subsubsection{Transaction Rejection Redesign}
+\subsubsection{Transaction Rejection Redesign} \label{sec:rejection_redesign}
 Transaction approval \& rejection were the features that did not appear in the original requirements. We believe that they would help users coordinate better in setting up transactions.
 
 In contrast to approval which has the "for all" semantics, rejection was originally designed to have the "exists" semantic: if one user rejects the transaction (creation/modification), the entire event is invalid and discarded. Such semantic must be consistently propagated to all users. 
@@ -178,6 +178,10 @@ Therefore such feature is dropped. A transaction could now be permanently halted
 \section{Coverage Statistics}  \label{sec:coverage}
 
 \section{Development Process Review}  \label{sec:dev_process}
+The development process of the entire project was adjusted to correspond to the fact that a complete viable product after every iteration is impossible. 
+
+Scrum was used throughout the development process. In the original "textbook" Scrum, every iteration (sprint) is equivalent: a set of User Stories are selected, implemented and tested and a viable product is delivered at the end of every sprint. However, such requirements are completely infeasible for our project. There has to be a bootstrap phase so that the basic architecture of the program is laid out and minimum user interfaces are established; no testing could be done and therefore such product is not viable. In later iterations, functionalities are implemented faster than they are tested; delaying new User Stories for completing old ones wastes time. In other words, we could not enforce a progress synchronization between implementing and testing functionalities at the end of every sprint. 
+
 
 
 \end{document}
