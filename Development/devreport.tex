@@ -59,7 +59,7 @@ This document serves as the final report of the development phase of the softwar
 \section{Epics Implementation Overview}  \label{sec:epics}
 
 \subsection{Epic: Login Procedure}
-\paragraph{User Story 1}
+\paragraph{User Story 1\newline}\mbox{}\\
 Changes:
 \begin{itemize}
 	\item The user MUST also be able to manually input a homeserver.
@@ -68,14 +68,13 @@ Changes:
 \end{itemize}
 
 \subsection{Epic: Load User State}
-\paragraph{User Story 1 \& User Story 2}
-
+\paragraph{User Story 1 \& User Story 2\newline}\mbox{}\\
 Changes:
 \begin{itemize}
 	\item If the latest state is not reachable, an error report SHOULD be given.  
 	
 	Dropped "The client MAY continue displaying the old state" from the requirement.
-	\item The user MUST be presented with the latest state 		and information of the Matrix server immediately after finishing the login procedure, 		including but not limited to:
+	\item The user MUST be presented with the latest state and information of the Matrix server immediately after finishing the login procedure, including but not limited to:
 	\begin{itemize}
 		\item Room information (room membership)
 		\item Chat information (chat log)
@@ -85,44 +84,263 @@ Changes:
 \end{itemize}
 
 \subsection{Epic: Create Payment Group}
-\paragraph{User Story 1}
-
+\paragraph{User Story 1\newline}\mbox{}\\
 Changes:
 \begin{itemize}
-	\item The user MAY be able to see the list of other members to choose from. 
+	\item The user MAY be able to see the list of other members to choose from.
+	
 	This requirement is dropped.
-	\item The user MUST be able to add other users to the group by an user control and he/she 		MUST input the user id of the member that he/she want to add to the group.
+	\item The user MUST be able to add other users to the group by an user control and he/she MUST input the user id of the member that he/she want to add to the group.
+	
 	This requirement is dropped. You can not invite others while creating a group.
 \end{itemize}
 
 \subsection{Epic: Invite others to Payment Group}
-\paragraph{User Story 1}
+\paragraph{User Story 1\newline}\mbox{}\\
 Changes:
 \begin{itemize}
 	\item An input MUST be given to submit one user to be invited. 
+	
 	Replaced "all users" with "one user" and dropped "The input should
 	accept multiple users" from the requirement. Only one user can be invited at a time.
 	\item If the user being invited does not exist, an error report MAY be given.
-	This requirement is dropped.
+	
+	This requirement is dropped. Matrix does not support none existing user detection.
 	\item The user MUST be able to join the group through a control.
-	Dropped "If an user is being invited, a notification SHOULD be given" from the requirement.
+	
+	Dropped "If an user is being invited, a notification SHOULD be given" from the requirement. Notifications are dropped entirely from the application.
 \end{itemize}
 
-\subsection{Epic:Join/Leave Payment Group 3 }
-\paragraph{User Story 3 (Room Leaving)}
+\subsection{Epic: Join/Leave Payment Group}
+\paragraph{User Story 3 (Room Leaving)\newline}\mbox{}\\
 Changes:
 \begin{itemize}
+    \item The user MUST be able to leave the room through a user control. 
+    
+    Dropped "The control MAY be disabled if not all participating transactions in the room are settled, that is, the user has a non-zero balance" from the requirement.
+    \item All other users SHOULD be notified if a user left the room.
+    
+    This requirement is dropped.
+    \item If the user leaves the room through other mechanisms that does not belong to this
+    application (e.g. through Element) the "Early Leave Settlement" SHOULD NOT be triggered.
+    
+    Replaced "the application MUST behave as if the user left
+    the room through this application, that is, the "Early Leave Settlement" MUST be 
+    triggered" with "the "Early Leave Settlement" SHOULD NOT be triggered".
 	\item If the user left the room with open balance, the balance MUST remain visible to other users after leaving. 
+	
 	This requirement is added. This enables the user to check for the balance against a left user and provides clearer information. 
+\end{itemize}
+
+For further reasons why these changes were conducted see below.
+
+\subsection{Epic: Permission Management}
+\paragraph{User Story 1 (Admin promotion)\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item This user story was dropped entirely. We decided not to implement admin promotion following a feature discussion.
+\end{itemize}
+
+\paragraph{User Story 2 \& User Story 3 (Kicking/Banning)\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item The user being kicked out SHOULD be able to receive a notification.
+    
+    This requirement is dropped.
+    \item If the user participates in an open transaction that is not yet settled and he/she is being kicked, the early leave settlement must be executed (see also Epic "Join/Leave
+    Payment Group").
+    
+    This requirement is dropped. See below.
+    \item If the user is kicked/banned from the room with open balance, the balance MUST remain visible to other users after leaving.
+    
+    This requirement is added. This enables the user to check for the balance against a kicked/banned user and provides clearer information.
+\end{itemize}
+
+\subsection{Epic: Get chat log for every room}
+\paragraph{User Story 1\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item The storage and display of chat messages MUST conform with Matrix standard
+    chat specification.
+    
+    This requirement was dropped. The application only supports unencrypted messages.
+    
+    \item If an user leaves a room or gets banned he SHOULD no longer see the messages
+    after leaving. 
+    
+    Dropped "He/She MAY read messages that exist before leaving" from the requirement. A user can not interact with rooms he's not part of in any way.
+\end{itemize}
+
+\subsection{Epic: Input Transaction Information}
+\paragraph{User Story 1 \& User Story 2\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item The user MUST be able to input all attributes of a transaction, namely:
+    \begin{itemize}
+        \item From (exactly one user)
+        \item To
+        \item Amount
+        \item Description
+    \end{itemize}
+    
+    Dropped "exactly one user" from "To". The application does not distinguish between one-to-many and one-to-one transactions. 
+\end{itemize}
+
+\paragraph{User Story 3 (Input clearing)\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item This User Story was dropped entirely. The user has to clear input information manually or close the dialog to clear input information.
+\end{itemize}
+
+\subsection{Epic: Define Payment Split Configuration}
+\paragraph{User Story 2 (Modify)\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item The user MUST be able to match every user on the "To" side with a split percentage.
+    \item The user MUST be able to input the percentage in an user control.
+    \item The split configuration MUST be correct before being stored, that is:
+    \begin{itemize}
+        \item The sum of the percentage of every participant should be 100.
+        \item The length of the split configuration MUST equal to the length of the "To" side of the transaction.
+    \end{itemize}
+    \item If the split configuration is not correct, an error report MUST be given.
+    
+    This entire user story was added to distinguish between the split configuration of a modified and a created transaction. 
+\end{itemize}
+
+\subsection{Epic: Store Transaction Information}
+\paragraph{User Story 1\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item Using server timestamp.
+    
+    Replaced "The program MUST add a timestamp to the transaction and set it to now" by 
+    "Using server timestamp". The application uses the current server timestamp when storing transaction information.
+\end{itemize}
+
+\subsection{Epic: Transaction Approval}
+\paragraph{User Story 1 \& User Story 3 (Rejection)\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item All participants MUST have an overview over what was changed.
+    
+    This requirement is added. It gives the user a clearer overview why the change was necessary and what was changed.
+    \item If the pending approval is a modification, the user MUST have an user control to compare against the original transaction.
+    
+    This requirement is added. Pending message boxes now contain a button that enable the user to jump to the corresponding message box of the creation.
+    \item If one or more user reject the transaction, it MUST enter "Rejected" state.
+    
+    This requirement was dropped. See below for further information.
+    \item If one or more user reject the transaction, the old transaction before modification MUST be set to state "Approved" and continue to take effect. The rejected modification MAY be set to "Rejected" and stored for archive purposes.
+    
+    This requirement was dropped. See below for further information.
+    \item If the user rejects the transaction, the transaction MUST NOT be visible in the transaction log.
+    
+    This requirement was added. It keeps the transaction log clean of irrelevant transactions.
+    \item If the user rejects the modification of a transaction, the old transaction (before modification) SHOULD be visible.
+    
+    This requirement was added. This reflects user expectation. No visible information should be lost for the user after a rejected modification. 
+    \item The rejected transaction MUST NOT be visible after refreshing.
+    
+    No old and discarded changes should be displayed in the chat.  
+\end{itemize}
+
+\paragraph{User Story 2 \& User Story 4 (Approval)\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item If the pending approval is a modification, the user MUST have an user control to compare against the original transaction.
+    
+    This requirement was added. Pending message boxes now contain a button that enable the user to jump to the corresponding message box of the creation.
+    \item If all users approved the modification, the old transaction before modification
+    MUST enter state "Rejected".
+    
+    This requirement was dropped. See below for more information.
+    \item If one or more user reject the transaction, it MUST NOT be able to enter "Ap-
+    proved" state any more.
+    
+    This requirement was dropped. See below for more information.
+\end{itemize}
+
+\subsection{Epic: Modify Transaction Before Settlement}
+\paragraph{User Story 1\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item If the modification is rejected, then the transaction MUST be reset to its original
+    state and information before modification.
+    
+    This requirement was dropped. See below for more information.
+    \item If the modification is rejected, then the modification MUST be hidden for the rejecting user. The other users, that did not reject it, MAY still see the modification (unapproved).
+    
+    This requirement was added. This keeps the chat clean of irrelevant messages, and provides the user with only necessary information.
+\end{itemize}
+
+\subsection{Epic: Calculate Balance from History}
+\paragraph{User Story 1\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item The user MUST be able to specify a moment to calculate the balance until that
+    point through a user control.
+    
+    This requirement was dropped. See below for more information.
+    \item The user MUST be able to filter transactions based on description keywords.
+    
+    This requirement was added. This gives the user the option to quickly review old transactions. 
+    \item The balance MUST only contain approved transactions.
+    
+    Dropped "and frozen" from the requirement. See below for more information.
+\end{itemize}
+
+\subsection{Epic: Prepare And Provide Settlement Information}
+\paragraph{User Story 1 (Graph)\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item This User Story was dropped entirely. We decided against a graphical overview of the transaction graph.
+\end{itemize}
+
+\paragraph{User Story 2 (Settlement instruction)\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item The information SHOULD be obtained from the graphical overview.
+    
+    This requirement was dropped. See paragraph above.
+\end{itemize}
+
+\subsection{Epic: Transaction Optimization}
+\paragraph{User Story 1\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item The optimized transaction MUST contain maximum N −1 equivalent transactions,
+    where N equals the number of users in the room.
+    
+    This requirement was dropped. See "Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph" below in "Major Design Changes".
+    \item The optimized transaction graph MUST NOT contain any cycles.
+    
+    This requirement was added. For further information refer to "Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph" below in "Major Design Changes".
+    \item The optimized transaction graph SHOULD NOT contain transient transactions.
+    
+    This requirement was added. For further information refer to "Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph" below in "Major Design Changes".
+\end{itemize}
+
+\subsection{Epic: Transaction Settlement, Freezing}
+\paragraph{User Story 1\newline}\mbox{}\\
+Changes:
+\begin{itemize}
+    \item After settlement the transaction MUST enter "Frozen" state, and this cannot be
+    modified any more.
+    \item If a transaction is settled, all previous open transactions MUST be marked as
+    frozen.
+    \item The settlement transaction MUST be marked as frozen.
+    
+    This requirements were dropped. See "Settlement Redesign: Removal of Frozen State" below in "Major Design Changes".
 \end{itemize}
 
 \section{Major Design Changes}  \label{sec:design_changes}
 
 This section describes 5 major deviations of the final product from the original system design. Note that deviations other than the ones mentioned here exist but such minor changes are not documented. 
 \subsubsection{Feature Removal: Filter Transaction up to a Certain Date}
-The feature to provide a filter interface for users to display transaction history up to a certain time in the past was an optional requirement in the original product description. It was intended to mimic functionality of a banking system: the user could generate a transaction log between any two moment, allowing the user to quickly review the cash flow within a specified interval. 
+The feature to provide a filter interface for users to display transaction history up to a certain time in the past was an optional requirement in the original product description. It was intended to mimic functionality of a banking system: the user could generate a transaction log between any two moments, allowing the user to quickly review the cash flow within a specified interval. 
 
-The feature was later dropped due to time constraints and design difficulties. In the application model transactions are generated through execution of a series of events, from top to bottom. Rolling back the transaction state could not simply be done by filtering existing transactions against time; instead, the application must rewind all events up to the specified point due to our application allowing modification of existing transactions. The application must also further guarantee consistency, that is, the user should not be able to operate in an "old transaction view" while sending events affecting the present transaction state. In general such feature adds significant complexity to the application design and we decided to drop such feature. 
+The feature was later dropped due to time constraints and design difficulties. In the application model, transactions are generated through execution of a series of events, from top to bottom. Rolling back the transaction state could not simply be done by filtering existing transactions against time; instead, the application must rewind all events up to the specified point due to our application allowing modification of existing transactions. The application must also further guarantee consistency, that is, the user should not be able to operate in an "old transaction view" while sending events affecting the present transaction state. In general such feature adds significant complexity to the application design and we decided to drop such feature. 
 
 As an alternative, MatPay supports keyword-based filtering and only-participant filtering, which could easily be implemented by selectively displaying transactions on the UI-level. 
 \subsubsection{Settlement Redesign: Removal of Frozen State}
@@ -185,3 +403,4 @@ Scrum was used throughout the development process. In the original "textbook" Sc
 
 
 \end{document}
+
