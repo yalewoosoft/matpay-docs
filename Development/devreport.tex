@@ -55,9 +55,70 @@ bookmarks=true,%
 \tableofcontents
 
 \section{Introduction} \label{sec:introduction}
-This document serves as the final report of the development phase of the software "MatPay". The main purpose of this document is to compare the actual development progress and result with the planning and system design of the previous 2 phases, emphasizing all major deviations and perform a retrospection on the entire development phase. Section \ref{sec:introduction} introduces the purpose of the document. Section \ref{sec:epics} lists all the Epic changes (compared with the planning document) and their state of completeness. Section \ref{sec:design_changes} lists all the system design changes (compared with the design document) and states the corresponding factors. Section \ref{sec:coverage} provides code coverage statistics. Section \ref{sec:dev_process} reviews the development process and time scheduling. 
-\section{Epics Implementation Overview}  \label{sec:epics}
+This document serves as the final report of the development phase of the software "MatPay". The main purpose of this document is to compare the actual development progress and result with the planning and system design of the previous 2 phases, emphasizing all major deviations and perform a retrospection on the entire development phase. Section \ref{sec:introduction} introduces the purpose of the document. Section \ref{sec:design_changes} lists all major system design changes (compared with the design document) and states the corresponding factors.  Section \ref{sec:epics} lists all the Epic changes (compared with the planning document) and their state of completeness. Section \ref{sec:coverage} provides code coverage statistics. Section \ref{sec:dev_process} reviews the development process and time scheduling. 
 
+\section{Major Design Changes}  \label{sec:design_changes}
+
+This section describes 5 major deviations of the final product from the original system design. Note that deviations other than the ones mentioned here exist but such minor changes are not documented. They are briefly described in section \ref{sec:epics}. 
+\subsection{Feature Removal: Filter Transaction up to a Certain Date}
+The feature to provide a filter interface for users to display transaction history up to a certain time in the past was an optional requirement in the original product description. It was intended to mimic functionality of a banking system: the user could generate a transaction log between any two moments, allowing the user to quickly review the cash flow within a specified interval. 
+
+The feature was later dropped due to time constraints and design difficulties. In the application model, transactions are generated through execution of a series of events, from top to bottom. Rolling back the transaction state could not simply be done by filtering existing transactions against time; instead, the application must rewind all events up to the specified point due to our application allowing modification of existing transactions. The application must also further guarantee consistency, that is, the user should not be able to operate in an "old transaction view" while sending events affecting the present transaction state. In general such feature adds significant complexity to the application design and we decided to drop such feature. 
+
+As an alternative, MatPay supports keyword-based filtering and only-participant filtering, which could easily be implemented by selectively displaying transactions on the UI-level. 
+\subsection{Settlement Redesign: Removal of Frozen State}
+This feature was originally a direct consequence of the optional requirement to allow modifications of existing transactions. If some transactions are already settled, they should not be modified in the future. 
+
+In our application model we discarded the "transaction settlement" concept. Settlement happens between 2 users and is independent on transactions. Since any previous transaction could create an effect on the current open balance between the 2 users, the original design requires that the application marks all previous transactions as "frozen" when 2 users attempt to settle with each other. 
+
+Implementing such state transition is already tricky on Matrix, since Matrix makes no guarantee on the timestamp ordering of the events. Instead, the original system design requires the settlement event itself to refer to a previous event as an anchor point for transaction freezing; all transaction states that are older than the anchored event could not be changed. This makes freezing reliable due to Matrix enforcing a partial ordering on events, but creates additional problems. If additional events were sent between the anchored event and the settlement event that modifies transactions before the anchored event, such modifications should be considered as invalid. Since the application could only read events top to bottom, it could not realize that such events are invalid before reading the settlement event; therefore, the application must implement a (recursive) rollback procedure to rewind all invalid events after reading the settlement event. Such procedure significantly increases code complexity and we believe it would be difficult to perform correctly. 
+
+Therefore, we have decided not to enforce the requirement that transactions could not be modified after settlement, removing the necessity for a frozen state. As a result, the validity conditions for the settlement itself was also relaxed: the settlement amount no longer has to be smaller or equal to the current open balance in order to prevent a latter modification from invalidating a previous settlement. Due to the design decision that settlement be implemented as a special event, the requirement that transaction settlement could not be modified remains. 
+\subsection{Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph}
+The original specification requires that the transaction graph must be reduced to its "optimality", that is, the graph contains the least amount of transactions (edges) while keeping the open balance equality invariant (the sum of open balance of all users equals 0). 
+
+Such idea is not realistic due to 2 reasons: first, the problem of debt cancellation (transaction graph reduction) is in general NP-hard; the decision problem is strongly NP-complete, which indicates there is no pseudopolynomial or fast approximation algorithm. We would need to implement a brute-force exponential algorithm that tries all possible transformations on the graph and locate the minimum. Since the application recalculates the graph every time a new transaction is added (to display the newest open balance), we assume such algorithm is overly time-consuming. 
+
+The second problem is that a graph with minimum number of edges may not match users' expectation on the "best" transaction state for settlement. A user does not care about if the global settlement count remains minimal; we assume that such expectations could be summarized in 2 parts:
+\begin{itemize}
+	\item No cyclic transactions should appear. If A pays B 10 and B pays A 10, neither owes anything to the other.
+	\item The number of paying users should be as small as possible. If A pays B 10 and B pays C 10, then A should perform a "direct" payment to C without going through B.
+\end{itemize}
+
+Therefore, we decided to give up the optimality requirement and only implement the following 2 (polynomial) transformations, each satisfying one expectation:
+\begin{itemize}
+	\item Eliminate all cycles. This is done by running a DFS on the graph. 
+	\item Perform a path transformation to eliminate transient transactions. Since the graph is now a DAG after the first step, we performed a topological sort. Vertices with a higher order (lower depth, vertices that are visited earlier in the sorting) are the users who would be on the receiving side (negative open balance). To satisfy the second expectation, we cut all transient paths in the reverse topological order. This would attempt to let vertices with higher order be "more" on the receiving side. 
+\end{itemize}
+In total, the application pays $O(V^2)$ time to reduce a potential multigraph to a simple graph, $O(V^3)$ for cycle elimination, $O(V^2)$ for topological sorting and $O(V^3)$ for eliminating transient paths. We do not notice significant slowdowns of the application and we consider it feasible.
+\subsection{Room Leaving Redesign}
+Matrix has no functionality on preventing users from leaving a room. We considered such limitations early in the planning phase and designed to counter such inconsistencies. The concept of "early leave settlement" was originally designed and enforced everywhere: if a user leaves a room, either through MatPay or through external mechanisms (like Element), the application must (attempt to) perform a settlement between the leaving user and all other users. 
+
+Such design was only realistic in one situation: the user is on the receiving side and he/she leaves actively through MatPay. If the user is not on the receiving side (owing to others), settlement cannot be performed due to the application demanding all settlement be started from the receiving user. If the user was left "passively" by getting kicked out, the user could not send any events since he/she has already lost such permissions. If the user left through other mechanisms, the user would not be able to start early leave settlement on himself/herself (also no permission); the other users also could not start a settlement for the leaving user. 
+
+Therefore, we decided to only perform early leave settlement in the one applicable case. In all other cases the application does nothing. Since the application recognizes events sent by a left user, this would not invalidate existing transaction states. A helper functionality is added to keep left users "transparent": if a user was left and he/she still kept open balance with other users, the left user along with the remaining balance is kept displayed in the room member list.
+\subsection{Transaction Rejection Redesign} \label{sec:rejection_redesign}
+Transaction approval \& rejection were the features that did not appear in the original requirements. We believe that they would help users coordinate better in setting up transactions.
+
+In contrast to approval which has the "for all" semantics, rejection was originally designed to have the "exists" semantic: if one user rejects the transaction (creation/modification), the entire event is invalid and discarded. Such semantic must be consistently propagated to all users. 
+
+The specification required that the rejection be implemented as a state event, a "rejected events list". If a user rejects an event, it adds the event ID to the rejected list, updating the corresponding state event. During the process of transaction event validation, the application compares the event ID against the rejection lists of all users and then determine if further event parsing (based on event types) should be done. 
+
+Such design is hard to implement due to 2 reasons: first, by default ordinary user could not send state events in Matrix, even with the \texttt{state\_key} set to its own user ID. This could be adjusted by setting the by-event permission in \texttt{power\_level} to let all users send the rejected event. However, this would create an implicit "room type" in our application: some rooms would not work in MatPay due to its permission not correctly set. This is against the design decision that all private rooms must work with MatPay without changes. 
+
+The second reason is the cumbersome validation checks. In order to check if a transaction event is valid, a "two-way check" must be performed: 
+\begin{itemize}
+	\item The application downloads rejection lists of all users.
+	\item The application reads events from top to bottom. For an event, the application must check if the event is in one of the rejection lists. 
+	\item If yes, the application must also check if the rejection itself is valid. 
+	\item If either condition is not satisfied, the application proceeds to check further semantics. Otherwise the event is discarded. 
+\end{itemize}
+Since the rejection event could also be updated in any moment, plus the fact that the user could (maliciously) update the rejection list to remove events, previous events could be invalidated, causing the application to perform a rollback in order to restore the correct state. 
+
+Therefore such feature is dropped. A transaction could now be permanently halted by not finishing approval. Instead, the "Rejection" button on the interface only hides the message box for the current user. The transaction is not affected by such action and all other users continue to see this transaction as valid. This is implemented by writing a per-user hiding list to the \texttt{account\_data} field.
+
+\section{Epics Implementation Overview}  \label{sec:epics}
+This section lists all differences between the current User Stories and the ones planned in the original documents. A short explanation for such changes is also provided. 
 \subsection{Epic: Login Procedure}
 \paragraph{User Story 1\newline}\mbox{}\\
 Changes:
@@ -334,65 +395,7 @@ Changes:
     This requirements were dropped. See "Settlement Redesign: Removal of Frozen State" below in "Major Design Changes".
 \end{itemize}
 
-\section{Major Design Changes}  \label{sec:design_changes}
 
-This section describes 5 major deviations of the final product from the original system design. Note that deviations other than the ones mentioned here exist but such minor changes are not documented. 
-\subsubsection{Feature Removal: Filter Transaction up to a Certain Date}
-The feature to provide a filter interface for users to display transaction history up to a certain time in the past was an optional requirement in the original product description. It was intended to mimic functionality of a banking system: the user could generate a transaction log between any two moments, allowing the user to quickly review the cash flow within a specified interval. 
-
-The feature was later dropped due to time constraints and design difficulties. In the application model, transactions are generated through execution of a series of events, from top to bottom. Rolling back the transaction state could not simply be done by filtering existing transactions against time; instead, the application must rewind all events up to the specified point due to our application allowing modification of existing transactions. The application must also further guarantee consistency, that is, the user should not be able to operate in an "old transaction view" while sending events affecting the present transaction state. In general such feature adds significant complexity to the application design and we decided to drop such feature. 
-
-As an alternative, MatPay supports keyword-based filtering and only-participant filtering, which could easily be implemented by selectively displaying transactions on the UI-level. 
-\subsubsection{Settlement Redesign: Removal of Frozen State}
-This feature was originally a direct consequence of the optional requirement to allow modifications of existing transactions. If some transactions are already settled, they should not be modified in the future. 
-
-In our application model we discarded the "transaction settlement" concept. Settlement happens between 2 users and is independent on transactions. Since any previous transaction could create an effect on the current open balance between the 2 users, the original design requires that the application marks all previous transactions as "frozen" when 2 users attempt to settle with each other. 
-
-Implementing such state transition is already tricky on Matrix, since Matrix makes no guarantee on the timestamp ordering of the events. Instead, the original system design requires the settlement event itself to refer to a previous event as an anchor point for transaction freezing; all transaction states that are older than the anchored event could not be changed. This makes freezing reliable due to Matrix enforcing a partial ordering on events, but creates additional problems. If additional events were sent between the anchored event and the settlement event that modifies transactions before the anchored event, such modifications should be considered as invalid. Since the application could only read events top to bottom, it could not realize that such events are invalid before reading the settlement event; therefore, the application must implement a (recursive) rollback procedure to rewind all invalid events after reading the settlement event. Such procedure significantly increases code complexity and we believe it would be difficult to perform correctly. 
-
-Therefore, we have decided not to enforce the requirement that transactions could not be modified after settlement, removing the necessity for a frozen state. As a result, the validity conditions for the settlement itself was also relaxed: the settlement amount no longer has to be smaller or equal to the current open balance in order to prevent a latter modification from invalidating a previous settlement. Due to the design decision that settlement be implemented as a special event, the requirement that transaction settlement could not be modified remains. 
-\subsubsection{Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph}
-The original specification requires that the transaction graph must be reduced to its "optimality", that is, the graph contains the least amount of transactions (edges) while keeping the open balance equality invariant (the sum of open balance of all users equals 0). 
-
-Such idea is not realistic due to 2 reasons: first, the problem of debt cancellation (transaction graph reduction) is in general NP-hard; the decision problem is strongly NP-complete, which indicates there is no pseudopolynomial or fast approximation algorithm. We would need to implement a brute-force exponential algorithm that tries all possible transformations on the graph and locate the minimum. Since the application recalculates the graph every time a new transaction is added (to display the newest open balance), we assume such algorithm is overly time-consuming. 
-
-The second problem is that a graph with minimum number of edges may not match users' expectation on the "best" transaction state for settlement. A user does not care about if the global settlement count remains minimal; we assume that such expectations could be summarized in 2 parts:
-\begin{itemize}
-	\item No cyclic transactions should appear. If A pays B 10 and B pays A 10, neither owes anything to the other.
-	\item The number of paying users should be as small as possible. If A pays B 10 and B pays C 10, then A should perform a "direct" payment to C without going through B.
-\end{itemize}
-
-Therefore, we decided to give up the optimality requirement and only implement the following 2 (polynomial) transformations, each satisfying one expectation:
-\begin{itemize}
-	\item Eliminate all cycles. This is done by running a DFS on the graph. 
-	\item Perform a path transformation to eliminate transient transactions. Since the graph is now a DAG after the first step, we performed a topological sort. Vertices with a higher order (lower depth, vertices that are visited earlier in the sorting) are the users who would be on the receiving side (negative open balance). To satisfy the second expectation, we cut all transient paths in the reverse topological order. This would attempt to let vertices with higher order be "more" on the receiving side. 
-\end{itemize}
-In total, the application pays $O(V^2)$ time to reduce a potential multigraph to a simple graph, $O(V^3)$ for cycle elimination, $O(V^2)$ for topological sorting and $O(V^3)$ for eliminating transient paths. We do not notice significant slowdowns of the application and we consider it feasible.
-\subsubsection{Room Leaving Redesign}
-Matrix has no functionality on preventing users from leaving a room. We considered such limitations early in the planning phase and designed to counter such inconsistencies. The concept of "early leave settlement" was originally designed and enforced everywhere: if a user leaves a room, either through MatPay or through external mechanisms (like Element), the application must (attempt to) perform a settlement between the leaving user and all other users. 
-
-Such design was only realistic in one situation: the user is on the receiving side and he/she leaves actively through MatPay. If the user is not on the receiving side (owing to others), settlement cannot be performed due to the application demanding all settlement be started from the receiving user. If the user was left "passively" by getting kicked out, the user could not send any events since he/she has already lost such permissions. If the user left through other mechanisms, the user would not be able to start early leave settlement on himself/herself (also no permission); the other users also could not start a settlement for the leaving user. 
-
-Therefore, we decided to only perform early leave settlement in the one applicable case. In all other cases the application does nothing. Since the application recognizes events sent by a left user, this would not invalidate existing transaction states. A helper functionality is added to keep left users "transparent": if a user was left and he/she still kept open balance with other users, the left user along with the remaining balance is kept displayed in the room member list.
-\subsubsection{Transaction Rejection Redesign} \label{sec:rejection_redesign}
-Transaction approval \& rejection were the features that did not appear in the original requirements. We believe that they would help users coordinate better in setting up transactions.
-
-In contrast to approval which has the "for all" semantics, rejection was originally designed to have the "exists" semantic: if one user rejects the transaction (creation/modification), the entire event is invalid and discarded. Such semantic must be consistently propagated to all users. 
-
-The specification required that the rejection be implemented as a state event, a "rejected events list". If a user rejects an event, it adds the event ID to the rejected list, updating the corresponding state event. During the process of transaction event validation, the application compares the event ID against the rejection lists of all users and then determine if further event parsing (based on event types) should be done. 
-
-Such design is hard to implement due to 2 reasons: first, by default ordinary user could not send state events in Matrix, even with the \texttt{state\_key} set to its own user ID. This could be adjusted by setting the by-event permission in \texttt{power\_level} to let all users send the rejected event. However, this would create an implicit "room type" in our application: some rooms would not work in MatPay due to its permission not correctly set. This is against the design decision that all private rooms must work with MatPay without changes. 
-
-The second reason is the cumbersome validation checks. In order to check if a transaction event is valid, a "two-way check" must be performed: 
-\begin{itemize}
-	\item The application downloads rejection lists of all users.
-	\item The application reads events from top to bottom. For an event, the application must check if the event is in one of the rejection lists. 
-	\item If yes, the application must also check if the rejection itself is valid. 
-	\item If either condition is not satisfied, the application proceeds to check further semantics. Otherwise the event is discarded. 
-\end{itemize}
-Since the rejection event could also be updated in any moment, plus the fact that the user could (maliciously) update the rejection list to remove events, previous events could be invalidated, causing the application to perform a rollback in order to restore the correct state. 
-
-Therefore such feature is dropped. A transaction could now be permanently halted by not finishing approval. Instead, the "Rejection" button on the interface only hides the message box for the current user. The transaction is not affected by such action and all other users continue to see this transaction as valid. This is implemented by writing a per-user hiding list to the \texttt{account\_data} field.
 \section{Coverage Statistics}  \label{sec:coverage}
 
 \section{Development Process Review}  \label{sec:dev_process}
