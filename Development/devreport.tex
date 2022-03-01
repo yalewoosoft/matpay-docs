@@ -60,13 +60,13 @@ This document serves as the final report of the development phase of the softwar
 \section{Major Design Changes}  \label{sec:design_changes}
 
 This section describes 5 major deviations of the final product from the original system design. Note that deviations other than the ones mentioned here exist but such minor changes are not documented. They are briefly described in section \ref{sec:epics}. 
-\subsection{Feature Removal: Filter Transaction up to a Certain Date}
+\subsection{Feature Removal: Filter Transaction up to a Certain Date} \label{ssec:filter_removal}
 The feature to provide a filter interface for users to display transaction history up to a certain time in the past was an optional requirement in the original product description. It was intended to mimic functionality of a banking system: the user could generate a transaction log between any two moments, allowing the user to quickly review the cash flow within a specified interval. 
 
 The feature was later dropped due to time constraints and design difficulties. In the application model, transactions are generated through execution of a series of events, from top to bottom. Rolling back the transaction state could not simply be done by filtering existing transactions against time; instead, the application must rewind all events up to the specified point due to our application allowing modification of existing transactions. The application must also further guarantee consistency, that is, the user should not be able to operate in an "old transaction view" while sending events affecting the present transaction state. In general such feature adds significant complexity to the application design and we decided to drop such feature. 
 
 As an alternative, MatPay supports keyword-based filtering and only-participant filtering, which could easily be implemented by selectively displaying transactions on the UI-level. 
-\subsection{Settlement Redesign: Removal of Frozen State}
+\subsection{Settlement Redesign: Removal of Frozen State} \label{ssec:frozen_removal}
 This feature was originally a direct consequence of the optional requirement to allow modifications of existing transactions. If some transactions are already settled, they should not be modified in the future. 
 
 In our application model we discarded the "transaction settlement" concept. Settlement happens between 2 users and is independent on transactions. Since any previous transaction could create an effect on the current open balance between the 2 users, the original design requires that the application marks all previous transactions as "frozen" when 2 users attempt to settle with each other. 
@@ -74,7 +74,7 @@ In our application model we discarded the "transaction settlement" concept. Sett
 Implementing such state transition is already tricky on Matrix, since Matrix makes no guarantee on the timestamp ordering of the events. Instead, the original system design requires the settlement event itself to refer to a previous event as an anchor point for transaction freezing; all transaction states that are older than the anchored event could not be changed. This makes freezing reliable due to Matrix enforcing a partial ordering on events, but creates additional problems. If additional events were sent between the anchored event and the settlement event that modifies transactions before the anchored event, such modifications should be considered as invalid. Since the application could only read events top to bottom, it could not realize that such events are invalid before reading the settlement event; therefore, the application must implement a (recursive) rollback procedure to rewind all invalid events after reading the settlement event. Such procedure significantly increases code complexity and we believe it would be difficult to perform correctly. 
 
 Therefore, we have decided not to enforce the requirement that transactions could not be modified after settlement, removing the necessity for a frozen state. As a result, the validity conditions for the settlement itself was also relaxed: the settlement amount no longer has to be smaller or equal to the current open balance in order to prevent a latter modification from invalidating a previous settlement. Due to the design decision that settlement be implemented as a special event, the requirement that transaction settlement could not be modified remains. 
-\subsection{Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph}
+\subsection{Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph} \label{ssec:graph_relaxation}
 The original specification requires that the transaction graph must be reduced to its "optimality", that is, the graph contains the least amount of transactions (edges) while keeping the open balance equality invariant (the sum of open balance of all users equals 0). 
 
 Such idea is not realistic due to 2 reasons: first, the problem of debt cancellation (transaction graph reduction) is in general NP-hard; the decision problem is strongly NP-complete, which indicates there is no pseudopolynomial or fast approximation algorithm. We would need to implement a brute-force exponential algorithm that tries all possible transformations on the graph and locate the minimum. Since the application recalculates the graph every time a new transaction is added (to display the newest open balance), we assume such algorithm is overly time-consuming. 
@@ -91,13 +91,13 @@ Therefore, we decided to give up the optimality requirement and only implement t
 	\item Perform a path transformation to eliminate transient transactions. Since the graph is now a DAG after the first step, we performed a topological sort. Vertices with a higher order (lower depth, vertices that are visited earlier in the sorting) are the users who would be on the receiving side (negative open balance). To satisfy the second expectation, we cut all transient paths in the reverse topological order. This would attempt to let vertices with higher order be "more" on the receiving side. 
 \end{itemize}
 In total, the application pays $O(V^2)$ time to reduce a potential multigraph to a simple graph, $O(V^3)$ for cycle elimination, $O(V^2)$ for topological sorting and $O(V^3)$ for eliminating transient paths. We do not notice significant slowdowns of the application and we consider it feasible.
-\subsection{Room Leaving Redesign}
+\subsection{Room Leaving Redesign} \label{ssec:room_leaving}
 Matrix has no functionality on preventing users from leaving a room. We considered such limitations early in the planning phase and designed to counter such inconsistencies. The concept of "early leave settlement" was originally designed and enforced everywhere: if a user leaves a room, either through MatPay or through external mechanisms (like Element), the application must (attempt to) perform a settlement between the leaving user and all other users. 
 
 Such design was only realistic in one situation: the user is on the receiving side and he/she leaves actively through MatPay. If the user is not on the receiving side (owing to others), settlement cannot be performed due to the application demanding all settlement be started from the receiving user. If the user was left "passively" by getting kicked out, the user could not send any events since he/she has already lost such permissions. If the user left through other mechanisms, the user would not be able to start early leave settlement on himself/herself (also no permission); the other users also could not start a settlement for the leaving user. 
 
 Therefore, we decided to only perform early leave settlement in the one applicable case. In all other cases the application does nothing. Since the application recognizes events sent by a left user, this would not invalidate existing transaction states. A helper functionality is added to keep left users "transparent": if a user was left and he/she still kept open balance with other users, the left user along with the remaining balance is kept displayed in the room member list.
-\subsection{Transaction Rejection Redesign} \label{sec:rejection_redesign}
+\subsection{Transaction Rejection Redesign} \label{ssec:rejection_redesign}
 Transaction approval \& rejection were the features that did not appear in the original requirements. We believe that they would help users coordinate better in setting up transactions.
 
 In contrast to approval which has the "for all" semantics, rejection was originally designed to have the "exists" semantic: if one user rejects the transaction (creation/modification), the entire event is invalid and discarded. Such semantic must be consistently propagated to all users. 
@@ -125,7 +125,7 @@ Changes:
 \begin{itemize}
 	\item The user MUST also be able to manually input a homeserver.
 	
-	Dropped "The application MAY use homeserver auto-discovery" from the requirement. We recommend tchncs on the registration page.
+	Dropped "The application MAY use homeserver auto-discovery" from the requirement. Instead we recommend tchncs on the registration page.
 \end{itemize}
 
 \subsection{Epic: Load User State}
@@ -193,7 +193,7 @@ Changes:
 	This requirement is added. This enables the user to check for the balance against a left user and provides clearer information. 
 \end{itemize}
 
-For further reasons why these changes were conducted see below.
+For further reasons why these changes were conducted see \ref{ssec:room_leaving}.
 
 \subsection{Epic: Permission Management}
 \paragraph{User Story 1 (Admin promotion)\newline}\mbox{}\\
@@ -211,7 +211,7 @@ Changes:
     \item If the user participates in an open transaction that is not yet settled and he/she is being kicked, the early leave settlement must be executed (see also Epic "Join/Leave
     Payment Group").
     
-    This requirement is dropped. See below.
+    This requirement is dropped. See \ref{ssec:room_leaving}.
     \item If the user is kicked/banned from the room with open balance, the balance MUST remain visible to other users after leaving.
     
     This requirement is added. This enables the user to check for the balance against a kicked/banned user and provides clearer information.
@@ -291,10 +291,10 @@ Changes:
     This requirement is added. Pending message boxes now contain a button that enable the user to jump to the corresponding message box of the creation.
     \item If one or more user reject the transaction, it MUST enter "Rejected" state.
     
-    This requirement was dropped. See below for further information.
+    This requirement was dropped. See \ref{ssec:rejection_redesign}.
     \item If one or more user reject the transaction, the old transaction before modification MUST be set to state "Approved" and continue to take effect. The rejected modification MAY be set to "Rejected" and stored for archive purposes.
     
-    This requirement was dropped. See below for further information.
+    This requirement was dropped. See \ref{ssec:rejection_redesign}.
     \item If the user rejects the transaction, the transaction MUST NOT be visible in the transaction log.
     
     This requirement was added. It keeps the transaction log clean of irrelevant transactions.
@@ -315,11 +315,11 @@ Changes:
     \item If all users approved the modification, the old transaction before modification
     MUST enter state "Rejected".
     
-    This requirement was dropped. See below for more information.
+    This requirement was dropped. See \ref{ssec:rejection_redesign}.
     \item If one or more user reject the transaction, it MUST NOT be able to enter "Ap-
     proved" state any more.
     
-    This requirement was dropped. See below for more information.
+    This requirement was dropped. See \ref{ssec:rejection_redesign}.
 \end{itemize}
 
 \subsection{Epic: Modify Transaction Before Settlement}
@@ -329,7 +329,7 @@ Changes:
     \item If the modification is rejected, then the transaction MUST be reset to its original
     state and information before modification.
     
-    This requirement was dropped. See below for more information.
+    This requirement was dropped. See \ref{ssec:rejection_redesign}.
     \item If the modification is rejected, then the modification MUST be hidden for the rejecting user. The other users, that did not reject it, MAY still see the modification (unapproved).
     
     This requirement was added. This keeps the chat clean of irrelevant messages, and provides the user with only necessary information.
@@ -342,13 +342,13 @@ Changes:
     \item The user MUST be able to specify a moment to calculate the balance until that
     point through a user control.
     
-    This requirement was dropped. See below for more information.
+    This requirement was dropped. See \ref{ssec:filter_removal}.
     \item The user MUST be able to filter transactions based on description keywords.
     
     This requirement was added. This gives the user the option to quickly review old transactions. 
     \item The balance MUST only contain approved transactions.
     
-    Dropped "and frozen" from the requirement. See below for more information.
+    Dropped "and frozen" from the requirement. See \ref{ssec:frozen_removal}.
 \end{itemize}
 
 \subsection{Epic: Prepare And Provide Settlement Information}
@@ -375,11 +375,9 @@ Changes:
     
     This requirement was dropped. See "Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph" below in "Major Design Changes".
     \item The optimized transaction graph MUST NOT contain any cycles.
-    
-    This requirement was added. For further information refer to "Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph" below in "Major Design Changes".
     \item The optimized transaction graph SHOULD NOT contain transient transactions.
     
-    This requirement was added. For further information refer to "Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph" below in "Major Design Changes".
+    These two requirements were added. See \ref{ssec:graph_relaxation}.
 \end{itemize}
 
 \subsection{Epic: Transaction Settlement, Freezing}
@@ -392,7 +390,7 @@ Changes:
     frozen.
     \item The settlement transaction MUST be marked as frozen.
     
-    This requirements were dropped. See "Settlement Redesign: Removal of Frozen State" below in "Major Design Changes".
+    These requirements were dropped. See \ref{ssec:frozen_removal}.
 \end{itemize}
 
 
