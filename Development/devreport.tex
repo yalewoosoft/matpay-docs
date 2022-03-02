@@ -55,7 +55,7 @@ bookmarks=true,%
 \tableofcontents
 
 \section{Introduction} \label{sec:introduction}
-This document serves as the final report of the development phase of the software "MatPay". The main purpose of this document is to compare the actual development progress and result with the planning and system design of the previous 2 phases, emphasizing all major deviations and perform a retrospection on the entire development phase. Section \ref{sec:introduction} introduces the purpose of the document. Section \ref{sec:design_changes} lists all major system design changes (compared with the design document) and states the corresponding factors.  Section \ref{sec:epics} lists all the Epic changes (compared with the planning document) and their state of completeness. Section \ref{sec:coverage} provides code coverage statistics. Section \ref{sec:dev_process} reviews the development process and time scheduling. 
+This document serves as the final report of the development phase of the software "MatPay". The main purpose of this document is to compare the actual development progress and result with the planning and system design of the previous 2 phases, emphasizing all major deviations and perform a retrospection on the entire development phase. Section \ref{sec:introduction} introduces the purpose of the document. Section \ref{sec:design_changes} lists all major system design changes (compared with the design document) and states the corresponding factors.  Section \ref{sec:epics} lists all the Epic changes (compared with the planning document) and their state of completeness. Section \ref{sec:coverage} provides code coverage statistics. Section \ref{sec:dev_process} reviews the development process and time scheduling. In the end a conclusion is given in section \ref{sec:conclusion}.
 
 \section{Major Design Changes}  \label{sec:design_changes}
 
@@ -65,7 +65,7 @@ The feature to provide a filter interface for users to display transaction histo
 
 The feature was later dropped due to time constraints and design difficulties. In the application model, transactions are generated through execution of a series of events, from top to bottom. Rolling back the transaction state could not simply be done by filtering existing transactions against time; instead, the application must rewind all events up to the specified point due to our application allowing modification of existing transactions. The application must also further guarantee consistency, that is, the user should not be able to operate in an "old transaction view" while sending events affecting the present transaction state. In general such feature adds significant complexity to the application design and we decided to drop such feature. 
 
-As an alternative, MatPay supports keyword-based filtering and only-participant filtering, which could easily be implemented by selectively displaying transactions on the UI-level. 
+As an alternative, MatPay supports keyword-based filtering and only-participant filtering, which could easily be implemented by selectively displaying transactions on the UI-level. The application simply uses a computed property to show filtered transactions: Whenever the filter is updated, either by ticking the "only participating" checkbox or input a search string, the computed property is rerun to only select matching transactions and updates the DOM. Such operations makes no changes to the internal state of the transactions and thus requires no changes to the model design.
 \subsection{Settlement Redesign: Removal of Frozen State} \label{ssec:frozen_removal}
 This feature was originally a direct consequence of the optional requirement to allow modifications of existing transactions. If some transactions are already settled, they should not be modified in the future. 
 
@@ -394,7 +394,31 @@ Changes:
 \end{itemize}
 
 
-\section{Coverage Statistics}  \label{sec:coverage}
+\section{Coverage \& Statistics}  \label{sec:coverage}
+2 types of tool-assisted tests are performed against the code base: unit tests (using Vue Test Utils and Jest as the testing framework) and integration tests (end-to-end tests using Cypress). Due to toolchain limitations that Cypress could not correctly mark test coverage for Vue Single File Components (SFC), only the quantified statistics for unit tests are provided. This is described in section \ref{ssec:unit_test}. Section \ref{ssec:integration_test} discusses the purpose and goal for integration tests.
+
+\subsection{Unit Test} \label{ssec:unit_test}
+Unit Tests are in general divided into 2 parts: tests that target UI components (View in the MVVM architecture) and Vuex stores (Model \& ViewModel). Overall the unit test coverage rate is satisfactory: <INSERT STATISTICS HERE>
+
+We believe that Unit Tests provide great assistance in the development progress. There are (at least) 4 aspects we would like to emphasize:
+\begin{itemize}
+	\item Unit Tests discover existing bugs.
+	
+	Since most unit test cases are directly translated from specifications and system designs, they could be easily used to check if the implementation contains issues, since not all code paths are easily reachable in runtime. For instance, each invalid case of transaction event validation has at least one corresponding test case, some requires complex set operations and filters. The transaction modification validations are among the hardest ones to implement; through unit tests, we noticed loopholes in an old implementation (simple transactions are not necessarily serialized in the same ordering) and fixed the bug to use a correct set bijection check. 
+	\item Unit Tests check the program against specification deviations.
+	
+	Although we did not deploy Test Driven Development (TDD) in the process (see section \ref{sec:dev_process}), unit tests still acted as a specification to make sure the application is spec-conform. User Stories are not implemented in a linear ordering, therefore even if a User Story is opened, some Acceptance Tests may simply be forgotten to be followed. Our specification asserts a lot on error reports: if the application noticed an exception, the user should always be informed. Such details had lower priority (since they are not core features), but due to existing tests on UI components asserting such reports, we guaranteed in the end that appropriate alerts are rendered. 
+	\item Unit Tests provide guidance on design changes.
+	
+	As described in section \ref{sec:design_changes}, it is unavoidable to change the specification to adjust the program against reality. One case is the algorithmic change in section \ref{ssec:graph_relaxation}. Since any transformation that does not affect the open balance invariant would be valid, there is no single "truth" on the correct state of the transaction diagram. Therefore while we adjust the transformation algorithm, we also adjust the target graph in the unit tests to match our expectation. The implementer then simply runs the algorithm against test cases to see if expected state of the graph has been reached. 
+	
+	\item Unit Tests guard against breaking implemented functionalities. 
+	
+	As discussed during the process, we consider a product to be "viable" as long as new features don't break old ones. Such guarantee is not trivial; refactors would be needed and a minor change (like changing the \texttt{id} of an HTML tag) could render the application unusable. During the refactor stage of transaction rejection, there has been multiple times that an older test case reported failure. The developer would then immediately notice the boundary of possible modifications and restore unnecessary changes back to original. Such test cases also provided an overview of what could potentially break if a refactor was in progress, which further guided that, when absolutely necessary, some specs be actually changed and redesigned. (See the above 2 aspects).
+\end{itemize}
+
+In total Unit Tests shaped and stabilized the application to a great extent.
+\subsection{Integration Test} \label{ssec:integration_test}
 
 \section{Development Process Review}  \label{sec:dev_process}
 The development process of the entire project was adjusted to correspond to the fact that a complete viable product after every iteration is impossible. 
@@ -409,5 +433,7 @@ Compared to the original product requirement, we successfully built all hard req
 
 (Gantt diagram here)
 
+\section{Conclusion} \label{sec:conclusion}
+This document formally ends the development phase. We introduced all major design changes, adjusting all the impractical and unimplementable designs to enable or simplify development. We provided a list of all changes Epics and User Stories, making the product more user-oriented. Such changes also enabled us the developers to assess and evaluate the development progress and result in a more fine-grained detail. A coverage statistics is provided to assure software quality to a certain extend, also providing guards and guarantees to extend the software without affecting functional correctness and appropriateness. We performed a retrospection on the development process to emphasize the importance to adjust developer workflow to cope with practical difficulties found in different teams and to provide better control on time scheduling. We believe that the development phase provided great experience and thoughts to all developers and enabled all team members to gain better insight into a real software engineering process. 
 \end{document}
 
