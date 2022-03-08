@@ -398,8 +398,15 @@ Changes:
 2 types of tool-assisted tests are performed against the code base: unit tests (using Vue Test Utils and Jest as the testing framework) and integration tests (end-to-end tests using Cypress). Due to toolchain limitations that Cypress could not correctly mark test coverage for Vue Single File Components (SFC), only the quantified statistics for unit tests are provided. This is described in section \ref{ssec:unit_test}. Section \ref{ssec:integration_test} discusses the purpose and goal for integration tests.
 
 \subsection{Unit Test} \label{ssec:unit_test}
-Unit Tests are in general divided into 2 parts: tests that target UI components (View in the MVVM architecture) and Vuex stores (Model \& ViewModel). Overall the unit test coverage rate is satisfactory: <INSERT STATISTICS HERE>
+Unit Tests are in general divided into 2 parts: tests that target UI components (View in the MVVM architecture) and Vuex stores (Model \& ViewModel). Overall the unit test coverage rate is satisfactory. Figure \ref{fig:coverage} provides a statistics on unit test coverage.
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{images/coverage}
+	\caption{Unit Test Code Coverage Statistics}
+	\label{fig:coverage}
+\end{figure}
 
+As illustrated, the overall line coverage is 90.91\%. Vue Components (organized in directory \path{src/components, src/dialogs, src/views}) receive a lower coverage rate due to Unit Tests sometimes being impossible (see section \ref{ssec:integration_test}). A full codepath coverage information could be found in \href{lcov-report/index.html}{the corresponding HTML coverage file}. 
 We believe that Unit Tests provide great assistance in the development progress. There are (at least) 4 aspects we would like to emphasize:
 \begin{itemize}
 	\item Unit Tests discover existing bugs.
@@ -419,6 +426,36 @@ We believe that Unit Tests provide great assistance in the development progress.
 
 In total Unit Tests shaped and stabilized the application to a great extent.
 \subsection{Integration Test} \label{ssec:integration_test}
+We used the end-to-end testing engine Cypress. It allowed us to automate a normal browser (Chrome in our case) and perform actions as if the user were operating the application. 
+
+A thorough integration test process would require all possible workflows of the application be executed at least once. Such workflows are specified in the system design document through flowcharts (UML Activity Diagram formally) in the design phase (in our case, 4 diagrams are given). However due to time limitation we only used integration tests to cover loopholes of unit tests. There are primarily 2 cases:
+\begin{itemize}
+	\item Some system components (Vue Components, Vuex Stores, internal functions, etc.) are hard or impossible to test under an isolated unit test environment. 
+	
+	An incomplete list includes:
+	\begin{itemize}
+		\item Scrolling animations inside \texttt{ChatComponent},
+		\item Opening \& closing of modal dialogs, and
+		\item Complex interactions (data passing) between dialogs and parent components (mostly include transaction creation)
+	\end{itemize}
+
+	See coverage data for detailed uncovered code paths. All such components are covered by at least one integration test case. 
+	
+	\item Some User Acceptance Tests are not testable under unit test conditions.
+	
+	A total of 9 such UATs are related. Some are equivalent and therefore not listed below:
+	\begin{itemize}
+		\item If the user once left the room and then rejoins, transactions SHOULD behave as if he/she never left the room, possibly except early leave settlement.
+		\item The chat messages MUST be updated and synchronized periodically with the server.
+		\item If the pending approval is a modification, the user MUST have an user control to compare against the original transaction. 
+		\item If the user rejects the transaction, the transaction MUST NOT be visible in the transaction log. 
+		\item If the user rejects the modification of a transaction, the old transaction (before modification) SHOULD be visible. 
+		\item If the modification is rejected, then the modification MUST be hidden for the rejecting user. The other users, that did not reject it, MAY still see the modification (unapproved).
+	\end{itemize}
+
+	UATs above typically specify complex interactions (including state transfers of member \& transaction status) across system components and time. They could not be tested by any Unit Test framework due to unit test cases work in isolation and all other system components are, in the test environment, not present. Mocking such components eliminate  the meaning of such tests: they do not represent the UATs even if such tests "cover the code". All such UATs have at least one integration test case targeting. 
+\end{itemize}
+In general integration tests further improved application stability. Since integration test cases work in a completely real environment (against a real Matrix homeserver), we were also be able to track down numerous race condition bugs and ensure our application works the same across time. We also managed to discover limitations of our application, for example, our application assumes trust on the homeserver and is not friendly against homeserver errors and warnings (like 5xx HTTP status codes or rate limitation).
 
 \section{Development Process Review}  \label{sec:dev_process}
 The development process of the entire project was adjusted to correspond to the fact that a complete viable product after every iteration is impossible. 
@@ -431,7 +468,14 @@ We believe that we followed our schedule in practise. Compared with the original
 
 Compared to the original product requirement, we successfully built all hard requirements into our application. Most optional requirements, except transaction history in the past and end-to-end encryption, are also implemented. We also added our own feature, transaction approval. Such completeness could not be accomplished without a smooth and appropriate development process. 
 
-(Gantt diagram here)
+Figure \ref{fig:gantt} is a Gantt diagram depicting the actual development process. Unit tests that do not necessarily resemble a User Acceptance Test (including tests that purely assess UI elements) are listed separately.
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{images/gantt}
+	\caption{Development Process Gantt Diagram}
+	\label{fig:gantt}
+\end{figure}
+
 
 \section{Conclusion} \label{sec:conclusion}
 This document formally ends the development phase. We introduced all major design changes, adjusting all the impractical and unimplementable designs to enable or simplify development. We provided a list of all changes Epics and User Stories, making the product more user-oriented. Such changes also enabled us the developers to assess and evaluate the development progress and result in a more fine-grained detail. A coverage statistics is provided to assure software quality to a certain extend, also providing guards and guarantees to extend the software without affecting functional correctness and appropriateness. We performed a retrospection on the development process to emphasize the importance to adjust developer workflow to cope with practical difficulties found in different teams and to provide better control on time scheduling. We believe that the development phase provided great experience and thoughts to all developers and enabled all team members to gain better insight into a real software engineering process. 
