@@ -73,7 +73,7 @@ In our application model we discarded the "transaction settlement" concept. Sett
 
 Implementing such state transition is already tricky on Matrix, since Matrix makes no guarantee on the timestamp ordering of the events. Instead, the original system design requires the settlement event itself to refer to a previous event as an anchor point for transaction freezing; all transaction states that are older than the anchored event could not be changed. This makes freezing reliable due to Matrix enforcing a partial ordering on events, but creates additional problems. If additional events were sent between the anchored event and the settlement event that modifies transactions before the anchored event, such modifications should be considered as invalid. Since the application could only read events top to bottom, it could not realize that such events are invalid before reading the settlement event; therefore, the application must implement a (recursive) rollback procedure to rewind all invalid events after reading the settlement event. Such procedure significantly increases code complexity and we believe it would be difficult to perform correctly. 
 
-Therefore, we have decided not to enforce the requirement that transactions could not be modified after settlement, removing the necessity for a frozen state. As a result, the validity conditions for the settlement itself was also relaxed: the settlement amount no longer has to be smaller or equal to the current open balance in order to prevent a latter modification from invalidating a previous settlement. Due to the design decision that settlement be implemented as a special event, the requirement that transaction settlement could not be modified remains. 
+Therefore, we have decided not to enforce the requirement that transactions could not be modified after settlement, removing the necessity for a frozen state. As a result, the validity conditions for the settlement itself was also relaxed: the settlement amount no longer has to be smaller or equal to the current open balance in order to prevent a later modification from invalidating a previous settlement. Due to the design decision that settlement requires to be implemented as a special event, the requirement that transaction settlement could not be modified remains. 
 \subsection{Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph} \label{ssec:graph_relaxation}
 The original specification requires that the transaction graph must be reduced to its "optimality", that is, the graph contains the least amount of transactions (edges) while keeping the open balance equality invariant (the sum of open balance of all users equals 0). 
 
@@ -94,17 +94,17 @@ In total, the application pays $O(V^2)$ time to reduce a potential multigraph to
 \subsection{Room Leaving Redesign} \label{ssec:room_leaving}
 Matrix has no functionality on preventing users from leaving a room. We considered such limitations early in the planning phase and designed to counter such inconsistencies. The concept of "early leave settlement" was originally designed and enforced everywhere: if a user leaves a room, either through MatPay or through external mechanisms (like Element), the application must (attempt to) perform a settlement between the leaving user and all other users. 
 
-Such design was only realistic in one situation: the user is on the receiving side and he/she leaves actively through MatPay. If the user is not on the receiving side (owing to others), settlement cannot be performed due to the application demanding all settlement be started from the receiving user. If the user was left "passively" by getting kicked out, the user could not send any events since he/she has already lost such permissions. If the user left through other mechanisms, the user would not be able to start early leave settlement on himself/herself (also no permission); the other users also could not start a settlement for the leaving user. 
+Such design was only realistic in one situation: the user is on the receiving side and he/she leaves actively through MatPay. If the user is not on the receiving side (owing to others), settlement cannot be performed due to the application demanding all settlement to be started from the receiving user. If the user left "passively" by getting kicked out, the user could not send any events since he/she has already lost such permissions. If the user left through other mechanisms, the user would not be able to start early leave settlement on himself/herself (also no permission); the other users also could not start a settlement for the leaving user. 
 
-Therefore, we decided to only perform early leave settlement in the one applicable case. In all other cases the application does nothing. Since the application recognizes events sent by a left user, this would not invalidate existing transaction states. A helper functionality is added to keep left users "transparent": if a user was left and he/she still kept open balance with other users, the left user along with the remaining balance is kept displayed in the room member list.
+Therefore, we decided to only perform early leave settlement in the one applicable case. In all other cases the application does nothing. Since the application recognizes events sent by a left user, this would not invalidate existing transaction states. A helper functionality is added to keep left users "transparent": if a user left and he/she still kept open balance with other users, the left user along with the remaining balance is kept displayed in the room member list.
 \subsection{Transaction Rejection Redesign} \label{ssec:rejection_redesign}
 Transaction approval \& rejection were the features that did not appear in the original requirements. We believe that they would help users coordinate better in setting up transactions.
 
 In contrast to approval which has the "for all" semantics, rejection was originally designed to have the "exists" semantic: if one user rejects the transaction (creation/modification), the entire event is invalid and discarded. Such semantic must be consistently propagated to all users. 
 
-The specification required that the rejection be implemented as a state event, a "rejected events list". If a user rejects an event, it adds the event ID to the rejected list, updating the corresponding state event. During the process of transaction event validation, the application compares the event ID against the rejection lists of all users and then determine if further event parsing (based on event types) should be done. 
+The specification required the rejection to be implemented as a state event, a "rejected events list". If a user rejects an event, it adds the event ID to the rejected list, updating the corresponding state event. During the process of transaction event validation, the application compares the event ID against the rejection lists of all users and then determines if further event parsing (based on event types) should be done. 
 
-Such design is hard to implement due to 2 reasons: first, by default ordinary user could not send state events in Matrix, even with the \texttt{state\_key} set to its own user ID. This could be adjusted by setting the by-event permission in \texttt{power\_level} to let all users send the rejected event. However, this would create an implicit "room type" in our application: some rooms would not work in MatPay due to its permission not correctly set. This is against the design decision that all private rooms must work with MatPay without changes. 
+Such design is hard to implement due to 2 reasons: first, by default an ordinary user could not send state events in Matrix, even with the \texttt{state\_key} set to its own user ID. This could be adjusted by setting the by-event permission in \texttt{power\_level} to let all users send the rejected event. However, this would create an implicit "room type" in our application: some rooms would not work in MatPay due to its permission not correctly set. This is against the design decision that all private rooms must work with MatPay without changes. 
 
 The second reason is the cumbersome validation checks. In order to check if a transaction event is valid, a "two-way check" must be performed: 
 \begin{itemize}
@@ -199,7 +199,7 @@ For further reasons why these changes were conducted see \ref{ssec:room_leaving}
 \paragraph{User Story 1 (Admin promotion)\newline}\mbox{}\\
 Changes:
 \begin{itemize}
-    \item This user story was dropped entirely. We decided not to implement admin promotion following a feature discussion.
+    \item This User Story was dropped entirely. We decided not to implement admin promotion following a feature discussion.
 \end{itemize}
 
 \paragraph{User Story 2 \& User Story 3 (Kicking/Banning)\newline}\mbox{}\\
@@ -229,8 +229,12 @@ Changes:
     \item If an user leaves a room or gets banned he SHOULD no longer see the messages
     after leaving. 
     
-    Dropped "He/She MAY read messages that exist before leaving" from the requirement. A user can not interact with rooms he's not part of in any way.
+    Dropped "He/She MAY read messages that exist before leaving" from the requirement. An user can not interact with rooms he's not part of in any way.
 \end{itemize}
+
+\subsection{Epic: Send Chat Messages}
+
+The User Stories of this Epic remained unchanged throughout the project.
 
 \subsection{Epic: Input Transaction Information}
 \paragraph{User Story 1 \& User Story 2\newline}\mbox{}\\
@@ -266,7 +270,7 @@ Changes:
     \end{itemize}
     \item If the split configuration is not correct, an error report MUST be given.
     
-    This entire user story was added to distinguish between the split configuration of a modified and a created transaction. 
+    This entire User Story was added to distinguish between the split configuration of a modified and a created transaction. 
 \end{itemize}
 
 \subsection{Epic: Store Transaction Information}
@@ -322,6 +326,14 @@ Changes:
     This requirement was dropped. See \ref{ssec:rejection_redesign}.
 \end{itemize}
 
+\subsection{Epic: Recall Transaction History}
+
+The User Stories of this Epic remained unchanged throughout the project.
+
+\subsection{Epic: Display Transaction in Chat}
+
+The User Stories of this Epic remained unchanged throughout the project.
+
 \subsection{Epic: Modify Transaction Before Settlement}
 \paragraph{User Story 1\newline}\mbox{}\\
 Changes:
@@ -363,7 +375,7 @@ Changes:
 \begin{itemize}
     \item The information SHOULD be obtained from the graphical overview.
     
-    This requirement was dropped. See paragraph above.
+    This requirement was dropped. See User Story 1 of this Epic.
 \end{itemize}
 
 \subsection{Epic: Transaction Optimization}
@@ -373,7 +385,7 @@ Changes:
     \item The optimized transaction MUST contain maximum N - 1 equivalent transactions,
     where N equals the number of users in the room.
     
-    This requirement was dropped. See "Settlement Redesign: Relaxed Optimality Conditions of Transaction Graph" below in "Major Design Changes".
+    This requirement was dropped. See \ref{ssec:graph_relaxation}.
     \item The optimized transaction graph MUST NOT contain any cycles.
     \item The optimized transaction graph SHOULD NOT contain transient transactions.
     
@@ -398,7 +410,7 @@ Changes:
 2 types of tool-assisted tests are performed against the code base: unit tests (using Vue Test Utils and Jest as the testing framework) and integration tests (end-to-end tests using Cypress). Due to toolchain limitations that Cypress could not correctly mark test coverage for Vue Single File Components (SFC), only the quantified statistics for unit tests are provided. This is described in section \ref{ssec:unit_test}. Section \ref{ssec:integration_test} discusses the purpose and goal for integration tests.
 
 \subsection{Unit Test} \label{ssec:unit_test}
-Unit Tests are in general divided into 2 parts: tests that target UI components (View in the MVVM architecture) and Vuex stores (Model \& ViewModel). Overall the unit test coverage rate is satisfactory. Figure \ref{fig:coverage} provides a statistics on unit test coverage.
+Unit Tests are in general divided into 2 parts: tests that target UI components (View in the MVVM architecture) and Vuex stores (Model \& ViewModel). Overall the unit test coverage rate is satisfying. Figure \ref{fig:coverage} provides a statistics on unit test coverage.
 \begin{figure}
 	\centering
 	\includegraphics[width=0.7\linewidth]{images/coverage}
@@ -417,18 +429,18 @@ We believe that Unit Tests provide great assistance in the development progress.
 	Although we did not deploy Test Driven Development (TDD) in the process (see section \ref{sec:dev_process}), unit tests still acted as a specification to make sure the application is spec-conform. User Stories are not implemented in a linear ordering, therefore even if a User Story is opened, some Acceptance Tests may simply be forgotten to be followed. Our specification asserts a lot on error reports: if the application noticed an exception, the user should always be informed. Such details had lower priority (since they are not core features), but due to existing tests on UI components asserting such reports, we guaranteed in the end that appropriate alerts are rendered. 
 	\item Unit Tests provide guidance on design changes.
 	
-	As described in section \ref{sec:design_changes}, it is unavoidable to change the specification to adjust the program against reality. One case is the algorithmic change in section \ref{ssec:graph_relaxation}. Since any transformation that does not affect the open balance invariant would be valid, there is no single "truth" on the correct state of the transaction diagram. Therefore while we adjust the transformation algorithm, we also adjust the target graph in the unit tests to match our expectation. The implementer then simply runs the algorithm against test cases to see if expected state of the graph has been reached. 
+	As described in section \ref{sec:design_changes}, it is unavoidable to change the specification to adjust the program against reality. One case is the algorithmic change in section \ref{ssec:graph_relaxation}. Since any transformation that does not affect the open balance invariant would be valid, there is no single "truth" on the correct state of the transaction diagram. Therefore while we adjust the transformation algorithm, we also adjust the target graph in the unit tests to match our expectation. The implementer then simply runs the algorithm against test cases to see if the expected state of the graph has been reached. 
 	
 	\item Unit Tests guard against breaking implemented functionalities. 
 	
-	As discussed during the process, we consider a product to be "viable" as long as new features don't break old ones. Such guarantee is not trivial; refactors would be needed and a minor change (like changing the \texttt{id} of an HTML tag) could render the application unusable. During the refactor stage of transaction rejection, there has been multiple times that an older test case reported failure. The developer would then immediately notice the boundary of possible modifications and restore unnecessary changes back to original. Such test cases also provided an overview of what could potentially break if a refactor was in progress, which further guided that, when absolutely necessary, some specs be actually changed and redesigned. (See the above 2 aspects).
+	As discussed during the process, we consider a product to be "viable" as long as new features don't break old ones. Such guarantee is not trivial; refactors would be needed and a minor change (like changing the \texttt{id} of an HTML tag) could render the application unusable. During the refactor stage of transaction rejection, there have been multiple times that an older test case reported failure. The developer would then immediately notice the boundary of possible modifications and restore unnecessary changes back to original. Such test cases also provided an overview of what could potentially break if a refactor was in progress, which further guided that, when absolutely necessary, some specs be actually changed and redesigned. (See the above 2 aspects).
 \end{itemize}
 
 In total Unit Tests shaped and stabilized the application to a great extent.
 \subsection{Integration Test} \label{ssec:integration_test}
-We used the end-to-end testing engine Cypress. It allowed us to automate a normal browser (Chrome in our case) and perform actions as if the user were operating the application. 
+We used the end-to-end testing engine Cypress. It allowed us to automate a normal browser (Chrome in our case) and perform actions as if actual user were operating the application. 
 
-A thorough integration test process would require all possible workflows of the application be executed at least once. Such workflows are specified in the system design document through flowcharts (UML Activity Diagram formally) in the design phase (in our case, 4 diagrams are given). However due to time limitation we only used integration tests to cover loopholes of unit tests. There are primarily 2 cases:
+A thorough integration test process would require all possible workflows of the application to be executed at least once. Such workflows are specified in the system design document through flowcharts (UML Activity Diagram formally) in the design phase (in our case, 4 diagrams are given). However due to time limitation we only used integration tests to cover loopholes of unit tests. There are primarily 2 cases:
 \begin{itemize}
 	\item Some system components (Vue Components, Vuex Stores, internal functions, etc.) are hard or impossible to test under an isolated unit test environment. 
 	
@@ -478,6 +490,6 @@ Figure \ref{fig:gantt} is a Gantt diagram depicting the actual development proce
 
 
 \section{Conclusion} \label{sec:conclusion}
-This document formally ends the development phase. We introduced all major design changes, adjusting all the impractical and unimplementable designs to enable or simplify development. We provided a list of all changes Epics and User Stories, making the product more user-oriented. Such changes also enabled us the developers to assess and evaluate the development progress and result in a more fine-grained detail. A coverage statistics is provided to assure software quality to a certain extend, also providing guards and guarantees to extend the software without affecting functional correctness and appropriateness. We performed a retrospection on the development process to emphasize the importance to adjust developer workflow to cope with practical difficulties found in different teams and to provide better control on time scheduling. We believe that the development phase provided great experience and thoughts to all developers and enabled all team members to gain better insight into a real software engineering process. 
+This document formally ends the development phase. We introduced all major design changes, adjusting all the impractical and unimplementable designs to enable or simplify development. We provided a list of all changed Epics and User Stories, making the product more user-oriented. Such changes also enabled us, the developers to assess and evaluate the development progress and result in a more fine-grained detail. A coverage statistics is provided to assure software quality to a certain extend, also providing guards and guarantees to extend the software without affecting functional correctness and appropriateness. We performed a retrospection on the development process to emphasize the importance to adjust developer workflow to cope with practical difficulties found in different teams and to provide better control on time scheduling. We believe that the development phase provided great experience and thoughts to all developers and enabled all team members to gain better insight into a real software engineering process. 
 \end{document}
 
